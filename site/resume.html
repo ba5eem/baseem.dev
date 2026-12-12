@@ -502,7 +502,7 @@ main section{margin-bottom:44px}
 </script>
 <script>
 document.querySelectorAll('.more').forEach(b=>{const j=b.closest('.job');if(!j.querySelector('.extra')){b.remove();return}b.onclick=()=>{j.classList.toggle('open');b.textContent=j.classList.contains('open')?'− show less':'+ show more'}});
-document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-len]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('main').classList.toggle('short',b.dataset.len==='short')});
+document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-len]').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.len==='short';document.getElementById('main').classList.toggle('short',s);const f=s?'Baseem_Missaghi_Resume_1page.pdf':'Baseem_Missaghi_Resume.pdf';document.querySelectorAll('a[href^="Baseem_Missaghi_Resume"]').forEach(a=>{a.href=f;if(a.textContent.includes('.pdf'))a.textContent='↓ '+f});const p=document.querySelector('#pdf-sec p');if(p)p.textContent=s?'A one-page, ATS-friendly PDF of this resume.':'A two-page, ATS-friendly PDF of this resume.'});
 
 addEventListener('beforeprint',()=>document.querySelectorAll('.rv').forEach(b=>b.classList.add('in')));
 if(location.hash==='#pdf')document.getElementById('pdf-sec').scrollIntoView();
