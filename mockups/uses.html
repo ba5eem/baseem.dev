@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Nerd spot — Baseem</title>
+<style>
+.head{padding:50px 0 20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filters button{font:500 12.5px "Geist Mono";border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{width:100%;max-width:420px;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 14px;font:15px "Geist";background:var(--card)}
+.item{display:flex;gap:14px;align-items:flex-start}
+.ic{flex:none;width:38px;height:38px;border-radius:9px;background:#eef1ff;color:var(--blue);display:grid;place-items:center;font:600 14px "Geist Mono"}
+.item h3{margin:0;font-size:16px}.item p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.snip{font:12.5px/1.7 "Geist Mono";background:#0f1115;color:#d7dbe6;border-radius:9px;padding:12px 14px;white-space:pre;overflow:auto;margin-top:10px}
+.snip .c{color:#6b7280}
+</style></head><body><div class="wrap">
+<nav><a class="logo" href="index.html"><i></i>baseem.dev</a><div class="links"><a href="index.html#work" >Work</a><a href="resume.html" >Resume</a><a href="uses.html" class="cur">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div><a class="btn pri" href="mailto:hello@baseem.dev">Get in touch</a></nav>
+<div class="head"><span class="eyebrow mono">// nerd spot</span><h1>Tools I <em>actually use.</em></h1><p class="lead">My setup, my bookmarks, and the snippets I'm tired of googling. Mostly for me — feel free to steal.</p>
+<input class="search" placeholder="Search tools, snippets, links…  ( / )">
+<div class="filters"><button class="on">All</button><button>Editor</button><button>Terminal</button><button>Dev</button><button>Postgres</button><button>Bookmarks</button><button>Snippets</button><button>Hardware</button></div></div>
+<div class="grid" style="margin-top:10px;padding-bottom:40px">
+<a class="card item" href="#"><div class="ic">VS</div><div><h3>VS Code</h3><p>Editor · theme, extensions, settings.json</p></div></a>
+<a class="card item" href="#"><div class="ic">zsh</div><div><h3>zsh + starship</h3><p>Terminal · prompt + aliases</p></div></a>
+<a class="card item" href="#"><div class="ic">tm</div><div><h3>tmux</h3><p>Terminal · split everything</p></div></a>
+<a class="card item" href="#"><div class="ic">pg</div><div><h3>psql + pgcli</h3><p>Postgres · daily driver</p></div></a>
+<a class="card item" href="#"><div class="ic">nv</div><div><h3>nvm</h3><p>Dev · node version juggling</p></div></a>
+<a class="card item" href="#"><div class="ic">jq</div><div><h3>jq</h3><p>Terminal · JSON in the shell</p></div></a>
+<a class="card item" href="#"><div class="ic">gh</div><div><h3>gh CLI</h3><p>Dev · PRs without the browser</p></div></a>
+<a class="card item" href="#"><div class="ic">az</div><div><h3>Azure CLI</h3><p>Dev · static web apps, deploys</p></div></a>
+<a class="card item" href="#"><div class="ic">★</div><div><h3>MDN</h3><p>Bookmarks · the reference</p></div></a>
+<a class="card item" href="#"><div class="ic">★</div><div><h3>use-the-index-luke</h3><p>Bookmarks · Postgres indexing</p></div></a>
+</div>
+<section class="sec"><span class="eyebrow mono">// snippets</span><h2>Copy-paste <em>shelf.</em></h2>
+<div class="grid">
+<div class="card"><b>Find slow queries</b><div class="snip"><span class="c">-- top 5 by total time</span>
+select query, calls, total_exec_time
+from pg_stat_statements
+order by 3 desc limit 5;</div></div>
+<div class="card"><b>Kill whatever's on a port</b><div class="snip"><span class="c"># usage: killport 3000</span>
+killport(){ lsof -ti :$1 | xargs kill -9; }</div></div>
+<div class="card"><b>Pretty git log</b><div class="snip">git log --graph --oneline \
+  --decorate --all</div></div>
+</div></section>
+<footer class="mono"><span>© 2026 Baseem · built on Azure Static Web Apps</span><span>GitHub · LinkedIn · cyclebyte.dev ↗</span></footer><div class="note">MOCKUP — placeholder content</div>
+</div></body></html>

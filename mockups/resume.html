@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Resume — Baseem</title>
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:50px 0 30px}
+.top h1{margin:0}
+.lay{display:grid;grid-template-columns:260px 1fr;gap:28px;padding-bottom:60px}@media(max-width:820px){.lay{grid-template-columns:1fr}}
+aside .card{margin-bottom:16px}aside h4{margin:0 0 10px;font:600 13px "Geist Mono";color:var(--soft);text-transform:uppercase}
+.job{position:relative;padding-left:26px;margin-bottom:18px}
+.job::before{content:"";position:absolute;left:6px;top:8px;bottom:-26px;border-left:1.5px dashed #d5d8e1}
+.job::after{content:"";position:absolute;left:1px;top:24px;width:11px;height:11px;border-radius:50%;background:var(--card);border:2px solid var(--blue)}
+.job:last-child::before{display:none}
+.job .card h3{margin:0;font-size:18px;letter-spacing:-.02em}.job ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--soft)}
+@media print{body{background:#fff}body::before,nav,.note,.top .row{display:none}}
+</style></head><body><div class="wrap">
+<nav><a class="logo" href="index.html"><i></i>baseem.dev</a><div class="links"><a href="index.html#work" >Work</a><a href="resume.html" class="cur">Resume</a><a href="uses.html" >Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div><a class="btn pri" href="mailto:hello@baseem.dev">Get in touch</a></nav>
+<div class="top"><div><span class="eyebrow mono">// resume</span><h1>Baseem <em>—</em> Full-stack engineer</h1><p class="lead" style="margin:0">8 years building web products end-to-end. Strong on Node APIs, Postgres, React UIs and the bash that glues it together.</p></div>
+<div class="row"><a class="btn pri" href="#">↓ Download PDF</a><a class="btn" href="javascript:print()">Print</a></div></div>
+<div class="lay">
+<aside>
+<div class="card"><h4>Contact</h4><div class="mono" style="line-height:2">hello@baseem.dev<br>github.com/ba5eem<br>linkedin/in/…<br>Cebu, PH · GMT+8</div></div>
+<div class="card"><h4>Stack</h4><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Postgres</span><span class="tag">bash</span><span class="tag">Docker</span><span class="tag">Azure</span><span class="tag">GitHub Actions</span><span class="tag">REST</span><span class="tag">GraphQL</span></div>
+<div class="card"><h4>Looking for</h4><p class="soft" style="margin:0;font-size:14.5px">Senior / full-stack roles, remote. US citizen — no sponsorship needed. Happy to overlap US hours.</p></div>
+</aside>
+<main>
+<div class="job"><div class="card"><div class="meta mono"><span>Cyclebyte</span><span>2024 — now</span></div><h3>Founder & Lead Engineer</h3><ul><li>Run a software studio shipping mobile, web and backend projects for clients.</li>
+<li>Built the client portal / issue tracker / docs stack every project ships with.</li></ul></div></div>
+<div class="job"><div class="card"><div class="meta mono"><span>Company Name</span><span>2020 — 2024</span></div><h3>Senior Software Engineer</h3><ul><li>Led rewrite of reporting engine: 40s → 400ms p95.</li>
+<li>Owned Node/Postgres services handling X req/day.</li></ul></div></div>
+<div class="job"><div class="card"><div class="meta mono"><span>Company Name</span><span>2018 — 2020</span></div><h3>Software Engineer</h3><ul><li>Shipped React features across the main product.</li>
+<li>Wrote the deploy and ops bash tooling the team still uses.</li></ul></div></div>
+</main></div>
+<footer class="mono"><span>© 2026 Baseem · built on Azure Static Web Apps</span><span>GitHub · LinkedIn · cyclebyte.dev ↗</span></footer><div class="note">MOCKUP — placeholder content</div>
+</div></body></html>
