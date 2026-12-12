@@ -1,44 +1,278 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nerd spot — tools, snippets &amp; bookmarks · Baseem</title>
+<meta name="description" content="The tools, editor setup, CLI favourites, snippets and bookmarks Baseem uses every day.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Nerd spot — Baseem</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-.head{padding:50px 0 20px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.filters button{font:500 12.5px "Geist Mono";border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.search{width:100%;max-width:420px;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 14px;font:15px "Geist";background:var(--card)}
-.item{display:flex;gap:14px;align-items:flex-start}
-.ic{flex:none;width:38px;height:38px;border-radius:9px;background:#eef1ff;color:var(--blue);display:grid;place-items:center;font:600 14px "Geist Mono"}
-.item h3{margin:0;font-size:16px}.item p{margin:2px 0 0;font-size:14px;color:var(--soft)}
-.snip{font:12.5px/1.7 "Geist Mono";background:#0f1115;color:#d7dbe6;border-radius:9px;padding:12px 14px;white-space:pre;overflow:auto;margin-top:10px}
-.snip .c{color:#6b7280}
-</style></head><body><div class="wrap">
-<nav><a class="logo" href="index.html"><i></i>baseem.dev</a><div class="links"><a href="index.html#work" >Work</a><a href="resume.html" >Resume</a><a href="uses.html" class="cur">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div><a class="btn pri" href="mailto:hello@baseem.dev">Get in touch</a></nav>
-<div class="head"><span class="eyebrow mono">// nerd spot</span><h1>Tools I <em>actually use.</em></h1><p class="lead">My setup, my bookmarks, and the snippets I'm tired of googling. Mostly for me — feel free to steal.</p>
-<input class="search" placeholder="Search tools, snippets, links…  ( / )">
-<div class="filters"><button class="on">All</button><button>Editor</button><button>Terminal</button><button>Dev</button><button>Postgres</button><button>Bookmarks</button><button>Snippets</button><button>Hardware</button></div></div>
-<div class="grid" style="margin-top:10px;padding-bottom:40px">
-<a class="card item" href="#"><div class="ic">VS</div><div><h3>VS Code</h3><p>Editor · theme, extensions, settings.json</p></div></a>
-<a class="card item" href="#"><div class="ic">zsh</div><div><h3>zsh + starship</h3><p>Terminal · prompt + aliases</p></div></a>
-<a class="card item" href="#"><div class="ic">tm</div><div><h3>tmux</h3><p>Terminal · split everything</p></div></a>
-<a class="card item" href="#"><div class="ic">pg</div><div><h3>psql + pgcli</h3><p>Postgres · daily driver</p></div></a>
-<a class="card item" href="#"><div class="ic">nv</div><div><h3>nvm</h3><p>Dev · node version juggling</p></div></a>
-<a class="card item" href="#"><div class="ic">jq</div><div><h3>jq</h3><p>Terminal · JSON in the shell</p></div></a>
-<a class="card item" href="#"><div class="ic">gh</div><div><h3>gh CLI</h3><p>Dev · PRs without the browser</p></div></a>
-<a class="card item" href="#"><div class="ic">az</div><div><h3>Azure CLI</h3><p>Dev · static web apps, deploys</p></div></a>
-<a class="card item" href="#"><div class="ic">★</div><div><h3>MDN</h3><p>Bookmarks · the reference</p></div></a>
-<a class="card item" href="#"><div class="ic">★</div><div><h3>use-the-index-luke</h3><p>Bookmarks · Postgres indexing</p></div></a>
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 40px}
+@media(max-width:900px){.head{grid-template-columns:1fr}}
+.head .lead{margin-bottom:24px}
+.searchbox{position:relative;max-width:520px}
+.searchbox input{width:100%;height:52px;border:1px solid var(--line);border-radius:10px;padding:0 90px 0 44px;font:16px "Geist";background:var(--card);outline:none;transition:border-color .2s,box-shadow .2s}
+.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,91,255,.12)}
+.searchbox::before{content:"⌕";position:absolute;left:16px;top:13px;font-size:20px;color:var(--soft)}
+.searchbox .kbd{position:absolute;right:12px;top:13px;cursor:default}
+.count{margin-top:10px;color:var(--soft)}
+.desk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 30px 60px -36px rgba(15,17,21,.4)}
+.desk .scr{background:#0f1115;border-radius:10px;padding:14px;font:12px/1.75 "Geist Mono";color:#d7dbe6;height:170px;overflow:hidden}
+.desk .scr .k{color:#8aa4ff}.desk .scr .g{color:#9fe3c3}.desk .scr .d{color:#6b7280}
+.desk .stand{width:60px;height:16px;margin:0 auto;background:linear-gradient(#e6e7ec,#f3f4f7);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.desk .base{display:flex;gap:10px;align-items:end;justify-content:center;margin-top:6px}
+.desk .kb{height:18px;flex:0 0 58%;border-radius:5px;background:repeating-linear-gradient(90deg,#f3f4f7 0 10px,#e6e7ec 10px 11px);border:1px solid var(--line)}
+.desk .ms{width:24px;height:30px;border-radius:12px;border:1px solid var(--line);background:#f3f4f7}
+.desk .mug{width:24px;height:26px;border-radius:0 0 6px 6px;background:var(--blue);position:relative}
+.desk .mug::after{content:"";position:absolute;right:-8px;top:5px;width:8px;height:12px;border:3px solid var(--blue);border-left:0;border-radius:0 6px 6px 0}
+
+.tabs{position:sticky;top:72px;z-index:20;background:rgba(251,251,252,.88);backdrop-filter:blur(10px);border-block:1px solid var(--line);margin:0 calc(-1*clamp(16px,4vw,40px));padding:12px clamp(16px,4vw,40px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip{font:500 12.5px "Geist Mono";border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--soft);white-space:nowrap;transition:.2s}
+.chip:hover{color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip span{opacity:.55;margin-left:4px}
+
+.cat{padding:48px 0 8px}
+.cat.hide{display:none}
+.cat-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.cat-h h2{font-size:clamp(24px,2.4vw,32px);margin:0}
+.cat-h span{color:var(--soft)}
+.item{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
+.item.hide{display:none}
+.ic{flex:none;width:42px;height:42px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font:600 13px "Geist Mono"}
+.ic.d{background:#0f1115;color:#9fe3c3}
+.item h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center}
+.item p{margin:3px 0 8px;font-size:14px;color:var(--soft)}
+.fav{font:500 10.5px "Geist Mono";color:#b45309;background:#fef3c7;border-radius:4px;padding:0 6px}
+.item .ext{margin-left:auto;color:var(--soft);font-size:13px;opacity:0;transition:.2s}
+.item:hover .ext{opacity:1;color:var(--blue)}
+
+.snips{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+@media(max-width:420px){.snips{grid-template-columns:1fr}}
+.snip{padding:16px 18px}
+.snip.hide{display:none}
+.snip .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.snip .t b{font-size:15.5px}
+.snip .code .copy{opacity:1}
+
+.bm{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px}
+.bm a{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);transition:.2s}
+.bm a.hide{display:none}
+.bm a:hover{padding-left:10px;color:var(--blue)}
+.bm .fi{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font:600 11px "Geist Mono";color:var(--soft);flex:none}
+.bm div{flex:1}.bm b{display:block;font-weight:500;font-size:15px}.bm small{color:var(--soft);font-size:13px}
+
+.empty{display:none;text-align:center;padding:80px 0;color:var(--soft)}
+.empty.show{display:block}
+.empty b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px}
+
+.colophon{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
+.colophon .card b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+<nav>
+<a class="logo" href="index.html"><i></i>baseem.dev</a>
+<div class="links">
+<a href="index.html#work">Work</a><a href="index.html#exp">Experience</a><a href="resume.html">Resume</a><a href="uses.html" class="cur">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a>
+<button class="kbd" data-cmdk aria-label="Open command palette">⌘K</button>
 </div>
-<section class="sec"><span class="eyebrow mono">// snippets</span><h2>Copy-paste <em>shelf.</em></h2>
+<a class="btn pri" href="index.html#contact">Get in touch</a>
+<button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+</nav>
+<div class="mobile"><a href="index.html#work">Work</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a><a href="index.html#contact">Get in touch →</a></div>
+</div></header>
+
+<div class="wrap">
+<section class="head">
+<div class="rv">
+<span class="eyebrow mono">nerd spot · /uses</span>
+<h1>Tools I <em>actually use.</em></h1>
+<p class="lead">My setup, the CLI tools I use every day, the bookmarks I keep going back to, and the snippets I'm tired of searching for. I keep it for myself, but you're welcome to borrow anything.</p>
+<div class="searchbox"><input id="q" placeholder="Search tools, snippets, links…" aria-label="Search" autocomplete="off"><span class="kbd">/</span></div>
+<div class="count mono" id="count"></div>
+</div>
+<div class="desk rv" data-d="120" aria-hidden="true">
+<div class="scr" id="scr"></div>
+<div class="stand"></div>
+<div class="base"><div class="mug"></div><div class="kb"></div><div class="ms"></div></div>
+</div>
+</section>
+
+<div class="tabs" id="tabs">
+<button class="chip on" data-c="all">All</button>
+<button class="chip" data-c="editor">Editor</button>
+<button class="chip" data-c="terminal">Terminal</button>
+<button class="chip" data-c="dev">Dev</button>
+<button class="chip" data-c="db">Postgres</button>
+<button class="chip" data-c="snippets">Snippets</button>
+<button class="chip" data-c="bookmarks">Bookmarks</button>
+<button class="chip" data-c="hardware">Hardware</button>
+</div>
+
+<section class="cat" data-c="editor">
+<div class="cat-h"><h2>Editor</h2><span class="mono">where I live</span></div>
 <div class="grid">
-<div class="card"><b>Find slow queries</b><div class="snip"><span class="c">-- top 5 by total time</span>
-select query, calls, total_exec_time
-from pg_stat_statements
-order by 3 desc limit 5;</div></div>
-<div class="card"><b>Kill whatever's on a port</b><div class="snip"><span class="c"># usage: killport 3000</span>
-killport(){ lsof -ti :$1 | xargs kill -9; }</div></div>
-<div class="card"><b>Pretty git log</b><div class="snip">git log --graph --oneline \
-  --decorate --all</div></div>
-</div></section>
-<footer class="mono"><span>© 2026 Baseem · built on Azure Static Web Apps</span><span>GitHub · LinkedIn · cyclebyte.dev ↗</span></footer><div class="note">MOCKUP — placeholder content</div>
-</div></body></html>
+<a class="card item hov" href="#"><div class="ic">VS</div><div><h3>VS Code <span class="fav">daily</span></h3><p>Minimal UI, Vim keybindings, format on save. My settings.json is in the dotfiles repo.</p><span class="tag">editor</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">Vi</div><div><h3>VSCodeVim</h3><p>Because once you know Vim motions, you can't stop using them.</p><span class="tag">extension</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">Es</div><div><h3>ESLint + Prettier</h3><p>Formatting arguments are settled by the config file, not in code review.</p><span class="tag">extension</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">Gl</div><div><h3>GitLens</h3><p>Inline blame, so I can find out who wrote a line (usually it was me).</p><span class="tag">extension</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">Aa</div><div><h3>Geist Mono</h3><p>Font for the editor and terminal. Also the monospace font used on this site.</p><span class="tag">font</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">AI</div><div><h3>Claude Code</h3><p>Pair programmer in the terminal, mostly for refactors, tests and writing boilerplate.</p><span class="tag">ai</span></div><span class="ext">↗</span></a>
+</div>
+</section>
+
+<section class="cat" data-c="terminal">
+<div class="cat-h"><h2>Terminal</h2><span class="mono">zsh all day</span></div>
+<div class="grid">
+<a class="card item hov" href="#"><div class="ic d">$_</div><div><h3>zsh + starship <span class="fav">daily</span></h3><p>A fast prompt that shows the git branch, Node version and exit code.</p><span class="tag">shell</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic d">tm</div><div><h3>tmux</h3><p>One session per project, with panes for the server, logs and psql.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic d">fz</div><div><h3>fzf</h3><p>Fuzzy-search everything: history, files and git branches.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic d">rg</div><div><h3>ripgrep</h3><p>grep, but fast enough that I never think twice about running it.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic d">jq</div><div><h3>jq</h3><p>Query and reshape JSON in the shell, mostly API responses.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic d">zx</div><div><h3>zoxide</h3><p><code>z proj</code> jumps to the directory I mean.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
+</div>
+</section>
+
+<section class="cat" data-c="dev">
+<div class="cat-h"><h2>Dev</h2><span class="mono">build · ship · debug</span></div>
+<div class="grid">
+<a class="card item hov" href="#"><div class="ic">nv</div><div><h3>nvm / fnm</h3><p>Switch Node versions per project using an <code>.nvmrc</code> file.</p><span class="tag">node</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">gh</div><div><h3>gh CLI <span class="fav">daily</span></h3><p>Open PRs, check CI and clone repos without leaving the terminal.</p><span class="tag">git</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">az</div><div><h3>Azure CLI + SWA CLI</h3><p>Deploys this site and the Cyclebyte projects. <code>swa start</code> runs it locally.</p><span class="tag">cloud</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">🐳</div><div><h3>Docker / OrbStack</h3><p>Runs Postgres, Redis and anything else that's a pain to install directly.</p><span class="tag">containers</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">Br</div><div><h3>Bruno</h3><p>An API client that stores its collections as files in the git repo.</p><span class="tag">api</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">Pw</div><div><h3>Playwright</h3><p>End-to-end tests, plus scripted screenshots for docs and client updates.</p><span class="tag">testing</span></div><span class="ext">↗</span></a>
+</div>
+</section>
+
+<section class="cat" data-c="db">
+<div class="cat-h"><h2>Postgres</h2><span class="mono">my favourite database</span></div>
+<div class="grid">
+<a class="card item hov" href="#"><div class="ic">pg</div><div><h3>pgcli <span class="fav">daily</span></h3><p>psql with autocomplete and syntax highlighting.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">TP</div><div><h3>TablePlus</h3><p>A GUI for when I need to browse data visually rather than query it.</p><span class="tag">gui</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="#"><div class="ic">ex</div><div><h3>explain.dalibo.com</h3><p>Paste an EXPLAIN ANALYZE output and see where the time actually went.</p><span class="tag">perf</span></div><span class="ext">↗</span></a>
+</div>
+</section>
+
+<section class="cat" data-c="snippets" id="snippets">
+<div class="cat-h"><h2>Snippets</h2><span class="mono">copy-paste shelf</span></div>
+<div class="snips">
+<div class="card snip"><div class="t"><b>Top slow queries</b><span class="tag">postgres</span></div>
+<div class="code"><span class="c">-- needs pg_stat_statements</span>
+<span class="k">select</span> query, calls,
+  round(total_exec_time) <span class="k">as</span> ms
+<span class="k">from</span> pg_stat_statements
+<span class="k">order by</span> <span class="n">3</span> <span class="k">desc limit</span> <span class="n">5</span>;</div></div>
+
+<div class="card snip"><div class="t"><b>Kill whatever is on a port</b><span class="tag">bash</span></div>
+<div class="code"><span class="c"># usage: killport 3000</span>
+<span class="k">killport</span>() {
+  lsof -ti :<span class="s">"$1"</span> | xargs kill -9
+}</div></div>
+
+<div class="card snip"><div class="t"><b>Table sizes, biggest first</b><span class="tag">postgres</span></div>
+<div class="code"><span class="k">select</span> relname,
+  pg_size_pretty(pg_total_relation_size(relid))
+<span class="k">from</span> pg_catalog.pg_statio_user_tables
+<span class="k">order by</span> pg_total_relation_size(relid) <span class="k">desc</span>;</div></div>
+
+<div class="card snip"><div class="t"><b>Pretty git log</b><span class="tag">git</span></div>
+<div class="code">git log --graph --oneline \
+  --decorate --all -20</div></div>
+
+<div class="card snip"><div class="t"><b>Retry a flaky command</b><span class="tag">bash</span></div>
+<div class="code"><span class="k">retry</span>() { <span class="k">for</span> i <span class="k">in</span> {<span class="n">1</span>..<span class="n">5</span>}; <span class="k">do</span>
+  <span class="s">"$@"</span> && <span class="k">return</span>; sleep $((i*i))
+<span class="k">done</span>; <span class="k">return</span> <span class="n">1</span>; }</div></div>
+
+<div class="card snip"><div class="t"><b>Graceful Node shutdown</b><span class="tag">node</span></div>
+<div class="code"><span class="k">for</span> (<span class="k">const</span> sig <span class="k">of</span> [<span class="s">'SIGINT'</span>, <span class="s">'SIGTERM'</span>])
+  process.on(sig, <span class="k">async</span> () => {
+    <span class="k">await</span> server.close(); <span class="k">await</span> pool.end()
+    process.exit(<span class="n">0</span>)
+  })</div></div>
+</div>
+</section>
+
+<section class="cat" data-c="bookmarks" id="bookmarks">
+<div class="cat-h"><h2>Bookmarks</h2><span class="mono">tabs I keep reopening</span></div>
+<div class="bm">
+<a href="#"><span class="fi">M</span><div><b>MDN Web Docs</b><small>The reference for HTML, CSS and JS</small></div>↗</a>
+<a href="#"><span class="fi">UI</span><div><b>Use The Index, Luke</b><small>SQL indexing explained properly</small></div>↗</a>
+<a href="#"><span class="fi">PG</span><div><b>Postgres docs</b><small>Genuinely good docs</small></div>↗</a>
+<a href="#"><span class="fi">NB</span><div><b>Node.js best practices</b><small>A big checklist on GitHub</small></div>↗</a>
+<a href="#"><span class="fi">SC</span><div><b>ShellCheck</b><small>Lints my bash before it breaks anything</small></div>↗</a>
+<a href="#"><span class="fi">CG</span><div><b>crontab.guru</b><small>Because nobody remembers cron syntax</small></div>↗</a>
+<a href="#"><span class="fi">RG</span><div><b>regex101</b><small>Test and explain regexes</small></div>↗</a>
+<a href="#"><span class="fi">CI</span><div><b>caniuse</b><small>Check browser support before shipping</small></div>↗</a>
+<a href="#"><span class="fi">HN</span><div><b>Hacker News</b><small>Read with self-control (or not)</small></div>↗</a>
+</div>
+</section>
+
+<section class="cat" data-c="hardware">
+<div class="cat-h"><h2>Hardware</h2><span class="mono">the desk</span></div>
+<div class="grid">
+<div class="card item"><div class="ic">💻</div><div><h3>Laptop</h3><p>Model / specs placeholder</p><span class="tag">computer</span></div></div>
+<div class="card item"><div class="ic">🖥</div><div><h3>27" 4K monitor</h3><p>Editor on the left, browser on the right</p><span class="tag">display</span></div></div>
+<div class="card item"><div class="ic">⌨</div><div><h3>Mechanical keyboard</h3><p>Model placeholder, with quiet switches because the kids are asleep</p><span class="tag">input</span></div></div>
+<div class="card item"><div class="ic">🎧</div><div><h3>Headset</h3><p>For interviews and client calls</p><span class="tag">audio</span></div></div>
+</div>
+</section>
+
+<div class="empty" id="empty"><b>Nothing matches that.</b>Try “postgres”, “bash” or “git”.</div>
+
+<section class="cat" style="padding-bottom:40px">
+<div class="cat-h"><h2>Colophon</h2><span class="mono">how this site is built</span></div>
+<div class="colophon">
+<div class="card"><b>Plain HTML + CSS</b><span class="soft" style="font-size:14.5px">No framework and no build step. View source and it's all there.</span></div>
+<div class="card"><b>Azure Static Web Apps</b><span class="soft" style="font-size:14.5px">Free tier, global CDN, preview URLs for every PR.</span></div>
+<div class="card"><b>GitHub Actions</b><span class="soft" style="font-size:14.5px">Push to main and it's live about 40 seconds later.</span></div>
+<div class="card"><b>Geist + Geist Mono</b><span class="soft" style="font-size:14.5px">Same type and grid as cyclebyte.dev, so the two sites read as twins.</span></div>
+</div>
+</section>
+</div>
+
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">Resume, projects and nerd spot of a full-stack engineer. The personal twin of cyclebyte.dev.</p></div>
+<div><h5>Site</h5><a href="index.html#work">Work</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="project.html">Case study</a></div>
+<div><h5>Elsewhere</h5><a href="https://github.com/ba5eem">GitHub ↗</a><a href="#">LinkedIn ↗</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
+<div><h5>Contact</h5><a href="mailto:hello@baseem.dev">hello@baseem.dev</a><a href="#">Book a call</a><a href="#" data-cmdk>Press ⌘K</a></div>
+</div>
+<div class="foot-b mono"><span>© <span data-year></span> Baseem · Cebu, PH</span><span>Static HTML · Azure Static Web Apps · no trackers</span></div>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+{
+const q=document.getElementById('q'),cats=[...document.querySelectorAll('.cat[data-c]')],chips=[...document.querySelectorAll('#tabs .chip')];
+const units=()=>document.querySelectorAll('.cat[data-c] .item, .cat[data-c] .snip, .bm a');
+let cur='all';
+// counts on chips
+chips.forEach(c=>{if(c.dataset.c==='all')return;const s=document.querySelector(`.cat[data-c="${c.dataset.c}"]`);const n=s.querySelectorAll('.item,.snip,.bm a').length;c.insertAdjacentHTML('beforeend',`<span>${n}</span>`)});
+const apply=()=>{
+ const t=q.value.trim().toLowerCase();let shown=0;
+ cats.forEach(s=>{
+  const inCat=cur==='all'||s.dataset.c===cur;let any=0;
+  s.querySelectorAll('.item,.snip,.bm a').forEach(u=>{const ok=inCat&&(!t||u.textContent.toLowerCase().includes(t));u.classList.toggle('hide',!ok);if(ok){any++;shown++}});
+  s.classList.toggle('hide',!any);
+ });
+ document.getElementById('empty').classList.toggle('show',!shown);
+ document.getElementById('count').textContent=`${shown} of ${units().length} things`+(t?` matching “${q.value.trim()}”`:'');
+};
+chips.forEach(c=>c.onclick=()=>{cur=c.dataset.c;chips.forEach(x=>x.classList.toggle('on',x===c));apply();scrollTo({top:document.getElementById('tabs').offsetTop-72,behavior:'smooth'})});
+q.addEventListener('input',apply);
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!e.metaKey&&!e.ctrlKey){e.preventDefault();q.focus()}if(e.key==='Escape'&&document.activeElement===q){q.value='';apply();q.blur()}});
+apply();
+
+// desk screen
+const lines=['<span class="d"># ~/.zshrc (excerpt)</span>','<span class="k">alias</span> gs=<span class="g">"git status -sb"</span>','<span class="k">alias</span> dc=<span class="g">"docker compose"</span>','<span class="k">alias</span> pg=<span class="g">"pgcli $DATABASE_URL"</span>','<span class="k">eval</span> "$(starship init zsh)"','<span class="k">eval</span> "$(zoxide init zsh)"','<span class="k">export</span> EDITOR=<span class="g">code</span>','<span class="d"># ☕ x3</span>'];
+const scr=document.getElementById('scr');let i=0;const s=()=>{if(i>=lines.length)return;scr.innerHTML+=lines[i++]+'<br>';setTimeout(s,matchMedia('(prefers-reduced-motion: reduce)').matches?0:260)};setTimeout(s,400);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study: Report engine rewrite — Baseem</title>
+<meta name="description" content="How I took a 40-second Postgres report to 400ms with materialized views, streaming and a flag-gated rollout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);width:0;z-index:60}
+.crumb{padding-top:40px;color:var(--soft)}.crumb a:hover{color:var(--blue)}
+.ph{padding:22px 0 40px;max-width:880px}
+.ph h1{font-size:clamp(38px,5vw,64px)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin-bottom:56px}
+@media(max-width:700px){.meta{grid-template-columns:1fr 1fr}}
+.meta div{padding:16px 18px;border-right:1px solid var(--line)}
+.meta div:last-child{border:0}
+.meta span{display:block;color:var(--soft);font:500 11.5px "Geist Mono";text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta b{font-weight:500}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:64px}
+@media(max-width:700px){.big{grid-template-columns:1fr}}
+.big .card{padding:24px}
+.big b{display:block;font-size:clamp(40px,5vw,60px);letter-spacing:-.05em;line-height:1;color:var(--blue);font-weight:600}
+.big span{color:var(--soft)}
+.big small{display:block;margin-top:8px;font:500 12px "Geist Mono";color:var(--soft)}
+.body{display:grid;grid-template-columns:220px minmax(0,720px);gap:clamp(24px,5vw,72px);padding-bottom:40px}
+@media(max-width:900px){.body{grid-template-columns:1fr}.toc{display:none}}
+.toc{position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+.toc a{padding:6px 14px;color:var(--soft);font-size:14px;border-left:2px solid transparent;margin-left:-1px;transition:.2s}
+.toc a.on{color:var(--ink);border-color:var(--blue)}
+article h2{font-size:clamp(26px,2.6vw,34px);margin:56px 0 14px}
+article h2:first-child{margin-top:0}
+article h2 small{display:block;font:500 12px "Geist Mono";color:var(--blue);letter-spacing:0;margin-bottom:6px}
+article p,article li{font-size:17px;line-height:1.75;color:#2e323b}
+article ul{padding-left:20px}article li::marker{color:var(--blue)}
+article .code{margin:22px 0;font-size:13px}
+.callout{border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:14px 18px;margin:24px 0;font-size:16px}
+.callout b{color:var(--blue)}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:24px 0}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.flow .n{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:500 13px "Geist Mono";background:var(--bg)}
+.flow .n.b{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+.flow .a{color:var(--soft)}
+.cap{text-align:center;color:var(--soft);font:500 12px "Geist Mono";margin-top:14px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+@media(max-width:600px){.compare{grid-template-columns:1fr}}
+.compare .card h4{margin:0 0 8px;font:500 12px "Geist Mono";text-transform:uppercase}
+.compare .bad h4{color:#dc2626}.compare .good h4{color:var(--green)}
+.compare ul{margin:0;padding-left:18px}.compare li{font-size:15px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
+@media(max-width:700px){.next{grid-template-columns:1fr}}
+.next .card span{color:var(--soft);font:500 12px "Geist Mono"}
+.next .card b{display:block;font-size:19px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header><div class="wrap">
+<nav>
+<a class="logo" href="index.html"><i></i>baseem.dev</a>
+<div class="links">
+<a href="index.html#work" class="cur">Work</a><a href="index.html#exp">Experience</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a>
+<button class="kbd" data-cmdk aria-label="Open command palette">⌘K</button>
+</div>
+<a class="btn pri" href="index.html#contact">Get in touch</a>
+<button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+</nav>
+<div class="mobile"><a href="index.html#work">Work</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a><a href="index.html#contact">Get in touch →</a></div>
+</div></header>
+
+<div class="wrap">
+<div class="crumb mono"><a href="index.html#work">← all projects</a> / case study</div>
+<div class="ph rv">
+<span class="eyebrow mono">case study · 2023</span>
+<h1>From 40 seconds <em>to 400 ms,</em> with zero downtime.</h1>
+<p class="lead">How I rebuilt the reporting engine for a B2B SaaS product without stopping the traffic it served.</p>
+</div>
+<div class="meta rv">
+<div><span>Role</span><b>Senior engineer, lead</b></div>
+<div><span>Timeline</span><b>6 weeks</b></div>
+<div><span>Team</span><b>Me + 1 eng + PM</b></div>
+<div><span>Stack</span><b>Postgres · Node · React</b></div>
+</div>
+<div class="big">
+<div class="card rv"><b>100×</b><span>faster p95 load time</span><small>40.2s → 0.41s</small></div>
+<div class="card rv" data-d="80"><b>−62%</b><span>database CPU at peak</span><small>freed the box for 2 more years</small></div>
+<div class="card rv" data-d="160"><b>0</b><span>minutes of downtime</span><small>flag-gated rollout</small></div>
+</div>
+
+<div class="body">
+<nav class="toc mono" id="toc"><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#build">Build</a><a href="#rollout">Rollout</a><a href="#results">Results</a><a href="#learned">What I'd change</a></nav>
+<article>
+<h2 id="problem"><small>01 · problem</small>The report everyone used was the slowest page</h2>
+<p>The monthly account report computed everything at request time: 14 joins over a 60M-row ledger table. p95 was 40 seconds. Users assumed it had hung and refreshed, which started the same query again and roughly doubled the load.</p>
+<div class="callout"><b>Constraint:</b> no maintenance window. Customers in three timezones used this report every day.</div>
+
+<h2 id="approach"><small>02 · approach</small>Precompute what's stable, stream the rest</h2>
+<p>Most of the report covered history that never changed. Only today's rows were live. So the plan was to precompute the history and query only the fresh slice.</p>
+<div class="diagram">
+<div class="flow"><span class="n">ledger (60M)</span><span class="a">→</span><span class="n b">mv_daily (refresh/5m)</span><span class="a">+</span><span class="n">today's rows</span><span class="a">→</span><span class="n b">Node stream</span><span class="a">→</span><span class="n">React table</span></div>
+<div class="cap">fig 1 · new read path</div>
+</div>
+<div class="compare">
+<div class="card bad"><h4>Before</h4><ul><li>14 joins at request time</li><li>Whole result buffered in memory</li><li>No cache, no limit</li></ul></div>
+<div class="card good"><h4>After</h4><ul><li>Daily rollups precomputed</li><li>Rows streamed as CSV/JSON</li><li>Concurrent refresh, no locks</li></ul></div>
+</div>
+
+<h2 id="build"><small>03 · build</small>The core of it</h2>
+<div class="code"><span class="k">create materialized view</span> mv_daily <span class="k">as</span>
+<span class="k">select</span> account_id, date_trunc(<span class="s">'day'</span>, ts) <span class="k">as</span> d, sum(amount) <span class="k">as</span> total
+<span class="k">from</span> ledger <span class="k">where</span> ts &lt; current_date
+<span class="k">group by</span> <span class="n">1</span>, <span class="n">2</span>;
+<span class="k">create unique index on</span> mv_daily (account_id, d);  <span class="c">-- enables CONCURRENTLY</span></div>
+<p>On the Node side, I replaced the buffer-then-send handler with a cursor-backed stream. Memory stayed flat no matter how large the account was.</p>
+<div class="code"><span class="k">const</span> stream = client.query(<span class="k">new</span> QueryStream(sql, [id]))
+stream.pipe(toCSV()).pipe(res)</div>
+
+<h2 id="rollout"><small>04 · rollout</small>Shadow, compare, flip</h2>
+<ul><li>Week 1–2: the new path ran in shadow mode, and its results were compared row by row with the old path.</li><li>Week 3: flag turned on for internal accounts, then 10% of customers.</li><li>Week 4: 100%. The old code was deleted in week 6.</li></ul>
+
+<h2 id="results"><small>05 · results</small>Numbers</h2>
+<p>p95 dropped from 40.2s to 0.41s, and peak DB CPU fell 62%. Support tickets about slow reports went from about 20 a month to zero. Because the database had capacity again, we pushed back a planned hardware upgrade by two years.</p>
+
+<h2 id="learned"><small>06 · reflection</small>What I'd do differently</h2>
+<p>I'd add the comparison harness on day one instead of week two. It caught two rounding bugs that unit tests missed. I'd also write the runbook for refreshing the view before launch, not after the first time we needed it.</p>
+
+<div class="next">
+<a class="card" href="index.html#work"><span>← back</span><b>All projects</b></a>
+<a class="card" href="#" style="text-align:right"><span>next case study →</span><b>Cyclebyte client portal</b></a>
+</div>
+</article>
+</div>
+</div>
+
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">Resume, projects and nerd spot of a full-stack engineer. The personal twin of cyclebyte.dev.</p></div>
+<div><h5>Site</h5><a href="index.html#work">Work</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="project.html">Case study</a></div>
+<div><h5>Elsewhere</h5><a href="https://github.com/ba5eem">GitHub ↗</a><a href="#">LinkedIn ↗</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
+<div><h5>Contact</h5><a href="mailto:hello@baseem.dev">hello@baseem.dev</a><a href="#">Book a call</a><a href="#" data-cmdk>Press ⌘K</a></div>
+</div>
+<div class="foot-b mono"><span>© <span data-year></span> Baseem · Cebu, PH</span><span>Static HTML · Azure Static Web Apps · no trackers</span></div>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const toc=[...document.querySelectorAll('#toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)toc.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('article h2[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
