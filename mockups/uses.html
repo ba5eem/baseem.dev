@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nerd spot — tools, snippets &amp; bookmarks · Baseem</title>
-<meta name="description" content="The tools, editor setup, CLI favourites, snippets and bookmarks Baseem uses every day.">
+<title>Nerd spot — tools, snippets &amp; bookmarks · Baseem Missaghi</title>
+<meta name="description" content="Baseem Missaghi — software engineer with 8 years across research platforms, cloud infrastructure and full-stack apps (UH Applied Research Lab, Microsoft, Cyclebyte).">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -198,7 +198,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <div class="rv">
 <span class="eyebrow mono">nerd spot · /uses</span>
 <h1>Tools I <em>actually use.</em></h1>
-<p class="lead">My setup, the CLI tools I use every day, the bookmarks I keep going back to, and the snippets I'm tired of searching for. I keep it for myself, but you're welcome to borrow anything.</p>
+<p class="lead">The stack behind my work at UH ARL, Microsoft and Cyclebyte, plus snippets and links I keep coming back to. I keep it mostly for myself, but you're welcome to borrow anything.</p>
 <div class="searchbox"><input id="q" placeholder="Search tools, snippets, links…" aria-label="Search" autocomplete="off"><span class="kbd">/</span></div>
 <div class="count mono" id="count"></div>
 </div>
@@ -211,73 +211,75 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 
 <div class="tabs" id="tabs">
 <button class="chip on" data-c="all">All</button>
-<button class="chip" data-c="editor">Editor</button>
-<button class="chip" data-c="terminal">Terminal</button>
-<button class="chip" data-c="dev">Dev</button>
-<button class="chip" data-c="db">Postgres</button>
+<button class="chip" data-c="devops">Cloud &amp; DevOps</button>
+<button class="chip" data-c="backend">Backend &amp; data</button>
+<button class="chip" data-c="frontend">Frontend &amp; mobile</button>
+<button class="chip" data-c="iot">IoT</button>
 <button class="chip" data-c="snippets">Snippets</button>
-<button class="chip" data-c="bookmarks">Bookmarks</button>
-<button class="chip" data-c="hardware">Hardware</button>
+<button class="chip" data-c="reading">Writing &amp; press</button>
 </div>
 
-<section class="cat" data-c="editor">
-<div class="cat-h"><h2>Editor</h2><span class="mono">where I live</span></div>
+<section class="cat" data-c="devops">
+<div class="cat-h"><h2>Cloud &amp; DevOps</h2><span class="mono">where most of my time goes</span></div>
 <div class="grid">
-<a class="card item hov" href="#"><div class="ic">VS</div><div><h3>VS Code <span class="fav">daily</span></h3><p>Minimal UI, Vim keybindings, format on save. My settings.json is in the dotfiles repo.</p><span class="tag">editor</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">Vi</div><div><h3>VSCodeVim</h3><p>Because once you know Vim motions, you can't stop using them.</p><span class="tag">extension</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">Es</div><div><h3>ESLint + Prettier</h3><p>Formatting arguments are settled by the config file, not in code review.</p><span class="tag">extension</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">Gl</div><div><h3>GitLens</h3><p>Inline blame, so I can find out who wrote a line (usually it was me).</p><span class="tag">extension</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">Aa</div><div><h3>Geist Mono</h3><p>Font for the editor and terminal. Also the monospace font used on this site.</p><span class="tag">font</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">AI</div><div><h3>Claude Code</h3><p>Pair programmer in the terminal, mostly for refactors, tests and writing boilerplate.</p><span class="tag">ai</span></div><span class="ext">↗</span></a>
-</div>
-</section>
-
-<section class="cat" data-c="terminal">
-<div class="cat-h"><h2>Terminal</h2><span class="mono">zsh all day</span></div>
-<div class="grid">
-<a class="card item hov" href="#"><div class="ic d">$_</div><div><h3>zsh + starship <span class="fav">daily</span></h3><p>A fast prompt that shows the git branch, Node version and exit code.</p><span class="tag">shell</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic d">tm</div><div><h3>tmux</h3><p>One session per project, with panes for the server, logs and psql.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic d">fz</div><div><h3>fzf</h3><p>Fuzzy-search everything: history, files and git branches.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic d">rg</div><div><h3>ripgrep</h3><p>grep, but fast enough that I never think twice about running it.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic d">jq</div><div><h3>jq</h3><p>Query and reshape JSON in the shell, mostly API responses.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic d">zx</div><div><h3>zoxide</h3><p><code>z proj</code> jumps to the directory I mean.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://kubernetes.io"><div class="ic d">k8</div><div><h3>Kubernetes</h3><p>I moved the HPC portal to multi-tenant Kubernetes at UH ARL / MHPCC.</p><span class="tag">orchestration</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://www.ansible.com"><div class="ic d">an</div><div><h3>Ansible</h3><p>I set the team's automation standards for deployments with it.</p><span class="tag">automation</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://docs.docker.com/engine/swarm/"><div class="ic d">🐳</div><div><h3>Docker &amp; Swarm</h3><p>The microservices that made UKIRT telescope operations remote-capable run on it.</p><span class="tag">containers</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://azure.microsoft.com"><div class="ic">az</div><div><h3>Azure</h3><p>I used it for one-click VM sandboxes from YAML templates and for workflow automation. It also hosts this site.</p><span class="tag">cloud</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://github.com/features/actions"><div class="ic">gh</div><div><h3>GitHub Actions / Azure DevOps</h3><p>I use them for CI/CD pipelines, including the one that deploys this site.</p><span class="tag">ci/cd</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://www.terraform.io"><div class="ic">tf</div><div><h3>Terraform &amp; Helm</h3><p>Infrastructure-as-code and Kubernetes packaging.</p><span class="tag">iac</span></div><span class="ext">↗</span></a>
 </div>
 </section>
 
-<section class="cat" data-c="dev">
-<div class="cat-h"><h2>Dev</h2><span class="mono">build · ship · debug</span></div>
+<section class="cat" data-c="backend">
+<div class="cat-h"><h2>Backend &amp; data</h2><span class="mono">the core stack</span></div>
 <div class="grid">
-<a class="card item hov" href="#"><div class="ic">nv</div><div><h3>nvm / fnm</h3><p>Switch Node versions per project using an <code>.nvmrc</code> file.</p><span class="tag">node</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">gh</div><div><h3>gh CLI <span class="fav">daily</span></h3><p>Open PRs, check CI and clone repos without leaving the terminal.</p><span class="tag">git</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">az</div><div><h3>Azure CLI + SWA CLI</h3><p>Deploys this site and the Cyclebyte projects. <code>swa start</code> runs it locally.</p><span class="tag">cloud</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">🐳</div><div><h3>Docker / OrbStack</h3><p>Runs Postgres, Redis and anything else that's a pain to install directly.</p><span class="tag">containers</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">Br</div><div><h3>Bruno</h3><p>An API client that stores its collections as files in the git repo.</p><span class="tag">api</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">Pw</div><div><h3>Playwright</h3><p>End-to-end tests, plus scripted screenshots for docs and client updates.</p><span class="tag">testing</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://nodejs.org"><div class="ic">js</div><div><h3>Node.js</h3><p>My main backend runtime for APIs, SerialPort hardware bridges and automation.</p><span class="tag">runtime</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://www.postgresql.org"><div class="ic">pg</div><div><h3>PostgreSQL</h3><p>My default database, and one I've also taught in bootcamp.</p><span class="tag">database</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://redis.io"><div class="ic">rd</div><div><h3>Redis</h3><p>For caching and queues.</p><span class="tag">database</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://www.gnu.org/software/bash/"><div class="ic d">$_</div><div><h3>bash</h3><p>Glue for everything, from UKIRT automation to JAMF integrations.</p><span class="tag">shell</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://www.python.org"><div class="ic">py</div><div><h3>Python</h3><p>For data work, scripting and drone path planning.</p><span class="tag">language</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://grafana.com"><div class="ic">gf</div><div><h3>Grafana</h3><p>Dashboards for the LoRa/MQTT wearable data.</p><span class="tag">observability</span></div><span class="ext">↗</span></a>
 </div>
 </section>
 
-<section class="cat" data-c="db">
-<div class="cat-h"><h2>Postgres</h2><span class="mono">my favourite database</span></div>
+<section class="cat" data-c="frontend">
+<div class="cat-h"><h2>Frontend &amp; mobile</h2><span class="mono">what people see</span></div>
 <div class="grid">
-<a class="card item hov" href="#"><div class="ic">pg</div><div><h3>pgcli <span class="fav">daily</span></h3><p>psql with autocomplete and syntax highlighting.</p><span class="tag">cli</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">TP</div><div><h3>TablePlus</h3><p>A GUI for when I need to browse data visually rather than query it.</p><span class="tag">gui</span></div><span class="ext">↗</span></a>
-<a class="card item hov" href="#"><div class="ic">ex</div><div><h3>explain.dalibo.com</h3><p>Paste an EXPLAIN ANALYZE output and see where the time actually went.</p><span class="tag">perf</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://react.dev"><div class="ic">re</div><div><h3>React</h3><p>Dashboards, the Common Operating Picture and research tools. I've also taught it at NuCamp.</p><span class="tag">ui</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://reactnative.dev"><div class="ic">rn</div><div><h3>React Native</h3><p>I built the maritime AR iOS app with it.</p><span class="tag">mobile</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://nextjs.org"><div class="ic">nx</div><div><h3>Next.js</h3><p>For server-rendered React apps.</p><span class="tag">framework</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://web.dev/explore/progressive-web-apps"><div class="ic">pw</div><div><h3>PWAs</h3><p>The UH Cancer Center meal-logging app is one: it works on any phone with no app store.</p><span class="tag">web</span></div><span class="ext">↗</span></a>
+</div>
+</section>
+
+<section class="cat" data-c="iot">
+<div class="cat-h"><h2>IoT &amp; hardware</h2><span class="mono">things with antennas</span></div>
+<div class="grid">
+<a class="card item hov" href="https://lora-alliance.org"><div class="ic d">lo</div><div><h3>LoRa · BLE · MQTT</h3><p>The radio links for the wearable comms project.</p><span class="tag">radio</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://www.raspberrypi.com"><div class="ic">pi</div><div><h3>Raspberry Pi</h3><p>The single-board computer behind the maritime AR system.</p><span class="tag">sbc</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://www.espressif.com/en/products/socs/esp32"><div class="ic">32</div><div><h3>ESP32 · Feather · Arduino</h3><p>Microcontrollers for sensor prototyping, the subject of my IEEE paper.</p><span class="tag">mcu</span></div><span class="ext">↗</span></a>
+<a class="card item hov" href="https://serialport.io"><div class="ic">sp</div><div><h3>Node SerialPort</h3><p>Reads hardware data into Node.</p><span class="tag">library</span></div><span class="ext">↗</span></a>
 </div>
 </section>
 
 <section class="cat" data-c="snippets" id="snippets">
 <div class="cat-h"><h2>Snippets</h2><span class="mono">copy-paste shelf</span></div>
 <div class="snips">
-<div class="card snip"><div class="t"><b>Top slow queries</b><span class="tag">postgres</span></div>
-<div class="code"><span class="c">-- needs pg_stat_statements</span>
-<span class="k">select</span> query, calls,
-  round(total_exec_time) <span class="k">as</span> ms
-<span class="k">from</span> pg_stat_statements
-<span class="k">order by</span> <span class="n">3</span> <span class="k">desc limit</span> <span class="n">5</span>;</div></div>
+<div class="card snip"><div class="t"><b>Pods that aren't Running</b><span class="tag">kubernetes</span></div>
+<div class="code">kubectl get pods -A \
+  --field-selector=status.phase!=Running</div></div>
+
+<div class="card snip"><div class="t"><b>Swarm service status</b><span class="tag">docker</span></div>
+<div class="code">docker service ls
+docker service ps &lt;svc&gt; --no-trunc</div></div>
+
+<div class="card snip"><div class="t"><b>Ansible dry run</b><span class="tag">ansible</span></div>
+<div class="code">ansible-playbook site.yml \
+  -i inventory --check --diff</div></div>
 
 <div class="card snip"><div class="t"><b>Kill whatever is on a port</b><span class="tag">bash</span></div>
-<div class="code"><span class="c"># usage: killport 3000</span>
-<span class="k">killport</span>() {
+<div class="code"><span class="k">killport</span>() {
   lsof -ti :<span class="s">"$1"</span> | xargs kill -9
 }</div></div>
 
@@ -287,57 +289,30 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <span class="k">from</span> pg_catalog.pg_statio_user_tables
 <span class="k">order by</span> pg_total_relation_size(relid) <span class="k">desc</span>;</div></div>
 
-<div class="card snip"><div class="t"><b>Pretty git log</b><span class="tag">git</span></div>
-<div class="code">git log --graph --oneline \
-  --decorate --all -20</div></div>
-
-<div class="card snip"><div class="t"><b>Retry a flaky command</b><span class="tag">bash</span></div>
-<div class="code"><span class="k">retry</span>() { <span class="k">for</span> i <span class="k">in</span> {<span class="n">1</span>..<span class="n">5</span>}; <span class="k">do</span>
-  <span class="s">"$@"</span> && <span class="k">return</span>; sleep $((i*i))
-<span class="k">done</span>; <span class="k">return</span> <span class="n">1</span>; }</div></div>
-
-<div class="card snip"><div class="t"><b>Graceful Node shutdown</b><span class="tag">node</span></div>
-<div class="code"><span class="k">for</span> (<span class="k">const</span> sig <span class="k">of</span> [<span class="s">'SIGINT'</span>, <span class="s">'SIGTERM'</span>])
-  process.on(sig, <span class="k">async</span> () => {
-    <span class="k">await</span> server.close(); <span class="k">await</span> pool.end()
-    process.exit(<span class="n">0</span>)
-  })</div></div>
+<div class="card snip"><div class="t"><b>Subscribe to an MQTT topic</b><span class="tag">iot</span></div>
+<div class="code">mosquitto_sub -h localhost \
+  -t <span class="s">'wearable/#'</span> -v</div></div>
 </div>
 </section>
 
-<section class="cat" data-c="bookmarks" id="bookmarks">
-<div class="cat-h"><h2>Bookmarks</h2><span class="mono">tabs I keep reopening</span></div>
+<section class="cat" data-c="reading" id="bookmarks">
+<div class="cat-h"><h2>Writing &amp; press</h2><span class="mono">things with my name on them</span></div>
 <div class="bm">
-<a href="#"><span class="fi">M</span><div><b>MDN Web Docs</b><small>The reference for HTML, CSS and JS</small></div>↗</a>
-<a href="#"><span class="fi">UI</span><div><b>Use The Index, Luke</b><small>SQL indexing explained properly</small></div>↗</a>
-<a href="#"><span class="fi">PG</span><div><b>Postgres docs</b><small>Genuinely good docs</small></div>↗</a>
-<a href="#"><span class="fi">NB</span><div><b>Node.js best practices</b><small>A big checklist on GitHub</small></div>↗</a>
-<a href="#"><span class="fi">SC</span><div><b>ShellCheck</b><small>Lints my bash before it breaks anything</small></div>↗</a>
-<a href="#"><span class="fi">CG</span><div><b>crontab.guru</b><small>Because nobody remembers cron syntax</small></div>↗</a>
-<a href="#"><span class="fi">RG</span><div><b>regex101</b><small>Test and explain regexes</small></div>↗</a>
-<a href="#"><span class="fi">CI</span><div><b>caniuse</b><small>Check browser support before shipping</small></div>↗</a>
-<a href="#"><span class="fi">HN</span><div><b>Hacker News</b><small>Read with self-control (or not)</small></div>↗</a>
+<a href="https://tinyurl.com/IEEE-BASEEM"><span class="fi">IE</span><div><b>Reconfigurable Packages for Low Cost Sensor Prototyping</b><small>IEEE · 2020</small></div>↗</a>
+<a href="https://tinyurl.com/forecastapp"><span class="fi">UH</span><div><b>UH-developed tool helps forecast COVID-19</b><small>UH News · 2020</small></div>↗</a>
+<a href="#"><span class="fi">UH</span><div><b>ARL at UH provides support for Hawaiʻi during emergencies</b><small>UH News</small></div>↗</a>
+<a href="https://tinyurl.com/aishud"><span class="fi">HB</span><div><b>A UH Incubator Aims to Take Ideas to Market</b><small>Hawaii Business · 2022</small></div>↗</a>
 </div>
 </section>
 
-<section class="cat" data-c="hardware">
-<div class="cat-h"><h2>Hardware</h2><span class="mono">the desk</span></div>
-<div class="grid">
-<div class="card item"><div class="ic">💻</div><div><h3>Laptop</h3><p>Model / specs placeholder</p><span class="tag">computer</span></div></div>
-<div class="card item"><div class="ic">🖥</div><div><h3>27" 4K monitor</h3><p>Editor on the left, browser on the right</p><span class="tag">display</span></div></div>
-<div class="card item"><div class="ic">⌨</div><div><h3>Mechanical keyboard</h3><p>Model placeholder, with quiet switches because the kids are asleep</p><span class="tag">input</span></div></div>
-<div class="card item"><div class="ic">🎧</div><div><h3>Headset</h3><p>For interviews and client calls</p><span class="tag">audio</span></div></div>
-</div>
-</section>
-
-<div class="empty" id="empty"><b>Nothing matches that.</b>Try “postgres”, “bash” or “git”.</div>
+<div class="empty" id="empty"><b>Nothing matches that.</b>Try “kubernetes”, “bash” or “lora”.</div>
 
 <section class="cat" style="padding-bottom:40px">
 <div class="cat-h"><h2>Colophon</h2><span class="mono">how this site is built</span></div>
 <div class="colophon">
 <div class="card"><b>Plain HTML + CSS</b><span class="soft" style="font-size:14.5px">No framework and no build step. View source and it's all there.</span></div>
-<div class="card"><b>Azure Static Web Apps</b><span class="soft" style="font-size:14.5px">Free tier, global CDN, preview URLs for every PR.</span></div>
-<div class="card"><b>GitHub Actions</b><span class="soft" style="font-size:14.5px">Push to main and it's live about 40 seconds later.</span></div>
+<div class="card"><b>Azure Static Web Apps</b><span class="soft" style="font-size:14.5px">Global CDN, plus a preview URL for every pull request.</span></div>
+<div class="card"><b>GitHub Actions</b><span class="soft" style="font-size:14.5px">Every push to main deploys automatically.</span></div>
 <div class="card"><b>Geist + Geist Mono</b><span class="soft" style="font-size:14.5px">Same type and grid as cyclebyte.dev, so the two sites read as twins.</span></div>
 </div>
 </section>
@@ -345,12 +320,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 
 <footer><div class="wrap">
 <div class="foot">
-<div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">Resume, projects and nerd spot of a full-stack engineer. The personal twin of cyclebyte.dev.</p></div>
+<div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">Resume, projects and nerd spot of Baseem Missaghi, software engineer. The personal twin of cyclebyte.dev.</p></div>
 <div><h5>Site</h5><a href="index.html#work">Work</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="project.html">Case study</a></div>
-<div><h5>Elsewhere</h5><a href="https://github.com/ba5eem">GitHub ↗</a><a href="#">LinkedIn ↗</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
-<div><h5>Contact</h5><a href="mailto:hello@baseem.dev">hello@baseem.dev</a><a href="#">Book a call</a><a href="#" data-cmdk>Press ⌘K</a></div>
+<div><h5>Elsewhere</h5><a href="https://github.com/ba5eem">GitHub ↗</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
+<div><h5>Contact</h5><a href="mailto:baseem@gmail.com">baseem@gmail.com</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn</a><a href="#" data-cmdk>Press ⌘K</a></div>
 </div>
-<div class="foot-b mono"><span>© <span data-year></span> Baseem · Cebu, PH</span><span>Static HTML · Azure Static Web Apps · no trackers</span></div>
+<div class="foot-b mono"><span>© <span data-year></span> Baseem Missaghi · Cebu, PH</span><span>Static HTML · Azure Static Web Apps · no trackers</span></div>
 </div></footer>
 
 <script>
@@ -391,8 +366,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
   const items = [
     ['Home', 'index.html', 'page'], ['Projects', 'index.html#work', 'section'], ['Experience', 'index.html#exp', 'section'],
     ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'resume.html#pdf', 'file'],
-    ['Case study: Report engine rewrite', 'project.html', 'project'], ['Nerd spot / uses', 'uses.html', 'page'],
-    ['Snippets', 'uses.html#snippets', 'section'], ['Bookmarks', 'uses.html#bookmarks', 'section'],
+    ['Case study: UKIRT remote operations', 'project.html', 'project'], ['Nerd spot / uses', 'uses.html', 'page'],
+    ['Snippets', 'uses.html#snippets', 'section'], ["Publications & press", "uses.html#bookmarks", "section"],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
     ['Copy email', '#copy-email', 'action'], ['Contact', 'index.html#contact', 'section']
   ];
@@ -407,7 +382,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
   };
   const open = () => { pal.classList.add('open'); inp.value = ''; sel = 0; draw(); inp.focus(); };
   const close = () => pal.classList.remove('open');
-  const go = i => { if (!i) return; close(); if (i[1] === '#copy-email') { navigator.clipboard.writeText('hello@baseem.dev'); toast('Copied hello@baseem.dev'); } else location.href = i[1]; };
+  const go = i => { if (!i) return; close(); if (i[1] === '#copy-email') { navigator.clipboard.writeText('baseem@gmail.com'); toast('Copied baseem@gmail.com'); } else location.href = i[1]; };
   inp.addEventListener('input', () => { sel = 0; draw(); });
   ul.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(shown[[...ul.children].indexOf(a.parentElement)]); });
   pal.addEventListener('click', e => e.target === pal && close());
@@ -431,15 +406,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 const q=document.getElementById('q'),cats=[...document.querySelectorAll('.cat[data-c]')],chips=[...document.querySelectorAll('#tabs .chip')];
 const units=()=>document.querySelectorAll('.cat[data-c] .item, .cat[data-c] .snip, .bm a');
 let cur='all';
-// counts on chips
 chips.forEach(c=>{if(c.dataset.c==='all')return;const s=document.querySelector(`.cat[data-c="${c.dataset.c}"]`);const n=s.querySelectorAll('.item,.snip,.bm a').length;c.insertAdjacentHTML('beforeend',`<span>${n}</span>`)});
 const apply=()=>{
  const t=q.value.trim().toLowerCase();let shown=0;
- cats.forEach(s=>{
-  const inCat=cur==='all'||s.dataset.c===cur;let any=0;
+ cats.forEach(s=>{const inCat=cur==='all'||s.dataset.c===cur;let any=0;
   s.querySelectorAll('.item,.snip,.bm a').forEach(u=>{const ok=inCat&&(!t||u.textContent.toLowerCase().includes(t));u.classList.toggle('hide',!ok);if(ok){any++;shown++}});
-  s.classList.toggle('hide',!any);
- });
+  s.classList.toggle('hide',!any);});
  document.getElementById('empty').classList.toggle('show',!shown);
  document.getElementById('count').textContent=`${shown} of ${units().length} things`+(t?` matching “${q.value.trim()}”`:'');
 };
@@ -447,11 +419,10 @@ chips.forEach(c=>c.onclick=()=>{cur=c.dataset.c;chips.forEach(x=>x.classList.tog
 q.addEventListener('input',apply);
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!e.metaKey&&!e.ctrlKey){e.preventDefault();q.focus()}if(e.key==='Escape'&&document.activeElement===q){q.value='';apply();q.blur()}});
 apply();
-
-// desk screen
-const lines=['<span class="d"># ~/.zshrc (excerpt)</span>','<span class="k">alias</span> gs=<span class="g">"git status -sb"</span>','<span class="k">alias</span> dc=<span class="g">"docker compose"</span>','<span class="k">alias</span> pg=<span class="g">"pgcli $DATABASE_URL"</span>','<span class="k">eval</span> "$(starship init zsh)"','<span class="k">eval</span> "$(zoxide init zsh)"','<span class="k">export</span> EDITOR=<span class="g">code</span>','<span class="d"># ☕ x3</span>'];
+const lines=['<span class="d">$ cat stack.txt</span>','<span class="k">dev</span>    <span class="g">node · react · react-native · python</span>','<span class="k">data</span>   <span class="g">postgres · redis · grafana</span>','<span class="k">ops</span>    <span class="g">azure · k8s · swarm · ansible</span>','<span class="k">ci</span>     <span class="g">github actions · azure devops</span>','<span class="k">iot</span>    <span class="g">lora · ble · mqtt · esp32</span>','<span class="k">glue</span>   <span class="g">bash, always bash</span>','<span class="d">$ _</span>'];
 const scr=document.getElementById('scr');let i=0;const s=()=>{if(i>=lines.length)return;scr.innerHTML+=lines[i++]+'<br>';setTimeout(s,matchMedia('(prefers-reduced-motion: reduce)').matches?0:260)};setTimeout(s,400);
 }
+
 </script>
 </body>
 </html>

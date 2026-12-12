@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baseem — Full-stack engineer · JavaScript, Node, React, Postgres</title>
-<meta name="description" content="Baseem — full-stack engineer with 8 years in JavaScript, Node, React, Postgres and bash. Resume, projects and the tools I use every day.">
-<meta property="og:title" content="Baseem — Full-stack engineer">
+<title>Baseem Missaghi — Software engineer · platform, cloud & full-stack</title>
+<meta name="description" content="Baseem Missaghi — software engineer with 8 years across research platforms, cloud infrastructure and full-stack apps (UH Applied Research Lab, Microsoft, Cyclebyte).">
+<meta property="og:title" content="Baseem — Software engineer">
 <meta property="og:description" content="Resume, projects and the nerd spot. Personal twin of cyclebyte.dev.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -268,20 +268,33 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <div class="mobile"><a href="#work">Work</a><a href="#exp">Experience</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a><a href="#contact">Get in touch →</a></div>
 </div></header>
 
+<style>
+.flowv{display:flex;flex-direction:column;gap:10px}
+.legacy{display:flex;gap:6px;flex-wrap:wrap}
+.legacy span{border:1px dashed #c9ccd6;border-radius:6px;padding:4px 10px;font:500 12px "Geist Mono";color:var(--soft);background:var(--card)}
+.arrowd{text-align:center;color:var(--blue);font:500 12px "Geist Mono"}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.svc span{border:1px solid #d5dcff;background:var(--card);color:var(--blue);border-radius:6px;padding:6px 8px;font:500 11.5px "Geist Mono";text-align:center}
+.press{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.press .card span{color:var(--soft);font:500 12px "Geist Mono"}
+.press .card b{display:block;margin:6px 0 4px;font-size:16.5px;letter-spacing:-.01em}
+.press .card small{color:var(--blue);font:500 12px "Geist Mono"}
+.sk-tags{display:flex;flex-wrap:wrap;gap:4px}
+</style>
 <main>
 <div class="wrap">
 <section class="hero">
 <div>
 <span class="status mono"><i></i>Available now · remote · US citizen</span>
-<h1>Hi, I'm Baseem. <em>I ship software, then iterate.</em></h1>
-<p class="lead">Full-stack engineer with 8 years across JavaScript, Node, React, Postgres and bash. I take features from a rough idea to production, and I keep improving them after launch. This site holds my resume, my projects and the tools I use. It's the personal side of <a href="https://cyclebyte.dev" class="blue">Cyclebyte</a>, the studio I run.</p>
+<h1>Hi, I'm Baseem. <em>I build the platforms research runs on.</em></h1>
+<p class="lead">I'm a software engineer with 8 years of experience across research platforms, cloud infrastructure and full-stack apps. My background includes the University of Hawaiʻi's Applied Research Laboratory and Microsoft, and I now run <a href="https://cyclebyte.dev" class="blue">Cyclebyte</a>. This site holds my resume, my projects and the tools I use.</p>
 <div class="row">
 <a class="btn pri" href="resume.html">View resume <span class="arr">→</span></a>
 <a class="btn" href="#work">See projects</a>
 <a class="btn" href="resume.html#pdf" title="Download PDF">↓ PDF</a>
 </div>
 <div class="inc mono">
-<span class="pill"><b>8</b> yrs shipping</span><span class="pill"><b>40+</b> features in prod</span><span class="pill"><b>JS</b> · Node · React · PG</span><span class="pill soft">GMT+8 · overlaps US hours</span>
+<span class="pill"><b>8</b> yrs engineering</span><span class="pill"><b>UH ARL</b> · Microsoft · Cyclebyte</span><span class="pill"><b>IEEE</b> published</span><span class="pill soft">Node · React · Postgres · Azure · K8s</span>
 </div>
 </div>
 
@@ -292,21 +305,21 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <circle fill="#2f5bff" r="5"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
 <circle fill="#2f5bff" r="11" opacity=".15"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
 </svg>
-<span class="lbl" style="left:50%;top:11%">01 · understand</span>
+<span class="lbl" style="left:50%;top:11%">01 · listen</span>
 <span class="lbl" style="left:55%;top:60%">02 · build</span>
-<span class="lbl" style="left:0;top:42%">03 · ship → measure</span>
+<span class="lbl" style="left:0;top:42%">03 · ship → train</span>
 
-<div class="pn p0" id="p0"><div class="h"><b>Problem</b><span class="mono">issue #42</span></div><p>The monthly report takes 40s to load. Users keep refreshing, which doubles the load on the database.</p><div style="margin-top:8px"><span class="tag">postgres</span><span class="tag">node</span><span class="tag g">p1</span></div></div>
-<div class="pn p1" id="p1"><div class="h"><b>Code</b><span class="mono">report.js</span></div><div class="ed" id="ed"></div><div class="mono soft" style="margin-top:8px"><b class="blue" style="font-weight:500">✓</b> 128 tests · <b class="blue" style="font-weight:500">✓</b> review approved</div></div>
+<div class="pn p0" id="p0"><div class="h"><b>Need</b><span class="mono">UH Cancer Center</span></div><p>Study participants need an easy way to log their meals, and researchers need that data without exporting it by hand.</p><div style="margin-top:8px"><span class="tag">PWA</span><span class="tag">Node</span><span class="tag">Postgres</span></div></div>
+<div class="pn p1" id="p1"><div class="h"><b>Code</b><span class="mono">meals.ts</span></div><div class="ed" id="ed"></div><div class="mono soft" style="margin-top:8px"><b class="blue" style="font-weight:500">✓</b> API guide · <b class="blue" style="font-weight:500">✓</b> in-app tutorials</div></div>
 <div class="pn p2" id="p2"><div class="h"><b>Ship</b><span class="mono">deploy</span></div><div class="term" id="term"></div></div>
-<div class="pn p3" id="p3"><div class="h"><b>Measure</b><span class="mono">prod</span></div><div class="kv"><span>p95 latency</span><b id="m1">40.2s</b></div><div class="kv"><span>DB load</span><b id="m2">100%</b></div><div class="kv"><span>Errors / hr</span><b id="m3">14</b></div><div class="meter"><i id="mm"></i></div></div>
+<div class="pn p3" id="p3"><div class="h"><b>Adopt</b><span class="mono">live</span></div><div class="kv"><span>Manual exports</span><b id="m1">weekly</b></div><div class="kv"><span>Docs</span><b id="m2">drafting</b></div><div class="kv"><span>Training</span><b id="m3">scheduled</b></div><div class="meter"><i id="mm"></i></div></div>
 </div>
 </section>
 </div>
 
 <div class="marq" aria-hidden="true"><div class="t">
-<span><i></i>JavaScript</span><span><i></i>TypeScript</span><span><i></i>Node.js</span><span><i></i>React</span><span><i></i>PostgreSQL</span><span><i></i>bash</span><span><i></i>Express</span><span><i></i>Next.js</span><span><i></i>Docker</span><span><i></i>Azure</span><span><i></i>GitHub Actions</span><span><i></i>Redis</span><span><i></i>REST · GraphQL</span><span><i></i>Linux</span>
-<span><i></i>JavaScript</span><span><i></i>TypeScript</span><span><i></i>Node.js</span><span><i></i>React</span><span><i></i>PostgreSQL</span><span><i></i>bash</span><span><i></i>Express</span><span><i></i>Next.js</span><span><i></i>Docker</span><span><i></i>Azure</span><span><i></i>GitHub Actions</span><span><i></i>Redis</span><span><i></i>REST · GraphQL</span><span><i></i>Linux</span>
+<span><i></i>JavaScript</span><span><i></i>Node.js</span><span><i></i>React</span><span><i></i>React Native</span><span><i></i>PostgreSQL</span><span><i></i>bash</span><span><i></i>Python</span><span><i></i>Azure</span><span><i></i>Kubernetes</span><span><i></i>Docker Swarm</span><span><i></i>Ansible</span><span><i></i>GitHub Actions</span><span><i></i>Linux</span><span><i></i>LoRa · BLE · MQTT</span>
+<span><i></i>JavaScript</span><span><i></i>Node.js</span><span><i></i>React</span><span><i></i>React Native</span><span><i></i>PostgreSQL</span><span><i></i>bash</span><span><i></i>Python</span><span><i></i>Azure</span><span><i></i>Kubernetes</span><span><i></i>Docker Swarm</span><span><i></i>Ansible</span><span><i></i>GitHub Actions</span><span><i></i>Linux</span><span><i></i>LoRa · BLE · MQTT</span>
 </div></div>
 
 <div class="wrap">
@@ -316,14 +329,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <div class="about">
 <div class="rv">
 <span class="eyebrow mono">about</span>
-<h2>Engineer first. <em>Generalist by habit.</em></h2>
-<p>I've spent <strong>8 years building web products end to end</strong>. That covers the Postgres schema, the Node API on top of it, the React screens people use, and the bash scripts that deploy it all.</p>
-<p>I like fixing slow, messy systems. Turning a 40-second query into 400 ms, or replacing a pile of manual deploy steps with one script, is my favourite kind of work.</p>
-<p>I'm a <strong>US citizen living in Cebu</strong>, so no visa sponsorship is needed and I can overlap with US working hours. When I'm not on client work, I run <a class="blue" href="https://cyclebyte.dev">Cyclebyte</a>.</p>
+<h2>Engineer, teacher, <em>team builder.</em></h2>
+<p>I started in 2002 designing web-based medical forms at <strong>Medtronic</strong>. Since then I've taught English in China, led teams of more than 100 people as a Store Leader at <strong>Apple</strong>, and become a software engineer through DevLeague in 2017.</p>
+<p>Since 2018 I've built software for scientists at the <strong>University of Hawaiʻi Applied Research Laboratory</strong>. That work includes augmented-reality maritime apps, COVID-19 forecasting tools, remote operation of the UKIRT telescope, and moving an HPC portal to Kubernetes. Alongside it, I developed curriculum and automation for <strong>Microsoft LEAP</strong>.</p>
+<p>Now I run <a class="blue" href="https://cyclebyte.dev">Cyclebyte</a>, building research platforms for the UH Cancer Center and the University of Florida. I'm a US citizen based in Cebu, so I can work remotely and overlap with US hours.</p>
 <div class="stats">
-<div class="stat"><b data-count="8">0</b><span>years professional</span></div>
-<div class="stat"><b data-count="6">0</b><span>products shipped</span></div>
-<div class="stat"><b data-count="100" data-suffix="×">0</b><span>best query speed-up</span></div>
+<div class="stat"><b data-count="8">0</b><span>years engineering</span></div>
+<div class="stat"><b data-count="5">0</b><span>summers mentoring interns</span></div>
+<div class="stat"><b data-count="100" data-suffix="+">0</b><span>people led at Apple</span></div>
 </div>
 </div>
 <div class="win rv" data-d="120">
@@ -335,23 +348,26 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 
 <!-- FEATURED -->
 <section class="sec" style="padding-top:0">
-<div class="sec-head rv"><div><span class="eyebrow mono">featured case study</span><h2>From 40 seconds <em>to 400 ms.</em></h2></div><p class="soft">The project I talk about most in interviews: the problem, the fix, and the numbers that changed.</p></div>
+<div class="sec-head rv"><div><span class="eyebrow mono">featured case study</span><h2>Running a telescope <em>remotely.</em></h2></div><p class="soft">I made the operating software for the United Kingdom Infrared Telescope work remotely, one of the largest infrared telescopes in the world.</p></div>
 <article class="card feat rv">
 <div class="txt">
-<span class="mono soft">2023 · Senior engineer · 6 weeks</span>
-<h3>Rewriting the reporting engine without downtime</h3>
-<p>The monthly reports ran 14 joins across 60M rows on every page load. I moved the heavy work into incrementally refreshed materialized views, streamed the results from Node instead of buffering them, and released the change behind a feature flag. Nobody saw an outage.</p>
-<div class="res"><div><b>100×</b><span>faster p95</span></div><div><b>−62%</b><span>DB CPU</span></div><div><b>0</b><span>minutes down</span></div></div>
-<div class="row"><a class="btn pri" href="project.html">Read the case study <span class="arr">→</span></a><span><span class="tag">Postgres</span><span class="tag">Node</span><span class="tag">React</span></span></div>
+<span class="mono soft">UH Applied Research Lab · Institute for Astronomy · 2020 – 2022</span>
+<h3>Unifying four languages of legacy software into one remote-capable system</h3>
+<p>UKIRT's operations ran on separate applications written in C/C++, Java, Perl and PHP. I combined them into a single modern system built on Docker Swarm microservices, automated with bash. I also ran and managed it across UNIX and Linux environments.</p>
+<div class="res"><div><b>4</b><span>legacy languages unified</span></div><div><b>Remote</b><span>operation enabled</span></div><div><b>Swarm</b><span>microservices + bash</span></div></div>
+<div class="row"><a class="btn pri" href="project.html">Read the case study <span class="arr">→</span></a><span><span class="tag">Docker Swarm</span><span class="tag">bash</span><span class="tag">Linux</span></span></div>
 </div>
 <div class="vis">
-<div class="chart"><div class="legend mono" style="margin:0"><span>p95 latency by week</span><span class="blue">↓ 99%</span></div>
-<div class="bars" id="bars"><i data-h="96"></i><i data-h="100"></i><i data-h="92"></i><i data-h="70"></i><i data-h="38"></i><i class="b" data-h="9"></i><i class="b" data-h="6"></i><i class="b" data-h="4"></i></div>
-<div class="legend mono"><span>wk 1</span><span>flag on ↑</span><span>wk 8</span></div></div>
-<div class="code"><span class="k">create materialized view</span> mv_report <span class="k">as</span>
-<span class="k">select</span> account_id, date_trunc(<span class="s">'day'</span>, ts) d,
-       sum(amount) total
-<span class="k">from</span> ledger <span class="k">group by</span> <span class="n">1</span>, <span class="n">2</span>;</div>
+<div class="chart flowv">
+<div class="legend mono" style="margin:0"><span>before</span><span>on-site only</span></div>
+<div class="legacy"><span>C/C++</span><span>Java</span><span>Perl</span><span>PHP</span></div>
+<div class="arrowd">↓ containerise · automate · unify</div>
+<div class="svc"><span>ops-api</span><span>scheduler</span><span>telemetry</span><span>control</span><span>archive</span><span>ui</span></div>
+<div class="legend mono" style="margin:0"><span>after</span><span class="blue">remote-capable ✓</span></div>
+</div>
+<div class="code"><span class="c"># deploy the stack</span>
+docker stack deploy -c ukirt.yml ops
+docker service ls</div>
 </div>
 </article>
 </section>
@@ -360,45 +376,63 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <section class="sec" id="work" style="padding-top:0">
 <div class="sec-head rv"><div><span class="eyebrow mono">selected work</span><h2>Projects I can <em>walk you through.</em></h2></div>
 <div class="filters" role="tablist">
-<button class="chip on" data-f="all">All</button><button class="chip" data-f="fullstack">Full-stack</button><button class="chip" data-f="backend">Backend</button><button class="chip" data-f="tools">Tools</button><button class="chip" data-f="oss">Open source</button>
+<button class="chip on" data-f="all">All</button><button class="chip" data-f="research">Research</button><button class="chip" data-f="devops">DevOps</button><button class="chip" data-f="mobile">Mobile / AR</button><button class="chip" data-f="iot">IoT</button>
 </div></div>
 <div class="grid" id="projects">
 
-<a class="card proj rv" href="project.html" data-cat="fullstack">
-<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><div><div class="l b"></div><div class="l"></div><div class="l"></div><div class="l"></div></div><div><div class="box f"></div><div class="l" style="margin-top:8px;width:70%"></div><div class="l" style="width:40%"></div></div></div></div></div>
-<div class="in"><div class="top"><h3>Cyclebyte client portal</h3><span class="mono yr">2025</span></div>
-<p>Every Cyclebyte project gets a live progress portal, issue tracker and docs site. They're generated from the repo and GitHub data.</p>
-<div class="ft"><div><span class="tag">React</span><span class="tag">Node</span><span class="tag">Postgres</span></div><span class="go">case study →</span></div></div></a>
-
-<a class="card proj rv" href="project.html" data-cat="backend" data-d="80">
-<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="bars" style="height:70px;margin:0"><i class="b" style="height:90%"></i><i class="b" style="height:70%"></i><i style="height:20%"></i><i style="height:10%"></i><i style="height:6%"></i><i style="height:5%"></i></div></div></div>
-<div class="in"><div class="top"><h3>Report engine rewrite</h3><span class="mono yr">2023</span></div>
-<p>Cut a 40s report to 400ms using materialized views, streaming and a careful rollout behind a flag.</p>
-<div class="ft"><div><span class="tag">Postgres</span><span class="tag">Node</span></div><span class="go">case study →</span></div></div></a>
-
-<a class="card proj rv" href="#" data-cat="tools oss" data-d="160">
-<div class="shot"><div class="ui dark"><div class="dots"><i></i><i></i><i></i></div><div class="l b" style="width:40%"></div><div class="l" style="width:75%"></div><div class="l" style="width:60%"></div><div class="l b" style="width:30%"></div><div class="l" style="width:80%"></div></div></div>
-<div class="in"><div class="top"><h3>dotfiles + bash kit</h3><span class="mono yr">ongoing</span></div>
-<p>My shell setup plus 30+ scripts I use every day, from <code>killport</code> to one-command Postgres snapshots. MIT licensed.</p>
-<div class="ft"><div><span class="tag">bash</span><span class="tag">zsh</span><span class="tag g">★ 120</span></div><span class="go">GitHub ↗</span></div></div></a>
-
-<a class="card proj rv" href="#" data-cat="fullstack">
+<a class="card proj rv" href="#" data-cat="research">
 <div class="shot"><div class="ui" style="left:30%;right:30%"><div class="l b" style="width:60%"></div><div class="box" style="height:22px;margin-bottom:6px"></div><div class="box f" style="height:22px;margin-bottom:6px"></div><div class="box" style="height:22px"></div></div></div>
-<div class="in"><div class="top"><h3>Video-visit booking</h3><span class="mono yr">2024</span></div>
-<p>Mobile-first booking flow with a target of booking in under a minute, plus an admin dashboard and reminder notifications.</p>
-<div class="ft"><div><span class="tag">React</span><span class="tag">Node</span><span class="tag">Twilio</span></div><span class="go">case study →</span></div></div></a>
+<div class="in"><div class="top"><h3>Meal-logging research PWA</h3><span class="mono yr">2025</span></div>
+<p>A progressive web app that lets UH Cancer Center study participants log meals. It shipped with automated reporting, API guides, in-app tutorials and researcher training.</p>
+<div class="ft"><div><span class="tag">PWA</span><span class="tag">Node</span><span class="tag">Postgres</span></div><span class="go">Cyclebyte →</span></div></div></a>
 
-<a class="card proj rv" href="#" data-cat="tools fullstack" data-d="80">
-<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="cols" style="grid-template-columns:repeat(3,1fr)"><div><div class="l b"></div><div class="box"></div></div><div><div class="l"></div><div class="box f"></div></div><div><div class="l"></div><div class="box"></div></div></div></div></div>
-<div class="in"><div class="top"><h3>Job-hunt tracker</h3><span class="mono yr">2026</span></div>
-<p>A small kanban-style tracker for job applications, follow-ups and interview notes. I use it every day, it's built for one user, and it's fast.</p>
-<div class="ft"><div><span class="tag">React</span><span class="tag">SQLite</span></div><span class="go">demo ↗</span></div></div></a>
+<a class="card proj rv" href="project.html" data-cat="research devops" data-d="80">
+<div class="shot"><div class="ui dark"><div class="dots"><i></i><i></i><i></i></div><div class="l b" style="width:40%"></div><div class="l" style="width:75%"></div><div class="l" style="width:60%"></div><div class="l b" style="width:30%"></div><div class="l" style="width:80%"></div></div></div>
+<div class="in"><div class="top"><h3>UKIRT remote operations</h3><span class="mono yr">2020–22</span></div>
+<p>Combined the telescope's C/C++, Java, Perl and PHP tools into one remote-capable system on Docker Swarm microservices.</p>
+<div class="ft"><div><span class="tag">Docker Swarm</span><span class="tag">bash</span><span class="tag">Linux</span></div><span class="go">case study →</span></div></div></a>
 
-<a class="card proj rv" href="#" data-cat="oss tools" data-d="160">
-<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="l b" style="width:50%"></div><div class="l"></div><div class="l" style="width:85%"></div><div class="box f" style="height:30px;margin-top:8px"></div></div></div>
-<div class="in"><div class="top"><h3>baseem.dev</h3><span class="mono yr">2026</span></div>
-<p>This site. Static HTML on Azure Static Web Apps, deployed by GitHub Actions. No framework, and it scores 100 on Lighthouse.</p>
-<div class="ft"><div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Azure</span></div><span class="go">source ↗</span></div></div></a>
+<a class="card proj rv" href="#" data-cat="devops" data-d="160">
+<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="cols" style="grid-template-columns:repeat(3,1fr)"><div><div class="l b"></div><div class="box f"></div></div><div><div class="l"></div><div class="box f"></div></div><div><div class="l"></div><div class="box"></div></div></div></div></div>
+<div class="in"><div class="top"><h3>HPC portal → Kubernetes</h3><span class="mono yr">2022–25</span></div>
+<p>Led the DevSecOps work that moved a legacy HPC portal to multi-tenant Kubernetes, with Ansible and CI/CD automation standards and runbooks.</p>
+<div class="ft"><div><span class="tag">Kubernetes</span><span class="tag">Ansible</span><span class="tag">CI/CD</span></div><span class="go">details →</span></div></div></a>
+
+<a class="card proj rv" href="#" data-cat="research">
+<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="bars" style="height:70px;margin:0;display:flex;align-items:flex-end;gap:6px"><i style="flex:1;height:20%;background:#d5dcff;border-radius:3px"></i><i style="flex:1;height:45%;background:#d5dcff;border-radius:3px"></i><i style="flex:1;height:80%;background:var(--blue);border-radius:3px"></i><i style="flex:1;height:60%;background:var(--blue);border-radius:3px"></i><i style="flex:1;height:35%;background:#d5dcff;border-radius:3px"></i><i style="flex:1;height:20%;background:#d5dcff;border-radius:3px"></i></div></div></div>
+<div class="in"><div class="top"><h3>COVID-19 forecasting tool</h3><span class="mono yr">2020</span></div>
+<p>A public health forecasting site and API built with state doctors and epidemiologists in the Hawaiʻi Pandemic Applied Modeling Work Group. It was covered in UH News.</p>
+<div class="ft"><div><span class="tag">React</span><span class="tag">Node</span><span class="tag">API</span></div><span class="go">UH News ↗</span></div></div></a>
+
+<a class="card proj rv" href="#" data-cat="mobile iot" data-d="80">
+<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><div><div class="l b"></div><div class="l"></div><div class="l"></div></div><div><div class="box f" style="height:60px"></div></div></div></div></div>
+<div class="in"><div class="top"><h3>Maritime AR awareness app</h3><span class="mono yr">2018–19</span></div>
+<p>An iOS app in React Native, paired with Node on a single-board computer, that shows vessels in 3D AR from AIS, GPS and radio broadcasts. A patent application was filed.</p>
+<div class="ft"><div><span class="tag">React Native</span><span class="tag">Node</span><span class="tag">AIS</span></div><span class="go">details →</span></div></div></a>
+
+<a class="card proj rv" href="#" data-cat="iot" data-d="160">
+<div class="shot"><div class="ui dark"><div class="dots"><i></i><i></i><i></i></div><div class="l b" style="width:30%"></div><div class="l" style="width:85%"></div><div class="l b" style="width:55%"></div><div class="l" style="width:70%"></div></div></div>
+<div class="in"><div class="top"><h3>Wearable comms over LoRa</h3><span class="mono yr">IoT</span></div>
+<p>A wearable that streams heart rate, GPS, pace, heading and stride over BLE, LoRa and MQTT to Node SerialPort, with Grafana dashboards.</p>
+<div class="ft"><div><span class="tag">LoRa</span><span class="tag">MQTT</span><span class="tag">Grafana</span></div><span class="go">details →</span></div></div></a>
+
+<a class="card proj rv" href="#" data-cat="research iot">
+<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="box f" style="height:80px;position:relative"></div></div></div>
+<div class="in"><div class="top"><h3>Drone search &amp; rescue nav</h3><span class="mono yr">ARL</span></div>
+<p>Flight-pattern planning for drone packs that help find missing hikers, using a "follow-the-leader" design so drones rejoin the group after a task.</p>
+<div class="ft"><div><span class="tag">Python</span><span class="tag">algorithms</span></div><span class="go">details →</span></div></div></a>
+
+<a class="card proj rv" href="#" data-cat="devops" data-d="80">
+<div class="shot"><div class="ui dark"><div class="dots"><i></i><i></i><i></i></div><div class="l b" style="width:50%"></div><div class="l" style="width:65%"></div><div class="l" style="width:40%"></div><div class="l b" style="width:20%"></div></div></div>
+<div class="in"><div class="top"><h3>One-click Azure sandboxes</h3><span class="mono yr">2020–22</span></div>
+<p>YAML-templated VM provisioning that cut setup time by 50% and gave researchers sandboxes on demand. Other Azure automation freed 15% of the team's monthly work.</p>
+<div class="ft"><div><span class="tag">Azure</span><span class="tag">YAML</span><span class="tag">automation</span></div><span class="go">details →</span></div></div></a>
+
+<a class="card proj rv" href="#" data-cat="research" data-d="160">
+<div class="shot"><div class="ui"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><div><div class="l b"></div><div class="l"></div><div class="l"></div><div class="l"></div></div><div><div class="box f"></div><div class="l" style="margin-top:8px;width:70%"></div></div></div></div></div>
+<div class="in"><div class="top"><h3>Common Operating Picture</h3><span class="mono yr">2019–20</span></div>
+<p>A real-time dashboard that merges many APIs and sensors so decision-makers can follow terrestrial, maritime and austere environments.</p>
+<div class="ft"><div><span class="tag">React</span><span class="tag">Node</span><span class="tag">sensors</span></div><span class="go">details →</span></div></div></a>
 
 </div>
 </section>
@@ -407,36 +441,32 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <section class="sec" id="exp" style="padding-top:0">
 <div class="sec-head rv"><div><span class="eyebrow mono">experience</span><h2>Where I've <em>shipped.</em></h2></div><a class="btn" href="resume.html">Full resume <span class="arr">→</span></a></div>
 <div class="rv">
-<div class="xp"><span class="mono when">2024 — now</span><div><h3>Founder &amp; Lead Engineer <span>· Cyclebyte</span></h3><p>I run a small engineering studio that builds mobile, web and backend projects for clients. I designed the portal, tracker and docs system that every project ships with.</p></div></div>
-<div class="xp"><span class="mono when">2020 — 2024</span><div><h3>Senior Software Engineer <span>· Company Name</span></h3><p>Owned the Node and Postgres services behind the core product, led the reporting rewrite, and mentored 3 engineers.</p></div></div>
-<div class="xp"><span class="mono when">2018 — 2020</span><div><h3>Software Engineer <span>· Company Name</span></h3><p>Shipped React features across the main app and wrote the deploy and ops bash tooling the team still uses.</p></div></div>
+<div class="xp"><span class="mono when">Apr 2025 — now</span><div><h3>Founder &amp; Technical Lead <span>· Cyclebyte</span></h3><p>I deliver research platforms from start to finish for the University of Hawaiʻi Cancer Center and the University of Florida, covering requirements, the PWA, analytics pipelines, documentation and training.</p></div></div>
+<div class="xp"><span class="mono when">Oct 2022 — Apr 2025</span><div><h3>Application Engineer II <span>· UH ARL / Maui High Performance Computing Center</span></h3><p>Led DevSecOps and modernisation: moved legacy systems to multi-tenant Kubernetes, set Ansible and CI/CD standards, and mentored interns.</p></div></div>
+<div class="xp"><span class="mono when">Sep 2023 — Jul 2024</span><div><h3>Technical Program Consultant <span>· Microsoft (contract)</span></h3><p>Built curriculum for Microsoft LEAP on automation, AI and LLMs, plus GenAI-powered tools for onboarding and reporting.</p></div></div>
+<div class="xp"><span class="mono when">Mar 2018 — Jul 2022</span><div><h3>Software Engineer · Mobile · AR/VR <span>· UH Applied Research Lab</span></h3><p>UKIRT remote operations, Azure automation, the Common Operating Picture, the COVID-19 forecasting tool and the maritime AR app.</p></div></div>
 </div>
 </section>
 
 <!-- SKILLS -->
 <section class="sec" style="padding-top:0">
-<div class="sec-head rv"><div><span class="eyebrow mono">stack</span><h2>What I reach for. <em>Rated honestly.</em></h2></div><p class="soft">Five dots means I've run it in production for years and can debug it at 2am.</p></div>
+<div class="sec-head rv"><div><span class="eyebrow mono">stack</span><h2>What I <em>work with.</em></h2></div><p class="soft">Taken from my resume and grouped the way I actually use it.</p></div>
 <div class="skills">
-<div class="card rv"><h4>Languages</h4>
-<div class="sk">JavaScript<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-<div class="sk">TypeScript<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-<div class="sk">SQL<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-<div class="sk">bash<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div></div>
-<div class="card rv" data-d="80"><h4>Backend</h4>
-<div class="sk">Node.js<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-<div class="sk">PostgreSQL<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-<div class="sk">Express / Fastify<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-<div class="sk">Redis<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></div></div>
-<div class="card rv" data-d="160"><h4>Frontend</h4>
-<div class="sk">React<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-<div class="sk">Next.js<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-<div class="sk">CSS / a11y<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-<div class="sk">React Native<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></div></div>
-<div class="card rv" data-d="240"><h4>Ops</h4>
-<div class="sk">Linux<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-<div class="sk">Docker<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-<div class="sk">GitHub Actions<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-<div class="sk">Azure<span class="dots5"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></div></div>
+<div class="card rv"><h4>Development</h4><div class="sk-tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">React Native</span><span class="tag">Next.js</span><span class="tag">Python</span><span class="tag">bash</span><span class="tag">REST APIs</span></div></div>
+<div class="card rv" data-d="80"><h4>Data</h4><div class="sk-tags"><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">SQL</span><span class="tag">Grafana</span><span class="tag">reporting pipelines</span></div></div>
+<div class="card rv" data-d="160"><h4>Cloud &amp; DevOps</h4><div class="sk-tags"><span class="tag">Azure</span><span class="tag">Kubernetes</span><span class="tag">Docker / Swarm</span><span class="tag">Ansible</span><span class="tag">Terraform</span><span class="tag">Helm</span><span class="tag">GitHub Actions</span><span class="tag">Azure DevOps</span><span class="tag">Linux</span><span class="tag">IAM</span></div></div>
+<div class="card rv" data-d="240"><h4>Hardware &amp; people</h4><div class="sk-tags"><span class="tag">LoRa / BLE / MQTT</span><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">mentoring</span><span class="tag">stakeholder mgmt</span><span class="tag">technical writing</span></div></div>
+</div>
+</section>
+
+<!-- PRESS -->
+<section class="sec" style="padding-top:0">
+<div class="sec-head rv"><div><span class="eyebrow mono">publications &amp; press</span><h2>In <em>print.</em></h2></div></div>
+<div class="press">
+<a class="card rv" href="https://tinyurl.com/IEEE-BASEEM"><span>IEEE · 2020</span><b>Reconfigurable Packages for Low Cost Sensor Prototyping</b><small>read ↗</small></a>
+<a class="card rv" data-d="80" href="https://tinyurl.com/forecastapp"><span>UH News · 2020</span><b>UH-developed tool helps forecast COVID-19</b><small>read ↗</small></a>
+<a class="card rv" data-d="160" href="#"><span>UH News</span><b>ARL at UH provides support for Hawaiʻi during emergencies</b><small>read ↗</small></a>
+<a class="card rv" data-d="240" href="https://tinyurl.com/aishud"><span>Hawaii Business · 2022</span><b>A UH Incubator Aims to Take Ideas to Market</b><small>read ↗</small></a>
 </div>
 </section>
 
@@ -446,8 +476,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <a class="card door rv" href="uses.html">
 <span class="mono soft">/uses</span>
 <h3>The nerd spot →</h3>
-<p>My editor setup, CLI favourites, bookmarks and snippets I'm tired of searching for. Mostly kept for me, but you're welcome to borrow anything.</p>
-<div class="mini"><div><b>VS</b>VS Code + settings.json</div><div><b>pg</b>pgcli, psql tricks, index cheat-sheet</div><div><b>$_</b>30+ bash snippets, one-click copy</div></div>
+<p>The tools and stack I reach for, plus handy snippets and links. I keep it mostly for myself, but you're welcome to borrow anything.</p>
+<div class="mini"><div><b>k8</b>Kubernetes, Ansible, Docker Swarm</div><div><b>pg</b>Node + Postgres day to day</div><div><b>$_</b>bash snippets, one-click copy</div></div>
 </a>
 <a class="card door twin rv" href="https://cyclebyte.dev" data-d="100">
 <div class="ring"></div>
@@ -464,11 +494,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <section class="sec" id="contact" style="padding-top:0">
 <div class="cta rv">
 <span class="eyebrow mono">contact</span>
-<h2>Hiring? Let's talk <em>this week.</em></h2>
-<p class="lead">I'm looking for senior or full-stack roles, remote, full-time or contract. Send me the job description and I'll reply within a day.</p>
-<div class="email" data-copy="hello@baseem.dev" role="button" tabindex="0">hello@baseem.dev <small>click to copy</small></div>
-<div class="row"><a class="btn blu" href="mailto:hello@baseem.dev">Email me <span class="arr">→</span></a><a class="btn" href="#">Book a 20-min call</a><a class="btn" href="resume.html#pdf">↓ Resume PDF</a></div>
-<div class="facts mono"><span>US citizen — no sponsorship</span><span>Overlaps US hours</span><span>Can start in 2 weeks</span></div>
+<h2>Hiring? <em>Let's talk.</em></h2>
+<p class="lead">I'm open to software, platform and DevOps engineering roles, remote, full-time or contract. Email me the role and I'll get back to you.</p>
+<div class="email" data-copy="baseem@gmail.com" role="button" tabindex="0">baseem@gmail.com <small>click to copy</small></div>
+<div class="row"><a class="btn blu" href="mailto:baseem@gmail.com">Email me <span class="arr">→</span></a><a class="btn" href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a class="btn" href="resume.html#pdf">↓ Resume PDF</a></div>
+<div class="facts mono"><span>US citizen, no sponsorship needed</span><span>Remote from Cebu, overlaps US hours</span></div>
 </div>
 </section>
 </div>
@@ -476,12 +506,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 
 <footer><div class="wrap">
 <div class="foot">
-<div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">Resume, projects and nerd spot of a full-stack engineer. The personal twin of cyclebyte.dev.</p></div>
+<div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">Resume, projects and nerd spot of Baseem Missaghi, software engineer. The personal twin of cyclebyte.dev.</p></div>
 <div><h5>Site</h5><a href="#work">Work</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="project.html">Case study</a></div>
-<div><h5>Elsewhere</h5><a href="https://github.com/ba5eem">GitHub ↗</a><a href="#">LinkedIn ↗</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
-<div><h5>Contact</h5><a href="mailto:hello@baseem.dev">hello@baseem.dev</a><a href="#">Book a call</a><a href="#" data-cmdk>Press ⌘K</a></div>
+<div><h5>Elsewhere</h5><a href="https://github.com/ba5eem">GitHub ↗</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
+<div><h5>Contact</h5><a href="mailto:baseem@gmail.com">baseem@gmail.com</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn</a><a href="#" data-cmdk>Press ⌘K</a></div>
 </div>
-<div class="foot-b mono"><span>© <span data-year></span> Baseem · Cebu, PH</span><span>Static HTML · Azure Static Web Apps · no trackers</span></div>
+<div class="foot-b mono"><span>© <span data-year></span> Baseem Missaghi · Cebu, PH</span><span>Static HTML · Azure Static Web Apps · no trackers</span></div>
 </div></footer>
 
 <script>
@@ -522,8 +552,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
   const items = [
     ['Home', 'index.html', 'page'], ['Projects', 'index.html#work', 'section'], ['Experience', 'index.html#exp', 'section'],
     ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'resume.html#pdf', 'file'],
-    ['Case study: Report engine rewrite', 'project.html', 'project'], ['Nerd spot / uses', 'uses.html', 'page'],
-    ['Snippets', 'uses.html#snippets', 'section'], ['Bookmarks', 'uses.html#bookmarks', 'section'],
+    ['Case study: UKIRT remote operations', 'project.html', 'project'], ['Nerd spot / uses', 'uses.html', 'page'],
+    ['Snippets', 'uses.html#snippets', 'section'], ["Publications & press", "uses.html#bookmarks", "section"],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
     ['Copy email', '#copy-email', 'action'], ['Contact', 'index.html#contact', 'section']
   ];
@@ -538,7 +568,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
   };
   const open = () => { pal.classList.add('open'); inp.value = ''; sel = 0; draw(); inp.focus(); };
   const close = () => pal.classList.remove('open');
-  const go = i => { if (!i) return; close(); if (i[1] === '#copy-email') { navigator.clipboard.writeText('hello@baseem.dev'); toast('Copied hello@baseem.dev'); } else location.href = i[1]; };
+  const go = i => { if (!i) return; close(); if (i[1] === '#copy-email') { navigator.clipboard.writeText('baseem@gmail.com'); toast('Copied baseem@gmail.com'); } else location.href = i[1]; };
   inp.addEventListener('input', () => { sel = 0; draw(); });
   ul.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(shown[[...ul.children].indexOf(a.parentElement)]); });
   pal.addEventListener('click', e => e.target === pal && close());
@@ -558,17 +588,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 
 </script>
 <script>
+
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// hero loop
-const L=[['c','// report.js'],['k','export async function'],['',' report(id) {'],['','  const rows = db.stream('],['s','    "select * from mv_report"'],['','  )'],['','  return rows.pipe(toCSV())'],['','}']];
+const L=[['c','// meals.ts'],['k','export async function'],['',' logMeal(meal) {'],['','  const row = await db'],['s','    .insert("meals", meal)'],['','  await report.queue(row.study)'],['k','  return'],['',' row\n}']];
 const render=(n,p)=>{$('ed').innerHTML=L.slice(0,n).map(([c,t])=>'<span class="'+c+'">'+t+'</span>').join('\n')+(p?(n?'\n':'')+p:'')+'<span class="cur"></span>'};
 let typing;const type=()=>{clearTimeout(typing);let i=0,j=0;const s=()=>{if(i>=L.length)return;j++;render(i,'<span class="'+L[i][0]+'">'+L[i][1].slice(0,j)+'</span>');if(j>=L[i][1].length){i++;j=0}typing=setTimeout(s,22)};s()};
-const T=['<span class="g">$</span> ./deploy.sh prod','→ tests ✓  build ✓','→ flag report_v2 on','<span class="g">→ live in 38s ✓</span>'];
+const T=['<span class="g">$</span> ./deploy.sh prod','→ build ✓  tests ✓','→ PWA cached','<span class="g">→ live ✓</span>'];
 const term=()=>{let i=0;$('term').innerHTML='';const s=()=>{if(i>=T.length)return;$('term').innerHTML+=(i?'<br>':'')+T[i++];setTimeout(s,320)};s()};
-const M=[['40.2s','100%','14',8],['0.41s','38%','0',96]];
+const M=[['weekly','drafting','scheduled',10],['automated','published','delivered',100]];
 const meas=on=>{const m=M[on?1:0];$('m1').textContent=m[0];$('m2').textContent=m[1];$('m3').textContent=m[2];$('mm').style.width=m[3]+'%'};
 const P=['p0','p1','p2','p3'].map($);let k=0;
 const tick=()=>{P.forEach((p,i)=>p.classList.toggle('on',i===k));
@@ -576,31 +606,28 @@ const tick=()=>{P.forEach((p,i)=>p.classList.toggle('on',i===k));
  $('liveP').setAttribute('stroke-dasharray',[25,55,85,100][k]+' 100');k=(k+1)%4};
 if(reduce){render(L.length);$('term').innerHTML=T.join('<br>');meas(true)}else{tick();setInterval(tick,1800)}
 
-// shell window
 const SH=[
 ['<span class="pr">baseem@cebu</span> <span class="d">~</span> $ whoami',''],
-['','<span class="g">baseem</span> — full-stack engineer, 8 yrs'],
-['<span class="pr">baseem@cebu</span> <span class="d">~</span> $ cat now.md',''],
-['','<span class="y">#</span> building  → Cyclebyte client portal v2'],
-['','<span class="y">#</span> learning  → Rust, slowly'],
-['','<span class="y">#</span> reading   → Designing Data-Intensive Apps (again)'],
-['','<span class="y">#</span> looking   → senior / full-stack, remote'],
-['<span class="pr">baseem@cebu</span> <span class="d">~</span> $ ls ~/values',''],
-['','ship-small  measure  boring-tech  write-it-down'],
+['','<span class="g">baseem missaghi</span> · software engineer · founder @ cyclebyte'],
+['<span class="pr">baseem@cebu</span> <span class="d">~</span> $ cat history.log',''],
+['','<span class="y">2002</span>  UI designer · Medtronic'],
+['','<span class="y">2012</span>  Store Leader · Apple'],
+['','<span class="y">2017</span>  DevLeague → JavaScript engineer'],
+['','<span class="y">2018</span>  UH Applied Research Lab'],
+['','<span class="y">2023</span>  Microsoft LEAP (contract)'],
+['','<span class="y">2025</span>  Cyclebyte'],
+['<span class="pr">baseem@cebu</span> <span class="d">~</span> $ echo $STATUS',''],
+['','<span class="g">open to work · remote · US citizen</span>'],
 ['<span class="pr">baseem@cebu</span> <span class="d">~</span> $ <span class="cur" style="background:#d7dbe6"></span>','']];
 const shell=$('shell');let shellDone=false;
 const runShell=()=>{if(shellDone)return;shellDone=true;let i=0;const s=()=>{if(i>=SH.length)return;const [a,b]=SH[i++];shell.innerHTML+=(a||b)+'<br>';setTimeout(s,reduce?0:(a?380:140))};s()};
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){runShell();o.disconnect()}},{threshold:.3}).observe(shell);
 
-// counters
 document.querySelectorAll('[data-count]').forEach(el=>{new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const end=+el.dataset.count,suf=el.dataset.suffix||'';let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};reduce?el.textContent=end+suf:requestAnimationFrame(f)}).observe(el)});
 
-// bars
-const bars=$('bars');new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();bars.querySelectorAll('i').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',i*90))},{threshold:.4}).observe(bars);
-
-// project filters
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));const f=c.dataset.f;document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',f!=='all'&&!p.dataset.cat.split(' ').includes(f)))});
 }
+
 </script>
 </body>
 </html>
