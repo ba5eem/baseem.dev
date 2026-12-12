@@ -220,7 +220,7 @@ main section{margin-bottom:44px}
 </div>
 </div>
 <div class="actions no-print">
-<a class="btn pri" href="#" id="pdf">↓ Download PDF</a>
+<a class="btn pri" href="Baseem_Missaghi_Resume.pdf" id="pdf" download>↓ Download PDF</a>
 <button class="btn" onclick="print()">⎙ Print</button>
 <div class="toggle" role="group" aria-label="Length"><button class="on" data-len="full">Full</button><button data-len="short">1-page</button></div>
 </div>
@@ -264,6 +264,7 @@ main section{margin-bottom:44px}
 <li>Led platform delivery from start to finish for a research-focused <b>PWA for logging meals</b>, from requirements through deployment and adoption.</li>
 <li>Designed automated analytics and reporting pipelines, which <b>eliminated manual exports</b> and made the data more reliable.</li>
 <li class="extra">Wrote user and programmer documentation (API guides, in-app tutorials) and ran training so the system would be adopted.</li>
+<li>Designed, built and run <b>7 live products</b> at cyclebyte.dev, including two iOS apps on the App Store.</li>
 <li class="extra">Primary technical and customer-success lead, responsible for delivery, reliability and client satisfaction.</li>
 </ul>
 <button class="more">+ show more</button>
@@ -408,8 +409,8 @@ main section{margin-bottom:44px}
 <section class="rv no-print" id="pdf-sec">
 <div class="card pdf">
 <div class="row" style="gap:18px"><div class="doc"><i style="top:10px"></i><i style="top:18px;right:20px"></i><i style="top:26px"></i><i style="top:34px;right:14px"></i></div>
-<div><b style="font-size:18px">Need it as a file?</b><p>A one-page, ATS-friendly PDF of this resume.</p></div></div>
-<a class="btn" href="#">↓ Baseem_Missaghi_Resume.pdf</a>
+<div><b style="font-size:18px">Need it as a file?</b><p>A two-page, ATS-friendly PDF of this resume.</p></div></div>
+<a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Baseem_Missaghi_Resume.pdf</a>
 </div>
 </section>
 </main>
@@ -463,7 +464,7 @@ main section{margin-bottom:44px}
   // command palette
   const items = [
     ['Home', 'index.html', 'page'], ['Projects', 'index.html#work', 'section'], ['Experience', 'index.html#exp', 'section'],
-    ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'resume.html#pdf', 'file'],
+    ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'Baseem_Missaghi_Resume.pdf', 'file'],
     ['Case study: UKIRT remote operations', 'project.html', 'project'], ['Nerd spot / uses', 'uses.html', 'page'],
     ['Snippets', 'uses.html#snippets', 'section'], ["Publications & press", "uses.html#bookmarks", "section"],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
@@ -502,7 +503,7 @@ main section{margin-bottom:44px}
 <script>
 document.querySelectorAll('.more').forEach(b=>{const j=b.closest('.job');if(!j.querySelector('.extra')){b.remove();return}b.onclick=()=>{j.classList.toggle('open');b.textContent=j.classList.contains('open')?'− show less':'+ show more'}});
 document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-len]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('main').classList.toggle('short',b.dataset.len==='short')});
-document.getElementById('pdf').onclick=e=>{e.preventDefault();toast('PDF goes here — wired up at build time')};
+
 addEventListener('beforeprint',()=>document.querySelectorAll('.rv').forEach(b=>b.classList.add('in')));
 if(location.hash==='#pdf')document.getElementById('pdf-sec').scrollIntoView();
 
