@@ -5,7 +5,7 @@
 **Senior Software & Platform Engineer**
 
 I build the platforms research runs on, from Kubernetes and Azure infrastructure to Node and React apps in production.<br>
-I've been a software engineer since 2017 and writing code for the web since 2002.
+9 years of experience as a software engineer.
 
 [**baseem.dev**](https://baseem.dev) · [**Resume (PDF)**](https://baseem.dev/Baseem_Missaghi_Resume.pdf) · [**Cyclebyte**](https://cyclebyte.dev) · [**LinkedIn**](https://linkedin.com/in/bmissaghi) · [**Email**](mailto:baseem@gmail.com)
 
