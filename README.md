@@ -2,7 +2,7 @@
 
 # Baseem Missaghi
 
-**Senior Software & Platform Engineer**
+**Software & Platform Engineer**
 
 I build the platforms research runs on, from Kubernetes and Azure infrastructure to Node and React apps in production.<br>
 9 years of experience as a software engineer.
@@ -23,7 +23,7 @@ I build the platforms research runs on, from Kubernetes and Azure infrastructure
 
 | | |
 |---|---|
-| **Looking for** | Senior software, platform or DevOps engineering roles. Remote, full-time or contract. |
+| **Looking for** | Software, platform or DevOps engineering roles. Remote, full-time or contract. |
 | **Based in** | Cebu, Philippines (GMT+8), and a US citizen. Overlaps with US working hours. |
 | **Experience** | UH Applied Research Lab · Maui High Performance Computing Center · Microsoft · Cyclebyte (founder) |
 | **Core stack** | Node.js · React · React Native · PostgreSQL · Bash · Azure · Kubernetes · Docker · Ansible |
