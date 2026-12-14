@@ -44,7 +44,7 @@ I designed, built and run these under [Cyclebyte](https://cyclebyte.dev), my sof
 
 | Project | What it is | |
 |---|---|---|
-| [**Nouri**](https://nouri.cyclebyte.dev) | Food journal for iPhone. Every meal becomes a shape. | iOS · open source |
+| [**Nouri**](https://nouri.cyclebyte.dev) | Food journal for iPhone. Every meal becomes a shape. | [App Store](https://apps.apple.com/us/app/nouri-by-cyclebyte/id6846930363) · open source |
 | [**Matchroom**](https://matchroom.cyclebyte.dev) | Offline backgammon with 100 AI opponents. | [App Store](https://apps.apple.com/us/app/backgammon-ai-road-to-mastery/id6840949604) · web |
 | [**Workshop**](https://workshop.cyclebyte.dev) | Chain-reaction puzzle game. | web · open source |
 | [**Conspectus**](https://conspectus.cyclebyte.dev) | On-demand IoT research environments with live telemetry. | [App Store](https://apps.apple.com/us/app/conspectus-by-cyclebyte/id6843213993) · cloud |
