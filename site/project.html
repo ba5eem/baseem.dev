@@ -207,7 +207,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .cta .ava{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 12px 30px -12px rgba(15,17,21,.35)}
 .shell+footer{border-top:1px solid var(--line)}
 @media(max-width:1040px){.side .scroll{overflow:visible}.side .foot2{border-top:0;padding-top:0}}
-.proj .top .yr,.live .top .yr{flex:none}.proj .top h3,.live .top h3{min-width:0;overflow-wrap:break-word}
+.proj .top .yr,.live .top .yr{flex:none}.proj .top h3{min-width:0}.live .top{flex-wrap:wrap;row-gap:2px}
 
 .globe{touch-action:pan-y}
 .mtabs h2 em{font-style:normal;color:var(--blue)}
@@ -308,8 +308,20 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 :root[data-theme=node] .side .tagline span{display:block}
 :root:is([data-theme=dark],[data-theme=node]) .pdf .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
+/* phones and tablets: bigger tap targets, no keyboard-only hints */
+@media(pointer:coarse){.kbd-only,footer [data-cmdk],footer [data-keys]{display:none!important}}
+@media(max-width:700px){
+.themes button{min-width:40px;min-height:36px}
+.copy{min-height:32px;padding-left:10px;padding-right:10px}
+a.go{display:inline-block;padding:8px 0}
+.stack .tag,.tags .tag,.tag{font-size:12px!important}
+.more,.crumb a{display:inline-block;padding-top:8px!important;padding-bottom:8px!important}
+.contact.mono a{min-height:36px;display:inline-flex;align-items:center}
+}
+
 @media(max-width:900px){#toc{display:none}}
 :root:is([data-theme=dark],[data-theme=node]) article :is(p,li){color:var(--ink);opacity:.86}
+.flow .langs{display:contents}@media(max-width:600px){.diagram .flow{flex-direction:column;align-items:center}.flow .langs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.diagram .flow .a{transform:rotate(90deg)}}
 </style>
 <style>
 .progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);width:0;z-index:60}
@@ -407,7 +419,7 @@ article .code{margin:22px 0;font-size:13px}
 <h2 id="approach"><small>02 · approach</small>Wrap, containerize, unify</h2>
 <p>Instead of rewriting everything, I unified the existing applications into one modern system. Each piece became a service, Docker Swarm ran them together, and bash scripts automated the work around them.</p>
 <div class="diagram">
-<div class="flow"><span class="n">C/C++</span><span class="n">Java</span><span class="n">Perl</span><span class="n">PHP</span><span class="a">→</span><span class="n b">containerized services</span><span class="a">→</span><span class="n b">Docker Swarm</span><span class="a">→</span><span class="n">remote operators</span></div>
+<div class="flow"><span class="langs"><span class="n">C/C++</span><span class="n">Java</span><span class="n">Perl</span><span class="n">PHP</span></span><span class="a">→</span><span class="n b">containerized services</span><span class="a">→</span><span class="n b">Docker Swarm</span><span class="a">→</span><span class="n">remote operators</span></div>
 <div class="cap">fig 1 · from separate tools to one remote-capable system</div>
 </div>
 <div class="compare">

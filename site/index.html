@@ -361,7 +361,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .cta .ava{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 12px 30px -12px rgba(15,17,21,.35)}
 .shell+footer{border-top:1px solid var(--line)}
 @media(max-width:1040px){.side .scroll{overflow:visible}.side .foot2{border-top:0;padding-top:0}}
-.proj .top .yr,.live .top .yr{flex:none}.proj .top h3,.live .top h3{min-width:0;overflow-wrap:break-word}
+.proj .top .yr,.live .top .yr{flex:none}.proj .top h3{min-width:0}.live .top{flex-wrap:wrap;row-gap:2px}
 
 .globe{touch-action:pan-y}
 .mtabs h2 em{font-style:normal;color:var(--blue)}
@@ -452,6 +452,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .keys kbd{font:500 12px "Geist Mono";border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;background:var(--bg);color:var(--ink)}
 :root[data-theme=node] .side .tagline span{display:block}
 :root:is([data-theme=dark],[data-theme=node]) .pdf .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* phones and tablets: bigger tap targets, no keyboard-only hints */
+@media(pointer:coarse){.kbd-only,footer [data-cmdk],footer [data-keys]{display:none!important}}
+@media(max-width:700px){
+.themes button{min-width:40px;min-height:36px}
+.copy{min-height:32px;padding-left:10px;padding-right:10px}
+a.go{display:inline-block;padding:8px 0}
+.stack .tag,.tags .tag,.tag{font-size:12px!important}
+.more,.crumb a{display:inline-block;padding-top:8px!important;padding-bottom:8px!important}
+.contact.mono a{min-height:36px;display:inline-flex;align-items:center}
+}
 
 </style>
 </head>
