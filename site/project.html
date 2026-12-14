@@ -307,6 +307,35 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .keys kbd{font:500 12px "Geist Mono";border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;background:var(--bg);color:var(--ink)}
 :root[data-theme=node] .side .tagline span{display:block}
 
+.pet{--pk:#20232b;--pw:#f4f6fb;--pg:#c5cad6;--pe:#7fe3ff;--pl:#ff5c7a;--po:#8a8f9c;position:fixed;left:12px;bottom:10px;z-index:45;width:64px;pointer-events:none;will-change:transform}
+.pet[hidden]{display:none}
+.pet .pet-dog{pointer-events:auto;display:block;width:64px;height:64px;padding:0;border:0;background:none;cursor:pointer;border-radius:10px}
+.pet .pet-dog svg{width:100%;height:100%;display:none;overflow:visible}
+.pet svg[data-c=light]{display:block}
+:root[data-theme=dark] .pet svg[data-c=light],:root[data-theme=node] .pet svg[data-c=light]{display:none}
+:root[data-theme=dark] .pet svg[data-c=dark],:root[data-theme=node] .pet svg[data-c=node]{display:block}
+.pet .ph{fill:var(--ph,#2a2f3a)}.pet .pf{fill:#f1c9a5}.pet .pc{fill:var(--pc,#3b4252)}
+.pet .pet-dog:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pet .pk{fill:var(--pk)}.pet .pv{fill:var(--pv,var(--pk))}.pet .pw{fill:var(--pw)}.pet .pg{fill:var(--pg)}.pet .pa{fill:var(--blue)}.pet .pe,.pet .pb{fill:var(--pe)}.pet .pl{fill:var(--pl)}.pet .po{fill:var(--po)}.pet .ps{fill:rgba(15,17,21,.14)}
+.pet-say{position:absolute;bottom:72px;right:0;width:max-content;max-width:min(240px,70vw);margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--ink);font:500 13.5px/1.35 "Geist",system-ui,sans-serif;box-shadow:0 12px 30px -14px rgba(15,17,21,.35);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pet-say::after{content:"";position:absolute;right:30px;bottom:-6px;width:10px;height:10px;background:inherit;border:inherit;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.pet.talk .pet-say{opacity:1;transform:none}
+.pet-x{pointer-events:auto;position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card,#fff);color:var(--soft);font:600 14px/1 system-ui;cursor:pointer;opacity:0;transition:opacity .15s}
+.pet:hover .pet-x,.pet:focus-within .pet-x{opacity:1}
+@media(hover:none){.pet-x{opacity:.85}}
+.pet-z{position:absolute;right:2px;bottom:58px;font:700 13px "Geist Mono",monospace;color:var(--soft);opacity:0}
+.pet.zz .pet-z{opacity:1}.pet-z i,.pet-z b{font-style:normal;font-weight:700;display:inline-block}
+.pet.zz .pet-z{animation:zz 2.4s ease-in-out infinite}.pet.zz .pet-z i{transform:translateY(-6px);font-size:15px}.pet.zz .pet-z b{transform:translateY(-12px);font-size:17px}
+@keyframes zz{50%{transform:translateY(-4px)}}
+.pet-sig{position:absolute;left:50%;top:-4px;width:14px;height:14px;margin-left:-7px;border:2px solid var(--pl);border-radius:50%;animation:sig 1s ease-out forwards}
+@keyframes sig{to{transform:scale(3.2);opacity:0}}
+:root[data-theme=dark] .pet{--pk:#5a6273;--pv:#0b0c0f;--pw:#dfe3ec;--pg:#9aa1b2}
+:root[data-theme=node] .pet{--ph:#1b2a1e;--pc:#24402a;--pk:#6cc04a;--pv:#0a0e0b;--pw:#c9f2b8;--pg:#7fb36a;--pe:#e2efe0;--pl:#6cc04a}
+@media(max-width:700px){.pet,.pet .pet-dog{width:48px}.pet .pet-dog{height:48px}.pet-say{bottom:56px}.pet-z{bottom:42px}}
+@media(prefers-reduced-motion:reduce){.pet-say,.pet-x{transition:none}.pet.zz .pet-z,.pet-sig{animation:none}}
+@media print{.pet{display:none}}
+.pet.lft .pet-say{right:auto;left:0}.pet.lft .pet-say::after{right:auto;left:24px}
+
 </style>
 <style>
 .progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);width:0;z-index:60}
@@ -488,7 +517,7 @@ article .code{margin:22px 0;font-size:13px}
     ['Case study: UKIRT remote operations', 'project.html', 'project'],
     ["Publications & press", "index.html#press", "section"],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
-    ['Copy email', '#copy-email', 'action'], ['Theme: Light', '#theme-light', 'action'], ['Theme: Dark', '#theme-dark', 'action'], ['Theme: Node.js', '#theme-node', 'action'], ['Keyboard shortcuts', '#shortcuts', 'action'], ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['Contact', 'index.html#contact', 'section']
+    ['Copy email', '#copy-email', 'action'], ['Theme: Light', '#theme-light', 'action'], ['Theme: Dark', '#theme-dark', 'action'], ['Theme: Node.js', '#theme-node', 'action'], ['Keyboard shortcuts', '#shortcuts', 'action'], ['Show or hide the site pet', '#pet', 'action'], ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['Contact', 'index.html#contact', 'section']
   ];
   const pal = document.createElement('div'); pal.className = 'cmdk'; pal.setAttribute('role', 'dialog');
   pal.innerHTML = `<div class="cmdk-box"><input placeholder="Jump to… (pages, projects, tools)" aria-label="Command"><ul></ul><div class="hint mono"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div>`;
@@ -553,7 +582,7 @@ const cycle = () => setTheme(ORDER[(ORDER.indexOf(root.dataset.theme) + 1) % ORD
 const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), K = mac ? '⌘' : 'Ctrl';
 const KEYS = [[[K, 'K'], 'Search the site'], [['/'], 'Search the site'], [['?'], 'Show these shortcuts'], [['t'], 'Switch theme: light, dark, Node.js'],
   [['g', 'h'], 'Go home'], [['g', 'w'], 'Go to work'], [['g', 'f'], 'Go to field systems'], [['g', 'e'], 'Go to experience'], [['g', 'a'], 'Go to apps'],
-  [['g', 'c'], 'Go to contact'], [['g', 'r'], 'Open the resume'], [['g', 's'], 'Open the case study'], [['1', '2', '3'], 'Sidebar tabs: Me, World, Life'], [['Esc'], 'Close']];
+  [['g', 'c'], 'Go to contact'], [['g', 'r'], 'Open the resume'], [['g', 's'], 'Open the case study'], [['b'], 'Show or hide the site pet'], [['1', '2', '3'], 'Sidebar tabs: Me, World, Life'], [['Esc'], 'Close']];
 const help = document.createElement('div'); help.className = 'cmdk';
 help.innerHTML = `<div class="cmdk-box keys" role="dialog" aria-modal="true" aria-labelledby="keys-h"><h2 id="keys-h">Keyboard shortcuts <button type="button">Close</button></h2><dl>${KEYS.map(([ks, d]) => `<dt>${ks.map(k => `<kbd>${k}</kbd>`).join(ks[0] === 'g' ? ' then ' : ks.length === 3 ? ' ' : ' ')}</dt><dd>${d}</dd>`).join('')}</dl></div>`;
 document.body.append(help);
@@ -584,5 +613,6 @@ addEventListener('keydown', e => {
 });
 }
 </script>
+<script src="pet.js" defer></script>
 </body>
 </html>
