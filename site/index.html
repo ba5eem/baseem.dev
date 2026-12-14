@@ -364,6 +364,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 
 [role=tab]{color:#555a65}
 .lphoto img{height:auto;aspect-ratio:auto}
+.aishud .rec{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+.aishud .rec>p{margin:0 0 12px}
+.aishud ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.aishud li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.aishud li:first-child{border-top:0}
+.aishud li small{display:block;margin-top:3px;font:500 12px "Geist Mono"}.aishud li small a{color:var(--blue);margin-right:10px}
+.aishud li .yr{color:var(--blue);padding-top:2px}
+.fgrid{margin-top:16px}
+.fgrid .ft{flex-direction:column;align-items:flex-start}.fgrid .acts{display:flex;gap:16px;flex-wrap:wrap}
+.main .press{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.main .press{grid-template-columns:1fr}}
 .gcap{display:flex;align-items:center;gap:8px}.gcap .fl{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(15,17,21,.08)}
 .studio{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .studio .lshot{border-bottom:0;border-right:1px solid var(--line);aspect-ratio:auto;height:100%}
@@ -407,10 +417,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <div class="foot2"><a class="btn pri" href="resume.html">Resume</a><a class="btn blu" href="#contact">Get in touch</a></div>
 </aside>
 <main class="main" id="main">
-<div class="topbar"><nav class="links" aria-label="Sections"><a href="#work">Work</a><a href="#exp">Experience</a><a href="#side">Side projects</a><a href="#contact">Contact</a></nav><button class="kbd kbd-only" type="button" data-cmdk aria-label="Search the site"><span>Search</span><span data-kbd>Ctrl K</span></button></div>
+<div class="topbar"><nav class="links" aria-label="Sections"><a href="#work">Work</a><a href="#field">In the field</a><a href="#exp">Experience</a><a href="#side">Apps</a><a href="#contact">Contact</a></nav><button class="kbd kbd-only" type="button" data-cmdk aria-label="Search the site"><span>Search</span><span data-kbd>Ctrl K</span></button></div>
 <section class="heroG" id="top">
 <h2>I build the platforms <em>research runs on.</em></h2>
-<p class="lead">9 years across research platforms, cloud infrastructure and full-stack apps, at the University of Hawaiʻi's Applied Research Laboratory, Microsoft and my studio, Cyclebyte. I'm looking for a remote senior software, platform or DevOps role, full-time or contract.</p>
+<p class="lead">9 years building research platforms, cloud infrastructure and full-stack apps, plus the IoT, drone and augmented-reality systems that run in the field. I've done it at the University of Hawaiʻi's Applied Research Laboratory, Microsoft and my studio, Cyclebyte. I'm looking for a remote senior software, platform or DevOps role, full-time or contract.</p>
 <div class="row"><a class="btn pri" href="#work">See my work <span class="arr">→</span></a><a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a></div>
 <ul class="stack" aria-label="Core stack"><li class="tag">Node.js</li><li class="tag">React</li><li class="tag">PostgreSQL</li><li class="tag">Kubernetes</li><li class="tag">Azure</li><li class="tag">Docker Swarm</li><li class="tag">Ansible</li><li class="tag">bash</li><li class="tag">LoRa · MQTT</li></ul>
 </section>
@@ -451,9 +461,9 @@ docker service ls</div>
 <section class="sec" id="work" style="padding-top:0">
 <div class="sec-head rv"><div><h2>Research &amp; platform work I can walk you through.</h2></div>
 <div class="filters" role="group" aria-label="Filter work by area">
-<button class="chip" type="button" aria-pressed="true" data-f="all">All</button><button class="chip" type="button" aria-pressed="false" data-f="research">Research</button><button class="chip" type="button" aria-pressed="false" data-f="devops">DevOps</button><button class="chip" type="button" aria-pressed="false" data-f="iot">IoT</button>
+<button class="chip" type="button" aria-pressed="true" data-f="all">All</button><button class="chip" type="button" aria-pressed="false" data-f="research">Research</button><button class="chip" type="button" aria-pressed="false" data-f="devops">DevOps</button>
 </div></div>
-<p class="count mono" id="count" role="status">Showing all 9 projects</p>
+<p class="count mono" id="count" role="status">Showing all 6 projects</p>
 <div class="grid" id="projects">
 
 <a class="card proj rv" href="project.html" data-cat="research devops">
@@ -481,21 +491,6 @@ docker service ls</div>
 <p>YAML-templated VM provisioning that cut setup time by 50% and gave researchers sandboxes on demand. Other Azure automation freed 15% of the team's monthly work.</p>
 <div class="ft"><div><span class="tag">Azure</span><span class="tag">YAML</span><span class="tag">automation</span></div></div></div></div>
 
-<div class="card proj rv" data-cat="research" data-d="160">
-<div class="in"><div class="top"><h3>Common Operating Picture</h3><span class="mono yr">2019–20</span></div>
-<p>A real-time dashboard that merges many APIs and sensors so decision-makers can follow terrestrial, maritime and austere environments.</p>
-<div class="ft"><div><span class="tag">React</span><span class="tag">Node</span><span class="tag">sensors</span></div></div></div></div>
-
-<div class="card proj rv" data-cat="iot">
-<div class="in"><div class="top"><h3>Wearable comms over LoRa</h3><span class="mono yr">2018–22</span></div>
-<p>A wearable that streams heart rate, GPS, pace, heading and stride over BLE, LoRa and MQTT to Node SerialPort, with Grafana dashboards.</p>
-<div class="ft"><div><span class="tag">LoRa</span><span class="tag">MQTT</span><span class="tag">Grafana</span></div></div></div></div>
-
-<div class="card proj rv" data-cat="research iot" data-d="80">
-<div class="in"><div class="top"><h3>Drone search &amp; rescue nav</h3><span class="mono yr">2018–22</span></div>
-<p>Flight-pattern planning for drone packs that help find missing hikers, using a "follow-the-leader" design so drones rejoin the group after a task.</p>
-<div class="ft"><div><span class="tag">Python</span><span class="tag">algorithms</span></div></div></div></div>
-
 <div class="card proj rv" data-cat="devops" data-d="160">
 <div class="in"><div class="top"><h3>Node.js performance benchmarks</h3><span class="mono yr">open source</span></div>
 <p>A reproducible CLI suite comparing OWASP-aligned password hashing (PBKDF2, bcrypt, scrypt, Argon2id) and PostgreSQL access layers (raw pg, Knex, Prisma, Sequelize), with warmup cycles, median and p95 latency, and a Dockerized setup.</p>
@@ -505,6 +500,23 @@ docker service ls</div>
 </section>
 
 
+<section class="sec" id="field" style="padding-top:0">
+<div class="sec-head rv"><div><h2>I also build the systems <em>that run in the field.</em></h2></div><p class="soft">IoT networks, drones and augmented reality, built at UH ARL, a US Navy University-Affiliated Research Center.</p></div>
+<article class="card feat aishud rv">
+<div class="txt">
+<span class="mono soft">UH Applied Research Lab · 2018 – 2022 · now Spectavi</span>
+<h3>AISHUD: ship radio, shown in augmented reality</h3>
+<p>Ships broadcast their identity and position over AIS radio. I built an app that decodes those signals on a Raspberry Pi and places each nearby vessel in augmented reality on an ordinary phone, even beyond the horizon. It began as a React Native iOS app paired with Node on a single-board computer, and it lives on today as <a class="blue" href="https://spectavi.cyclebyte.dev">Spectavi</a>.</p>
+<div class="row"><a class="btn pri" href="https://patents.google.com/patent/US20230034904A1/en">Read the patent application ↗</a><span><span class="tag">React Native</span><span class="tag">AIS</span><span class="tag">AR</span><span class="tag">Raspberry Pi</span></span></div>
+</div>
+<div class="vis rec"><p class="mono soft">On the record</p><ol><li><span class="mono yr">2018</span><span>Demonstrated AISHUD at MANTAS II on Coconut Island<small><a href="https://arl.hawaii.edu/tag/drone/">ARL ↗</a></small></span></li><li><span class="mono yr">2021</span><span>Named as its mobile app developer in the Global Maritime Forum report<small><a href="https://nmio.ise.gov/Portals/16/GMF-FinalReport-2022-0127-Submitted-Pages.pdf#page=24">NMIO, p. 22 ↗</a></small></span></li><li><span class="mono yr">2022</span><span>First-named inventor on US and international patent applications, published 2023<small><a href="https://patents.google.com/patent/US20230034904A1/en">US ↗</a> <a href="https://patents.google.com/patent/WO2023009613A1/en">WIPO ↗</a></small></span></li><li><span class="mono yr">2022</span><span>Selected for the UH HITIDE commercialization cohort<small><a href="https://www.hawaiibusiness.com/uh-incubator-hitide-innovation-hawaii-space-flight-laboratory/">Hawaii Business ↗</a></small></span></li><li><span class="mono yr">2022</span><span>Invention selected for NSIN Foundry<small><a href="https://www.linkedin.com/posts/bmissaghi_foundry2022-university-tech-activity-6925421656626667520-UxwD">LinkedIn ↗</a></small></span></li></ol></div>
+</article>
+<div class="grid fgrid">
+<div class="card proj rv"><div class="in"><div class="top"><h3>Common operating pictures</h3><span class="mono yr">2018–22</span></div><p>About 20 COPs and field tools: live maps of devices and sensors, telemetry dashboards, and tools that push updates to IoT devices in the field. One merged many APIs and sensors so decision-makers could follow land, sea and austere environments in real time.</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">MQTT</span><span class="tag">BLE</span><span class="tag">React</span><span class="tag">Node</span></div></div></div></div>
+<div class="card proj rv" data-d="80"><div class="in"><div class="top"><h3>Four drones, one obstacle course</h3><span class="mono yr">2018–22</span></div><p>UH math students had written flight-pattern algorithms for drone swarms and couldn't get them flying, so they asked me to help. I spent a month learning the Parrot SDK, then built the software that flew four drones at a time through an obstacle course in our office. I also planned flight patterns for drone packs that help search for missing hikers.</p><div class="ft"><div><span class="tag">Parrot SDK</span><span class="tag">Python</span><span class="tag">FAA Part 107</span></div><span class="acts"><a class="go" href="https://www.aimsciences.org/article/doi/10.3934/jgm.2021005?viewType=HTML">Their paper ↗</a> <a class="go" href="https://medium.com/@baseem/installing-parrot-sphinx-on-a-mac-a7f238940c0e">My Parrot-Sphinx notes ↗</a></span></div></div></div>
+<div class="card proj rv" data-d="160"><div class="in"><div class="top"><h3>Wearable comms over LoRa</h3><span class="mono yr">2018–22</span></div><p>A wearable that streams heart rate, GPS, pace, heading and stride over BLE, LoRa and MQTT to Node SerialPort, with Grafana dashboards.</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">MQTT</span><span class="tag">Grafana</span></div></div></div></div>
+</div>
+</section>
 <section class="sec howG" style="padding-top:0"><div class="sec-head rv"><div><h2>How I work.</h2></div><p class="soft">The UH Cancer Center meal-logging platform as an example: understand the need, write the code, ship it, then help people adopt it.</p></div><figure class="stage">
 <figcaption class="sr">How I work, using a meal-logging platform for the UH Cancer Center as the example: understand the need, write the code, ship it, then help people adopt it.</figcaption>
 <button class="stage-ctl" type="button" aria-pressed="false" hidden>Pause</button>
@@ -571,7 +583,8 @@ docker service ls</div>
 <div class="press">
 <a class="card rv" href="https://ieeexplore.ieee.org/author/37088565848"><span>IEEE · 2020</span><b>Reconfigurable Packages for Low Cost Sensor Prototyping</b><small>IEEE Xplore ↗</small></a>
 <a class="card rv" data-d="80" href="https://www.hawaii.edu/news/2020/07/16/tool-helps-forecast-covid19/"><span>UH News · 2020</span><b>UH-developed tool helps forecast COVID-19</b><small>hawaii.edu ↗</small></a>
-<a class="card rv" data-d="160" href="https://www.hawaiibusiness.com/uh-incubator-hitide-innovation-hawaii-space-flight-laboratory/"><span>Hawaii Business · 2022</span><b>A UH Incubator Aims to Take Ideas to Market</b><small>hawaiibusiness.com ↗</small></a>
+<a class="card rv" data-d="160" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9140577/"><span>Research paper · 2022</span><b>Mitigation Planning and Policies Informed by COVID-19 Modeling</b><small>Acknowledged contributor · PMC ↗</small></a>
+<a class="card rv" href="https://www.hawaii.edu/news/2024/05/09/arl-at-uh-community/"><span>UH News · 2024</span><b>ARL at UH provides support for Hawaiʻi during emergencies</b><small>Interviewed · hawaii.edu ↗</small></a>
 </div>
 </section>
 
@@ -649,7 +662,7 @@ docker service ls</div>
     ['Home', 'index.html', 'page'], ['Work', 'index.html#work', 'section'], ['Experience', 'index.html#exp', 'section'],
     ['Side projects', 'index.html#side', 'section'], ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'Baseem_Missaghi_Resume.pdf', 'file'],
     ['Case study: UKIRT remote operations', 'project.html', 'project'],
-    ['Publications & press', 'index.html#press', 'section'],
+    ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['AISHUD patent application ↗', 'https://patents.google.com/patent/US20230034904A1/en', 'external'], ['Publications & press', 'index.html#press', 'section'],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
     ['LinkedIn ↗', 'https://linkedin.com/in/bmissaghi', 'external'],
     ['Copy email', '#copy-email', 'action'], ['Contact', 'index.html#contact', 'section']
@@ -724,7 +737,7 @@ const shell=$('shell'),SH=shell.innerHTML.split('<br>').filter(Boolean);
 if(!reduce){shell.innerHTML='';let done=false;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||done)return;done=true;o.disconnect();let i=0;const s=()=>{if(i>=SH.length)return;shell.innerHTML+=SH[i++]+'<br>';setTimeout(s,i===1?380:140)};s()},{threshold:.3}).observe(shell)}
 
 // work filters
-const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.proj'),count=$('count');
+const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#projects .proj'),count=$('count');
 chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;let v=0;cards.forEach(p=>{const hide=f!=='all'&&!p.dataset.cat.split(' ').includes(f);p.classList.toggle('hide',hide);if(!hide)v++});count.textContent=f==='all'?'Showing all '+v+' projects':'Showing '+v+' '+c.textContent+' project'+(v===1?'':'s')});
 }
 </script>
