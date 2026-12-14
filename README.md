@@ -62,7 +62,6 @@ This repo is the source of [baseem.dev](https://baseem.dev): plain HTML, CSS and
 site/              the whole website, deployed as-is
   index.html       home: hero, live projects, career work, experience
   resume.html      interactive resume
-  uses.html        the nerd spot: tools, snippets, publications
   project.html     case study: UKIRT remote operations
   Baseem_Missaghi_Resume.pdf
 resume/            resume source (HTML) and the script that renders the PDF
