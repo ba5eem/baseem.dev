@@ -362,6 +362,19 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .shell+footer{border-top:1px solid var(--line)}
 @media(max-width:1040px){.side .scroll{overflow:visible}.side .foot2{border-top:0;padding-top:0}}
 
+.globe{touch-action:pan-y}
+.mtabs h2 em{font-style:normal;color:var(--blue)}
+@media(max-width:1040px){
+.side .scroll{padding-bottom:6px}
+.side .me{grid-template-columns:64px 1fr}.side .me img{width:64px;height:64px}
+.side .tagline{font-size:17px}
+.side .tagline span{display:inline}.side .tagline span+span::before{content:" "}
+.mtabs .abouttabs{max-width:560px}
+.mtabs .globe{max-width:280px;margin:0 auto}
+.mtabs [role=tablist]{max-width:420px}
+}
+@media(max-width:700px){.topbar{gap:10px}.topbar .links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:16px}.themes button{padding-left:8px;padding-right:8px}}
+
 [role=tab]{color:#555a65}
 .lphoto img{height:auto;aspect-ratio:auto}
 .aishud .rec{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
@@ -436,6 +449,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .keys dl{margin:0;padding:10px 20px 18px;display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14.5px;max-height:60vh;overflow:auto}
 .keys dt{white-space:nowrap}.keys dd{margin:0;color:var(--soft)}
 .keys kbd{font:500 12px "Geist Mono";border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;background:var(--bg);color:var(--ink)}
+:root[data-theme=node] .side .tagline span{display:block}
 
 </style>
 </head>
@@ -448,6 +462,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <div class="me"><img src="img/me.jpg" alt="Baseem Missaghi smiling on Bantayan Island" width="84" height="84"><div><h1>Baseem Missaghi</h1><p class="role">Senior software &amp; platform engineer</p></div></div>
 <p class="tagline"><span>Raised in South Africa.</span><span>Built in Hawaiʻi.</span><span>Based in Cebu.</span></p>
 <span class="status mono"><i></i>Open to remote roles · US citizen</span>
+<div class="abouttabs" id="abouttabs">
 <div role="tablist" aria-label="About me"><button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Me</button><button role="tab" type="button" id="t2" aria-controls="p2" aria-selected="true">World</button><button role="tab" type="button" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Life</button></div>
 
 <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0" hidden>
@@ -469,6 +484,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <div class="lrow"><div class="art"><svg class="bike" viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="52" cy="96" r="36"/><circle cx="188" cy="96" r="36"/><path d="M52 96 96 50h68M96 50l34 46H52M130 96l40-62M164 50l24 46M86 36h22M160 26h22"/></g><circle cx="130" cy="96" r="7" fill="currentColor"/></svg></div><div><b>Road cycling</b><span>Cyclebyte is named for my two passions: cycling and coding.</span></div></div>
 <figure class="lphoto"><img src="img/bantayan.jpg" alt="Baseem smiling under a tree on Bantayan Island, with a lagoon and palm trees behind him" width="800" height="600" loading="lazy"><figcaption>Weekends · Bantayan Island</figcaption></figure>
 <p class="note">Weekends are for exploring the island with the kids and swimming whenever we can.</p>
+</div>
 </div>
 </div>
 <div class="foot2"><a class="btn pri" href="resume.html">Resume</a><a class="btn blu" href="#contact">Get in touch</a></div>
@@ -660,6 +676,7 @@ docker service ls</div>
 </section>
 
 
+<section class="sec mtabs" id="me" aria-labelledby="me-h" hidden><h2 id="me-h">Me, my world <em>and life.</em></h2><div id="aboutslot"></div></section>
 <!-- CONTACT -->
 <section class="sec" id="contact" style="padding-top:0">
 <div class="cta rv">
@@ -868,6 +885,10 @@ addEventListener('keydown', e => {
   else if ('123'.includes(k) && k.length === 1) { const t = document.getElementById('t' + k); if (t && t.getAttribute('role') === 'tab') { e.preventDefault(); t.click(); t.focus(); } }
 });
 }
+
+// on narrow screens the Me / World / Life tabs move from the sidebar into the page, below the work
+{const t=document.getElementById('abouttabs'),slot=document.getElementById('aboutslot'),sec=document.getElementById('me'),home=t&&t.parentNode,next=t&&t.nextSibling,mq=matchMedia('(max-width:1040px)');
+const place=()=>{if(!t)return;if(mq.matches){slot.append(t);sec.hidden=false}else{home.insertBefore(t,next);sec.hidden=true}};place();mq.addEventListener('change',place)}
 </script>
 </body>
 </html>

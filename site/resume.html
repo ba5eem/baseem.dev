@@ -207,6 +207,19 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .cta .ava{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 12px 30px -12px rgba(15,17,21,.35)}
 .shell+footer{border-top:1px solid var(--line)}
 @media(max-width:1040px){.side .scroll{overflow:visible}.side .foot2{border-top:0;padding-top:0}}
+
+.globe{touch-action:pan-y}
+.mtabs h2 em{font-style:normal;color:var(--blue)}
+@media(max-width:1040px){
+.side .scroll{padding-bottom:6px}
+.side .me{grid-template-columns:64px 1fr}.side .me img{width:64px;height:64px}
+.side .tagline{font-size:17px}
+.side .tagline span{display:inline}.side .tagline span+span::before{content:" "}
+.mtabs .abouttabs{max-width:560px}
+.mtabs .globe{max-width:280px;margin:0 auto}
+.mtabs [role=tablist]{max-width:420px}
+}
+@media(max-width:700px){.topbar{gap:10px}.topbar .links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:16px}.themes button{padding-left:8px;padding-right:8px}}
 [role=tab]{color:#555a65}
 .lphoto img{height:auto;aspect-ratio:auto}
 .aishud .rec{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
@@ -291,6 +304,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .keys dl{margin:0;padding:10px 20px 18px;display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14.5px;max-height:60vh;overflow:auto}
 .keys dt{white-space:nowrap}.keys dd{margin:0;color:var(--soft)}
 .keys kbd{font:500 12px "Geist Mono";border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;background:var(--bg);color:var(--ink)}
+:root[data-theme=node] .side .tagline span{display:block}
 
 </style>
 <style>

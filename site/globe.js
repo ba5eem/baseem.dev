@@ -22,9 +22,9 @@ const draw=()=>{grat.setAttribute('d',path(G10));shapes.forEach(([e,f])=>e.setAt
 marks.forEach(([g,ll])=>{const v=d3.geoDistance(ll,c)<Math.PI/2-.03;g.style.display=v?'':'none';if(v){const[x,y]=proj(ll);g.setAttribute('transform','translate('+x+' '+y+')')}});
 lbls.forEach(([e,ll])=>{const v=d3.geoDistance(ll,c)<Math.PI/2-.2;e.style.display=v?'':'none';if(v){const[x,y]=proj(ll);e.setAttribute('x',x+11);e.setAttribute('y',y+4)}})};
 draw();
-let drag=null,anim;svg.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);drag=[e.clientX,e.clientY,proj.rotate()];svg.setPointerCapture(e.pointerId)});
-svg.addEventListener('pointermove',e=>{if(!drag)return;const k=.35*(500/svg.getBoundingClientRect().width),r=drag[2];proj.rotate([r[0]+(e.clientX-drag[0])*k,Math.max(-60,Math.min(60,r[1]-(e.clientY-drag[1])*k)),0]);draw()});
-svg.addEventListener('pointerup',()=>drag=null);
+let drag=null,anim;svg.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);drag=[e.clientX,e.clientY,proj.rotate(),e.pointerType==='touch'];svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const k=.35*(500/svg.getBoundingClientRect().width),r=drag[2];proj.rotate([r[0]+(e.clientX-drag[0])*k,drag[3]?r[1]:Math.max(-60,Math.min(60,r[1]-(e.clientY-drag[1])*k)),0]);draw()});
+svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('pointercancel',()=>drag=null);
 const back=document.querySelector('.gback');back&&back.addEventListener('click',()=>{const from=proj.rotate();let to=[...HOME];if(to[0]-from[0]>180)to[0]-=360;if(to[0]-from[0]<-180)to[0]+=360;const t0=performance.now();
 const step=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);proj.rotate(from.map((v,j)=>v+(to[j]-v)*e));draw();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)});
 })();
