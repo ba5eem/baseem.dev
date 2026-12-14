@@ -367,11 +367,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .aishud .rec{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
 .aishud .rec>p{margin:0 0 12px}
 .aishud ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.aishud li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
-.aishud li:first-child{border-top:0}
-.aishud li small{display:block;margin-top:3px;font:500 12px "Geist Mono"}.aishud li small a{color:var(--blue);margin-right:10px}
-.aishud li .yr{color:var(--blue);padding-top:2px}
+.aishud ol li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.aishud ol li:first-child{border-top:0}
+.aishud ol li small{display:block;margin-top:3px;font:500 12px "Geist Mono"}.aishud ol li small a{color:var(--blue);margin-right:10px}
+.aishud ol li .yr{color:var(--blue);padding-top:2px}
 .fgrid{margin-top:16px}
+.did{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}.did li{font-size:14.5px;line-height:1.5;color:var(--soft);padding-left:16px;position:relative}.did li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--blue)}.did b{color:var(--ink);font-weight:600}
 .fgrid .ft{flex-direction:column;align-items:flex-start}.fgrid .acts{display:flex;gap:16px;flex-wrap:wrap}
 .main .press{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.main .press{grid-template-columns:1fr}}
 .gcap{display:flex;align-items:center;gap:8px}.gcap .fl{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(15,17,21,.08)}
@@ -505,9 +506,14 @@ docker service ls</div>
 <article class="card feat aishud rv">
 <div class="txt">
 <span class="mono soft">UH Applied Research Lab · 2018 – 2022</span>
-<h3>AISHUD: ship radio, shown in augmented reality</h3>
-<p>Ships broadcast their identity and position over AIS radio. I built an app that decodes those signals on a Raspberry Pi and shows each nearby vessel and its heading in augmented reality on an ordinary iPhone, even beyond the horizon and with little or no network. It began as a React Native iOS app paired with Node on a single-board computer, and it lives on today as <a class="blue" href="https://spectavi.cyclebyte.dev">Spectavi</a>.</p>
-<div class="row"><a class="btn pri" href="https://patents.google.com/patent/US20230034904A1/en">Read the patent application ↗</a><span><span class="tag">React Native</span><span class="tag">AIS</span><span class="tag">AR</span><span class="tag">Raspberry Pi</span></span></div>
+<h3>AISHUD: live ship data in augmented reality</h3>
+<p>Ships broadcast their identity, position and heading as AIS radio messages. I built the system that turns those messages into augmented reality: point an ordinary iPhone at the water and each vessel in view gets a live label, even beyond the horizon and with little or no network. It lives on today as <a class="blue" href="https://spectavi.cyclebyte.dev">Spectavi</a>.</p>
+<ul class="did">
+<li><b>Edge decoding.</b> A Raspberry Pi receives and decodes the NMEA AIS stream, and Node serves it to the phone.</li>
+<li><b>Sensor fusion.</b> The React Native app combines the phone's GPS, compass heading and camera.</li>
+<li><b>Geospatial AR.</b> Each vessel's latitude and longitude becomes a bearing and distance from the phone, so its marker sits on the ship in the camera view.</li>
+</ul>
+<div class="row"><a class="btn pri" href="https://patents.google.com/patent/US20230034904A1/en">Read the patent application ↗</a><span><span class="tag">React Native</span><span class="tag">Node</span><span class="tag">Raspberry Pi</span><span class="tag">AIS · NMEA</span><span class="tag">AR</span><span class="tag">geospatial</span></span></div>
 </div>
 <div class="vis rec"><p class="mono soft">On the record</p><ol><li><span class="mono yr">2018</span><span>Demonstrated AISHUD at MANTAS II on Coconut Island<small><a href="https://arl.hawaii.edu/tag/drone/">ARL ↗</a></small></span></li><li><span class="mono yr">2021</span><span>Featured in the Global Maritime Forum 2021 report, which names me as the mobile app developer<small><a href="https://nmio.ise.gov/Portals/16/GMF-FinalReport-2022-0127-Submitted-Pages.pdf#page=24">Report, p. 22 ↗</a></small></span></li><li><span class="mono yr">2022</span><span>First-named inventor on US and international patent applications, published 2023<small><a href="https://patents.google.com/patent/US20230034904A1/en">US ↗</a> <a href="https://patents.google.com/patent/WO2023009613A1/en">WIPO ↗</a></small></span></li><li><span class="mono yr">2022</span><span>Selected for the UH HITIDE commercialization cohort<small><a href="https://www.hawaiibusiness.com/uh-incubator-hitide-innovation-hawaii-space-flight-laboratory/">Hawaii Business ↗</a></small></span></li><li><span class="mono yr">2022</span><span>Invention selected for the Foundry 2022 program<small><a href="https://www.linkedin.com/posts/bmissaghi_foundry2022-university-tech-activity-6925421656626667520-UxwD">LinkedIn ↗</a></small></span></li></ol></div>
 </article>
