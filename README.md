@@ -49,7 +49,6 @@ I designed, built and run these under [Cyclebyte](https://cyclebyte.dev), my sof
 | [**Workshop**](https://workshop.cyclebyte.dev) | Chain-reaction puzzle game. | web · open source |
 | [**Conspectus**](https://conspectus.cyclebyte.dev) | On-demand IoT research environments with live telemetry. | [App Store](https://apps.apple.com/us/app/conspectus-by-cyclebyte/id6843213993) · cloud |
 | [**Spectavi**](https://spectavi.cyclebyte.dev) | Decodes marine AIS radio on a Raspberry Pi and projects vessels into AR. | hardware · AR |
-| [**Design Lab**](https://design-lab.cyclebyte.dev) | A collection of working website designs. | web |
 | [**Elevé**](https://eleve.cyclebyte.dev) | Tailors an ATS-friendly resume to a job description, on your device. | web · iOS (TestFlight) |
 
 <a href="https://baseem.dev/#live"><img src=".github/assets/projects.jpg" alt="Live projects on baseem.dev" width="100%"></a>
