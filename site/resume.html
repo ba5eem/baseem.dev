@@ -310,16 +310,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 
 /* phones and tablets: bigger tap targets, no keyboard-only hints */
 @media(pointer:coarse){.kbd-only,footer [data-cmdk],footer [data-keys]{display:none!important}}
-@media(max-width:700px){
+@media(max-width:700px),(pointer:coarse){
 .themes button{min-width:40px;min-height:36px}
 .copy{min-height:32px;padding-left:10px;padding-right:10px}
 a.go{display:inline-block;padding:8px 0}
-.stack .tag,.tags .tag,.tag{font-size:12px!important}
 .more,.crumb a{display:inline-block;padding-top:8px!important;padding-bottom:8px!important}
 .contact.mono a{min-height:36px;display:inline-flex;align-items:center}
 }
+@media(max-width:700px){.stack .tag,.tags .tag,.tag{font-size:12px!important}}
 
 @media(max-width:900px){#toc{display:none}}
+@media(min-width:1041px) and (max-width:1320px){#toc{display:none}.body{grid-template-columns:minmax(0,720px)!important}.big b{font-size:44px!important}.lay{grid-template-columns:1fr!important}.lay>aside{position:static!important}}
 :root:is([data-theme=dark],[data-theme=node]) article :is(p,li){color:var(--ink);opacity:.86}
 .flow .langs{display:contents}@media(max-width:600px){.diagram .flow{flex-direction:column;align-items:center}.flow .langs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.diagram .flow .a{transform:rotate(90deg)}}
 </style>
