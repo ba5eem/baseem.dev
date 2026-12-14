@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+
 :root{--bg:#fbfbfc;--ink:#0f1115;--soft:#6a6e78;--line:#e6e7ec;--blue:#2f5bff;--blue-soft:#eef1ff;--card:#fff;--green:#16a34a;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -130,8 +131,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 @media print{body{background:#fff}body::before,header,footer,.no-print,.cmdk{display:none!important}.card{box-shadow:none}.rv{opacity:1;transform:none}}
 .foot a.logo{display:flex}
 
-</style>
-<style>
+
+
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(30px,6vh,64px) 0 clamp(40px,7vh,80px)}
 @media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -236,24 +237,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .facts{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--soft)}
 .facts span::before{content:"✓ ";color:var(--green)}
 @media(pointer:coarse){.kbd-only{display:none!important}}
-</style>
-</head>
-<body>
 
-<header><div class="wrap">
-<nav>
-<a class="logo" href="index.html"><i></i>baseem.dev</a>
-<div class="links">
-<a href="#work">Work</a><a href="#exp">Experience</a><a href="#side">Side projects</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a>
-<button class="kbd" data-cmdk aria-label="Search this site" aria-haspopup="dialog"><span data-kbd>Ctrl K</span></button>
-</div>
-<a class="btn pri" href="#contact">Get in touch</a>
-<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span></button>
-</nav>
-<div class="mobile" id="mobile-nav"><a href="#work">Work</a><a href="#exp">Experience</a><a href="#side">Side projects</a><a href="resume.html">Resume</a><a href="uses.html">Nerd spot</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
-</div></header>
 
-<style>
 .flowv{display:flex;flex-direction:column;gap:10px}
 .legacy{display:flex;gap:6px;flex-wrap:wrap}
 .legacy span{border:1px dashed #c9ccd6;border-radius:6px;padding:4px 10px;font:500 12px "Geist Mono";color:var(--soft);background:var(--card)}
@@ -265,65 +250,172 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .press .card b{display:block;margin:6px 0 4px;font-size:16.5px;letter-spacing:-.01em}
 .press .card small{color:var(--blue);font:500 12px "Geist Mono"}
 .sk-tags{display:flex;flex-wrap:wrap;gap:4px}
+
+
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+@media(max-width:420px){.lgrid{grid-template-columns:1fr}}
+.live{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.live:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 0 0 4px rgba(47,91,255,.08),0 24px 44px -24px rgba(47,91,255,.35)}
+.lshot{display:block;position:relative;z-index:0;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#f3f5fb}
+.lshot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.live:hover .lshot img{transform:scale(1.03)}
+.live .in{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.live .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.live h3{margin:0;font-size:19px}.live .yr{color:var(--soft)}
+.live p{margin:0 0 14px;color:var(--soft);font-size:14.5px;flex:1}
+.live .ft{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.live .acts{display:flex;gap:10px;align-items:center}
+.live .go{color:var(--blue);font:500 12.5px "Geist Mono";white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.store{font:500 11.5px "Geist Mono";border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;padding:0 10px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}
+.store.off{background:var(--card);color:var(--soft);border-color:var(--line)}
+.live h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+.live .acts a{position:relative;z-index:1}
+.live h3 a:focus-visible{outline:none}.live:has(h3 a:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+
+
+.shell{display:grid;grid-template-columns:400px minmax(0,1fr);max-width:1400px;margin:0 auto}
+@media(max-width:1040px){.shell{grid-template-columns:1fr}}
+/* personal track */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-right:1px solid var(--line);background:rgba(251,251,252,.94);backdrop-filter:blur(8px)}
+@media(max-width:1040px){.side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
+.side .scroll{flex:1;overflow:auto;padding:24px 28px 18px clamp(16px,3vw,36px);display:flex;flex-direction:column;gap:16px;scrollbar-width:thin}
+.side .foot2{padding:14px 28px 18px clamp(16px,3vw,36px);border-top:1px solid var(--line);display:flex;gap:10px}
+.side .foot2 .btn{flex:1;justify-content:center;min-height:42px;padding:0 12px;font-size:14px}
+.side .logo{font-size:16px}
+.me{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
+.me img{width:84px;height:84px;border-radius:18px;object-fit:cover;border:1px solid var(--line)}
+.me h1{font-size:25px;letter-spacing:-.03em;margin:0;line-height:1.1}
+.me .role{color:var(--soft);font-size:14.5px;line-height:1.35;margin-top:2px}
+.tagline{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.tagline span{display:block}.tagline span:nth-child(2){color:var(--blue)}.tagline span:nth-child(3){color:var(--soft)}
+.side .status{align-self:flex-start}
+[role=tablist]{display:grid;grid-template-columns:repeat(3,1fr);background:#eef0f4;border-radius:10px;padding:3px;gap:3px}
+[role=tab]{font:500 13.5px "Geist";border:0;background:transparent;border-radius:8px;min-height:36px;cursor:pointer;color:var(--soft)}
+[role=tab][aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(15,17,21,.12)}
+[role=tabpanel]{display:flex;flex-direction:column;gap:14px}
+[role=tabpanel][hidden]{display:none}
+.side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:14px}
+.side dt{font:500 12px "Geist Mono";color:var(--soft);padding-top:2px}.side dd{margin:0}
+.side p.note{margin:0;color:var(--soft);font-size:14.5px;line-height:1.55}
+.side p.note strong{color:var(--ink);font-weight:500}
+.fhead{font:500 12px "Geist Mono";color:var(--soft);margin:0 0 8px}
+.side .frow .fl{width:24px;height:18px}
+/* globe */
+.gwrap{position:relative}
+.globe{width:100%;height:auto;touch-action:none;cursor:grab;display:block}
+.globe:active{cursor:grabbing}
+.globe .grat{fill:none;stroke:#dfe4f7;stroke-width:.6}
+.globe .land path{fill:#dfe2ea;stroke:#fff;stroke-width:.5}
+.globe .land path.vs{fill:#c2cfff}.globe .land path.lv{fill:#7f9bff}
+.globe .mk{cursor:pointer;outline:none}
+.globe .mk circle{fill:#fff;stroke:var(--blue);stroke-width:2}
+.globe .mk.lv circle{fill:var(--blue);stroke:#fff;stroke-width:2.5}
+.globe .mk.on circle,.globe .mk:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.globe .lbl{font:600 15px "Geist";fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.gcap{margin:0;font:500 12.5px "Geist Mono";color:var(--soft);min-height:20px}
+.gcap b{color:var(--ink);font-weight:600}
+.gback{font:500 12px "Geist Mono";border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;min-height:32px;cursor:pointer;color:var(--soft);align-self:flex-start}
+.lived{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.lived li{display:flex;gap:10px;align-items:center}.lived small{color:var(--soft)}
+/* life */
+.lphoto{margin:0;position:relative}
+.lphoto img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.lphoto figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:99px;padding:3px 10px;font:500 11.5px "Geist Mono"}
+.lrow{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px}
+.lrow .art{color:var(--blue);background:var(--blue-soft);border-radius:8px;padding:8px;display:grid;place-items:center}
+.lrow .bike{width:100%}
+.lrow b{display:block;font-size:15px}.lrow span{color:var(--soft);font-size:13.5px;line-height:1.4}
+/* coding track */
+.main{padding:0 clamp(16px,4vw,56px)}
+.heroG{padding-top:clamp(40px,9vh,96px)}
+.heroG h2{font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;line-height:1.02;margin:0 0 20px}
+.heroG h2 em{display:block}
+.heroG .lead{max-width:60ch}
+.heroG .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:1200px){.path{grid-template-columns:1fr}}
+.path p{color:var(--soft);font-size:17px;margin:0 0 16px;max-width:60ch}.path p strong{color:var(--ink);font-weight:500}
+.howG .stage{max-width:720px;margin:0 auto}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.skills{grid-template-columns:1fr}}
+.skills h3{margin:0 0 12px;font:500 12px "Geist Mono";text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+
+
+.side .me .role{margin:2px 0 0}
+.frow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;max-width:340px}
+.frow .fl{width:100%;height:auto;aspect-ratio:4/3}
+.frow .fl,.lived .fl{border-radius:3px;box-shadow:0 0 0 1px rgba(15,17,21,.08)}.lived .fl{width:24px;height:18px}
+.main .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.proj .yr{white-space:nowrap}.proj h3{line-height:1.25}.proj .top{align-items:baseline}
+.stack{list-style:none;padding:0}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:20px;height:60px;margin:0 calc(-1*clamp(16px,4vw,56px));padding:0 clamp(16px,4vw,56px);background:rgba(251,251,252,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .links{display:flex;gap:22px;flex:1;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.topbar .links a{flex:none;font-size:14.5px;color:var(--soft);padding:8px 0;position:relative}
+.topbar .links a:hover,.topbar .links a.cur{color:var(--ink)}
+.topbar .links a.cur::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--blue);border-radius:2px}
+@media(max-width:880px){.topbar .links{display:flex}}
+@media(max-width:700px){.topbar .kbd{display:none}.topbar{gap:0}.topbar .links{gap:18px}}
+.howG .stage{max-width:760px;margin:0 auto}
+@media(max-width:700px){.howG{display:none}}
+.proj .acts{display:flex;gap:12px;flex-wrap:wrap}
+.cta .ava{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 12px 30px -12px rgba(15,17,21,.35)}
+.shell+footer{border-top:1px solid var(--line)}
+@media(max-width:1040px){.side .scroll{overflow:visible}.side .foot2{border-top:0;padding-top:0}}
+
+[role=tab]{color:#555a65}
+.lphoto img{height:auto;aspect-ratio:auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;font:500 13px "Geist Mono"}.skip:focus{top:12px}
 </style>
-<main>
-<div class="wrap">
-<section class="hero">
-<div>
-<span class="status mono"><i></i>Open to senior platform roles · remote · US citizen</span>
-<h1>Baseem Missaghi. <em>I build the platforms research runs on.</em></h1>
-<p class="lead">Senior software and platform engineer with 9 years across research platforms, cloud infrastructure and full-stack apps, at the University of Hawaiʻi's Applied Research Laboratory, Microsoft and my studio, <a href="https://cyclebyte.dev" class="blue">Cyclebyte</a>. I'm looking for a remote software, platform or DevOps role, full-time or contract.</p>
-<div class="row">
-<a class="btn pri" href="resume.html">View resume <span class="arr">→</span></a>
-<a class="btn" href="#work">See my work</a>
-<a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a>
-</div>
-<div class="inc mono">
-<span class="pill"><b>UH ARL</b> · Microsoft · Cyclebyte</span><span class="pill"><b>IEEE</b> published</span>
-</div>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="About Baseem">
+<div class="scroll">
+<a class="logo" href="index.html"><i></i>baseem.dev</a>
+<div class="me"><img src="img/me.jpg" alt="Baseem Missaghi smiling on Bantayan Island" width="84" height="84"><div><h1>Baseem Missaghi</h1><p class="role">Senior software &amp; platform engineer</p></div></div>
+<p class="tagline"><span>Raised in South Africa.</span><span>Built in Hawaiʻi.</span><span>Based in Cebu.</span></p>
+<span class="status mono"><i></i>Open to remote roles · US citizen</span>
+<div role="tablist" aria-label="About me"><button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Me</button><button role="tab" type="button" id="t2" aria-controls="p2" aria-selected="true">World</button><button role="tab" type="button" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Life</button></div>
+
+<div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0" hidden>
+<dl><dt>based</dt><dd>Cebu, Philippines · UTC+8</dd><dt>hours</dt><dd>Overlaps US working hours</dd><dt>family</dt><dd>Married, two kids, Mochi the toy poodle</dd><dt>work</dt><dd>9 years · UH ARL, Microsoft, Cyclebyte</dd></dl>
+<p class="note">Nine years in Hawaiʻi, a real mix of cultures, made diversity part of who I am. I came to the Philippines because I loved the people and the culture, got married here and stayed.</p>
+<div><p class="fhead">24 countries and territories</p><ul class="frow" aria-label="Flags of the 24 countries and territories I've lived in or visited"><li title="South Africa · grew up here · 15 years"><img class="fl" src="img/flags/za.png" alt="South Africa" width="24" height="18" loading="lazy"></li><li title="Botswana · a few days"><img class="fl" src="img/flags/bw.png" alt="Botswana" width="24" height="18" loading="lazy"></li><li title="Eswatini (Swaziland) · a few days"><img class="fl" src="img/flags/sz.png" alt="Eswatini (Swaziland)" width="24" height="18" loading="lazy"></li><li title="Kenya · 1 month"><img class="fl" src="img/flags/ke.png" alt="Kenya" width="24" height="18" loading="lazy"></li><li title="Uganda · 1 month"><img class="fl" src="img/flags/ug.png" alt="Uganda" width="24" height="18" loading="lazy"></li><li title="Ethiopia · 1 month"><img class="fl" src="img/flags/et.png" alt="Ethiopia" width="24" height="18" loading="lazy"></li><li title="Spain · 1 week"><img class="fl" src="img/flags/es.png" alt="Spain" width="24" height="18" loading="lazy"></li><li title="Italy · 2 months"><img class="fl" src="img/flags/it.png" alt="Italy" width="24" height="18" loading="lazy"></li><li title="United Kingdom · a few days"><img class="fl" src="img/flags/gb.png" alt="United Kingdom" width="24" height="18" loading="lazy"></li><li title="Germany · a few days"><img class="fl" src="img/flags/de.png" alt="Germany" width="24" height="18" loading="lazy"></li><li title="United States · born here · Minnesota, then 9 years in Hawaiʻi"><img class="fl" src="img/flags/us.png" alt="United States" width="24" height="18" loading="lazy"></li><li title="Canada · 1 week"><img class="fl" src="img/flags/ca.png" alt="Canada" width="24" height="18" loading="lazy"></li><li title="Bahamas · 1 week"><img class="fl" src="img/flags/bs.png" alt="Bahamas" width="24" height="18" loading="lazy"></li><li title="China · lived here · 1 year teaching English"><img class="fl" src="img/flags/cn.png" alt="China" width="24" height="18" loading="lazy"></li><li title="Hong Kong · a few weeks"><img class="fl" src="img/flags/hk.png" alt="Hong Kong" width="24" height="18" loading="lazy"></li><li title="Macau · a few days"><img class="fl" src="img/flags/mo.png" alt="Macau" width="24" height="18" loading="lazy"></li><li title="Taiwan · a few days"><img class="fl" src="img/flags/tw.png" alt="Taiwan" width="24" height="18" loading="lazy"></li><li title="Japan · 1 month"><img class="fl" src="img/flags/jp.png" alt="Japan" width="24" height="18" loading="lazy"></li><li title="South Korea · 1 week"><img class="fl" src="img/flags/kr.png" alt="South Korea" width="24" height="18" loading="lazy"></li><li title="Philippines · home now · Cebu, 2 years"><img class="fl" src="img/flags/ph.png" alt="Philippines" width="24" height="18" loading="lazy"></li><li title="Vietnam · 1 month"><img class="fl" src="img/flags/vn.png" alt="Vietnam" width="24" height="18" loading="lazy"></li><li title="Thailand · 2 months"><img class="fl" src="img/flags/th.png" alt="Thailand" width="24" height="18" loading="lazy"></li><li title="Indonesia · 1 month"><img class="fl" src="img/flags/id.png" alt="Indonesia" width="24" height="18" loading="lazy"></li><li title="Singapore · a few days"><img class="fl" src="img/flags/sg.png" alt="Singapore" width="24" height="18" loading="lazy"></li></ul></div>
 </div>
 
-<figure class="stage">
-<figcaption class="sr">How I work, using a meal-logging platform for the UH Cancer Center as the example: understand the need, write the code, ship it, then help people adopt it.</figcaption>
-<button class="stage-ctl" type="button" aria-pressed="false" hidden>Pause</button>
-<svg viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
-<path id="loop" class="rail" d="M140 80 H450 V300 H222 V460 H60 V80 Z"/>
-<path id="liveP" class="trace" pathLength="100" stroke-dasharray="100 100" d="M140 80 H450 V300 H222 V460 H60 V80 Z"/>
-<circle fill="#2f5bff" r="5"><animateMotion dur="16s" repeatCount="2" fill="freeze" begin="indefinite" id="dot1"><mpath href="#loop"/></animateMotion></circle>
-<circle fill="#2f5bff" r="11" opacity=".15"><animateMotion dur="16s" repeatCount="2" fill="freeze" begin="dot1.begin"><mpath href="#loop"/></animateMotion></circle>
-</svg>
-<div class="pn p0" id="p0" aria-hidden="true"><div class="h"><b><span>1</span>Need</b><span class="mono">UH Cancer Center</span></div><p>Study participants need an easy way to log their meals, and researchers need that data without exporting it by hand.</p><div style="margin-top:8px"><span class="tag">PWA</span><span class="tag">Node</span><span class="tag">Postgres</span></div></div>
-<div class="pn p1" id="p1" aria-hidden="true"><div class="h"><b><span>2</span>Code</b><span class="mono">meals.ts</span></div><div class="ed" id="ed"><span class="c">// meals.ts</span>
-<span class="k">export async function</span> logMeal(meal) {
-  const row = await db
-<span class="s">    .insert("meals", meal)</span>
-  await report.queue(row.study)
-<span class="k">  return</span> row
-}</div><div class="mono soft" style="margin-top:8px">API guide · in-app tutorials</div></div>
-<div class="pn p2" id="p2" aria-hidden="true"><div class="h"><b><span>3</span>Ship</b><span class="mono">deploy</span></div><div class="term" id="term"><span class="g">$</span> ./deploy.sh prod<br>→ build ✓  tests ✓<br>→ PWA cached<br><span class="g">→ live ✓</span></div></div>
-<div class="pn p3 on" id="p3" aria-hidden="true"><div class="h"><b><span>4</span>Adopt</b><span class="mono">live</span></div><div class="kv"><span>Manual exports</span><b id="m1">automated</b></div><div class="kv"><span>Docs</span><b id="m2">published</b></div><div class="kv"><span>Training</span><b id="m3">delivered</b></div><div class="meter"><i id="mm" style="width:100%"></i></div></div>
-</figure>
-</section>
+<div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
+<div class="gwrap"><svg class="globe" viewBox="0 0 500 500" role="group" aria-label="Globe centred on Asia showing where I've lived and traveled. Drag to turn it; each dot is a button."><defs><radialGradient id="sea" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef1ff"/></radialGradient></defs><circle cx="250" cy="250" r="236" fill="url(#sea)"/><path class="grat"/><g class="land"></g><g class="mks"></g><circle cx="250" cy="250" r="236" fill="none" stroke="#d5dcff"/></svg></div>
+<p class="gcap" aria-live="polite">Tap a dot. Drag to see Africa and the US.</p>
+<button class="gback" type="button">↺ Back to Asia</button>
+<p class="note">I grew up in Africa, built my career in the US and live in Asia. Time on the ground in that many places helps me understand users and teams wherever they are.</p>
+<ul class="lived"><li><img class="fl" src="img/flags/za.png" alt="" width="24" height="18" loading="lazy"><span><b>South Africa</b> <small>· grew up · 15 years</small></span></li><li><img class="fl" src="img/flags/us.png" alt="" width="24" height="18" loading="lazy"><span><b>United States</b> <small>· Minnesota, 9 years in Hawaiʻi</small></span></li><li><img class="fl" src="img/flags/cn.png" alt="" width="24" height="18" loading="lazy"><span><b>China</b> <small>· 1 year teaching English</small></span></li><li><img class="fl" src="img/flags/ph.png" alt="" width="24" height="18" loading="lazy"><span><b>Philippines</b> <small>· home now · Cebu</small></span></li></ul>
 </div>
 
-<div class="wrap">
-
-<!-- ABOUT -->
-<section class="sec" id="about">
-<div class="about">
-<div class="rv">
-<h2>Engineer, teacher, team builder.</h2>
-<p>I started in 2002 building web-based medical forms in HTML and CSS at <strong>Medtronic</strong>. Since then I've taught English in China, led teams of more than 100 people as a Store Leader at <strong>Apple</strong>, and went full-time into software engineering through DevLeague in 2017.</p>
-<p>Since 2018 I've built software for scientists at the <strong>University of Hawaiʻi Applied Research Laboratory</strong>. That work includes augmented-reality maritime apps, COVID-19 forecasting tools, remote operation of the UKIRT telescope, and moving an HPC portal to Kubernetes. I mentored interns there for five summers, and alongside it I developed curriculum and automation for <strong>Microsoft LEAP</strong>.</p>
-<p>Now I run <a class="blue" href="https://cyclebyte.dev">Cyclebyte</a>, my one-engineer studio, building research platforms for the UH Cancer Center and the University of Florida. I'm a US citizen based in Cebu (UTC+8) and work remotely.</p>
-</div>
-<div class="win rv" data-d="120">
-<div class="bar"><i></i><i></i><i></i><span>~/baseem — zsh</span></div>
-<div class="body" id="shell"><span class="pr">baseem@cebu</span> <span class="d">~</span> $ cat history.log<br><span class="y">2002</span>  UI developer (HTML/CSS) · Medtronic<br><span class="y">2012</span>  Store Leader · Apple<br><span class="y">2017</span>  DevLeague → JavaScript engineer<br><span class="y">2018</span>  UH Applied Research Lab<br><span class="y">2022</span>  Application Engineer II · UH ARL / MHPCC<br><span class="y">2023</span>  Microsoft LEAP (contract, concurrent)<br><span class="y">2025</span>  Cyclebyte<br></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+<figure class="lphoto"><img src="img/mochi.jpg" alt="Baseem on a motorbike with Mochi the toy poodle peeking out of his backpack" width="800" height="676" loading="lazy"><figcaption>Mochi rides along · Bantayan</figcaption></figure>
+<div class="lrow"><div class="art"><svg class="bike" viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="52" cy="96" r="36"/><circle cx="188" cy="96" r="36"/><path d="M52 96 96 50h68M96 50l34 46H52M130 96l40-62M164 50l24 46M86 36h22M160 26h22"/></g><circle cx="130" cy="96" r="7" fill="currentColor"/></svg></div><div><b>Road cycling</b><span>Cyclebyte is named for my two passions: cycling and coding.</span></div></div>
+<figure class="lphoto"><img src="img/bantayan.jpg" alt="Baseem smiling under a tree on Bantayan Island, with a lagoon and palm trees behind him" width="800" height="600" loading="lazy"><figcaption>Weekends · Bantayan Island</figcaption></figure>
+<p class="note">Weekends are for exploring the island with the kids and swimming whenever we can.</p>
 </div>
 </div>
+<div class="foot2"><a class="btn pri" href="resume.html">Resume</a><a class="btn blu" href="#contact">Get in touch</a></div>
+</aside>
+<main class="main" id="main">
+<div class="topbar"><nav class="links" aria-label="Sections"><a href="#work">Work</a><a href="#exp">Experience</a><a href="#side">Side projects</a><a href="#contact">Contact</a><a href="uses.html">Nerd spot</a></nav><button class="kbd kbd-only" type="button" data-cmdk aria-label="Search the site"><span>Search</span><span data-kbd>Ctrl K</span></button></div>
+<section class="heroG" id="top">
+<h2>I build the platforms <em>research runs on.</em></h2>
+<p class="lead">9 years across research platforms, cloud infrastructure and full-stack apps, at the University of Hawaiʻi's Applied Research Laboratory, Microsoft and my studio, Cyclebyte. I'm looking for a remote senior software, platform or DevOps role, full-time or contract.</p>
+<div class="row"><a class="btn pri" href="#work">See my work <span class="arr">→</span></a><a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a></div>
+<ul class="stack" aria-label="Core stack"><li class="tag">Node.js</li><li class="tag">React</li><li class="tag">PostgreSQL</li><li class="tag">Kubernetes</li><li class="tag">Azure</li><li class="tag">Docker Swarm</li><li class="tag">Ansible</li><li class="tag">bash</li><li class="tag">LoRa · MQTT</li></ul>
 </section>
 
+<section class="sec" id="about"><div class="path">
+<div class="rv"><h2>How I got here.</h2>
+<p>Before software, I was at <strong>Apple</strong>. I started as a part-time sales associate, set a goal to lead the store, and got there. By then the hardware mostly sold itself. The harder problem was software that actually meets people's needs, so I set a new goal.</p>
+<p>I went through DevLeague in 2017, then spent seven years building for scientists at the <strong>University of Hawaiʻi Applied Research Laboratory</strong>, plus a <strong>Microsoft LEAP</strong> contract. Now I run <a class="blue" href="https://cyclebyte.dev">Cyclebyte</a>, delivering research platforms for the UH Cancer Center and the University of Florida.</p></div>
+<div class="win rv" data-d="120"><div class="bar"><i></i><i></i><i></i><span>~/baseem — zsh</span></div><div class="body" id="shell"><span class="pr">baseem@cebu</span> <span class="d">~</span> $ cat history.log<br><span class="y">2002</span>  UI developer (HTML/CSS) · Medtronic<br><span class="y">2009</span>  English teacher · China<br><span class="y">2012</span>  Store Leader · Apple<br><span class="y">2017</span>  DevLeague → JavaScript engineer<br><span class="y">2018</span>  UH Applied Research Lab<br><span class="y">2022</span>  Application Engineer II · UH ARL / MHPCC<br><span class="y">2023</span>  Microsoft LEAP (contract, concurrent)<br><span class="y">2025</span>  Cyclebyte<br><span class="pr">baseem@cebu</span> <span class="d">~</span> $ echo $STATUS<br>open to work · remote · US citizen<br></div></div>
+</div></section>
 <!-- FEATURED -->
 <section class="sec" style="padding-top:0">
 <div class="sec-head rv"><div><h2>Running a telescope remotely.</h2></div><p class="soft">I made the operating software for the United Kingdom Infrared Telescope work remotely, one of the largest infrared telescopes in the world.</p></div>
@@ -349,13 +441,14 @@ docker service ls</div>
 </article>
 </section>
 
+
 <!-- WORK -->
 <section class="sec" id="work" style="padding-top:0">
 <div class="sec-head rv"><div><h2>Research &amp; platform work I can walk you through.</h2></div>
 <div class="filters" role="group" aria-label="Filter work by area">
 <button class="chip" type="button" aria-pressed="true" data-f="all">All</button><button class="chip" type="button" aria-pressed="false" data-f="research">Research</button><button class="chip" type="button" aria-pressed="false" data-f="devops">DevOps</button><button class="chip" type="button" aria-pressed="false" data-f="iot">IoT</button>
 </div></div>
-<p class="count mono" id="count" role="status">Showing all 8 projects</p>
+<p class="count mono" id="count" role="status">Showing all 9 projects</p>
 <div class="grid" id="projects">
 
 <a class="card proj rv" href="project.html" data-cat="research devops">
@@ -398,9 +491,35 @@ docker service ls</div>
 <p>Flight-pattern planning for drone packs that help find missing hikers, using a "follow-the-leader" design so drones rejoin the group after a task.</p>
 <div class="ft"><div><span class="tag">Python</span><span class="tag">algorithms</span></div></div></div></div>
 
+<div class="card proj rv" data-cat="devops" data-d="160">
+<div class="in"><div class="top"><h3>Node.js performance benchmarks</h3><span class="mono yr">open source</span></div>
+<p>A reproducible CLI suite comparing OWASP-aligned password hashing (PBKDF2, bcrypt, scrypt, Argon2id) and PostgreSQL access layers (raw pg, Knex, Prisma, Sequelize), with warmup cycles, median and p95 latency, and a Dockerized setup.</p>
+<div class="ft"><div><span class="tag">TypeScript</span><span class="tag">Postgres</span><span class="tag">Docker</span></div><span class="acts"><a class="go" href="https://github.com/ba5eem/node-perf-tests">GitHub ↗</a> <a class="go" href="https://lnkd.in/p/d9JphbX7">Write-up ↗</a></span></div></div></div>
+
 </div>
 </section>
 
+
+<section class="sec howG" style="padding-top:0"><div class="sec-head rv"><div><h2>How I work.</h2></div><p class="soft">The UH Cancer Center meal-logging platform as an example: understand the need, write the code, ship it, then help people adopt it.</p></div><figure class="stage">
+<figcaption class="sr">How I work, using a meal-logging platform for the UH Cancer Center as the example: understand the need, write the code, ship it, then help people adopt it.</figcaption>
+<button class="stage-ctl" type="button" aria-pressed="false" hidden>Pause</button>
+<svg viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
+<path id="loop" class="rail" d="M140 80 H450 V300 H222 V460 H60 V80 Z"/>
+<path id="liveP" class="trace" pathLength="100" stroke-dasharray="100 100" d="M140 80 H450 V300 H222 V460 H60 V80 Z"/>
+<circle fill="#2f5bff" r="5"><animateMotion dur="16s" repeatCount="2" fill="freeze" begin="indefinite" id="dot1"><mpath href="#loop"/></animateMotion></circle>
+<circle fill="#2f5bff" r="11" opacity=".15"><animateMotion dur="16s" repeatCount="2" fill="freeze" begin="dot1.begin"><mpath href="#loop"/></animateMotion></circle>
+</svg>
+<div class="pn p0" id="p0" aria-hidden="true"><div class="h"><b><span>1</span>Need</b><span class="mono">UH Cancer Center</span></div><p>Study participants need an easy way to log their meals, and researchers need that data without exporting it by hand.</p><div style="margin-top:8px"><span class="tag">PWA</span><span class="tag">Node</span><span class="tag">Postgres</span></div></div>
+<div class="pn p1" id="p1" aria-hidden="true"><div class="h"><b><span>2</span>Code</b><span class="mono">meals.ts</span></div><div class="ed" id="ed"><span class="c">// meals.ts</span>
+<span class="k">export async function</span> logMeal(meal) {
+  const row = await db
+<span class="s">    .insert("meals", meal)</span>
+  await report.queue(row.study)
+<span class="k">  return</span> row
+}</div><div class="mono soft" style="margin-top:8px">API guide · in-app tutorials</div></div>
+<div class="pn p2" id="p2" aria-hidden="true"><div class="h"><b><span>3</span>Ship</b><span class="mono">deploy</span></div><div class="term" id="term"><span class="g">$</span> ./deploy.sh prod<br>→ build ✓  tests ✓<br>→ PWA cached<br><span class="g">→ live ✓</span></div></div>
+<div class="pn p3 on" id="p3" aria-hidden="true"><div class="h"><b><span>4</span>Adopt</b><span class="mono">live</span></div><div class="kv"><span>Manual exports</span><b id="m1">automated</b></div><div class="kv"><span>Docs</span><b id="m2">published</b></div><div class="kv"><span>Training</span><b id="m3">delivered</b></div><div class="meter"><i id="mm" style="width:100%"></i></div></div>
+</figure></section>
 <!-- EXPERIENCE -->
 <section class="sec" id="exp" style="padding-top:0">
 <div class="sec-head rv"><div><h2>Where I've shipped.</h2></div><a class="btn" href="resume.html">Full resume <span class="arr">→</span></a></div>
@@ -412,28 +531,7 @@ docker service ls</div>
 </div>
 </section>
 
-<!-- SIDE PROJECTS -->
-<style>
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-@media(max-width:420px){.lgrid{grid-template-columns:1fr}}
-.live{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.live:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 0 0 4px rgba(47,91,255,.08),0 24px 44px -24px rgba(47,91,255,.35)}
-.lshot{display:block;position:relative;z-index:0;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#f3f5fb}
-.lshot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.live:hover .lshot img{transform:scale(1.03)}
-.live .in{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.live .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
-.live h3{margin:0;font-size:19px}.live .yr{color:var(--soft)}
-.live p{margin:0 0 14px;color:var(--soft);font-size:14.5px;flex:1}
-.live .ft{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
-.live .acts{display:flex;gap:10px;align-items:center}
-.live .go{color:var(--blue);font:500 12.5px "Geist Mono";white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
-.store{font:500 11.5px "Geist Mono";border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;padding:0 10px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}
-.store.off{background:var(--card);color:var(--soft);border-color:var(--line)}
-.live h3 a::after{content:"";position:absolute;inset:0;z-index:0}
-.live .acts a{position:relative;z-index:1}
-.live h3 a:focus-visible{outline:none}.live:has(h3 a:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
-</style>
+
 <section class="sec" id="side" style="padding-top:0">
 <div class="sec-head rv"><div><h2>Side projects, live now.</h2></div><p class="soft">Apps I designed, built and run myself under Cyclebyte. Each one is live, so you can try it.</p></div>
 <div class="lgrid">
@@ -447,6 +545,7 @@ docker service ls</div>
 </div>
 </section>
 
+
 <!-- SKILLS -->
 <section class="sec" style="padding-top:0">
 <div class="sec-head rv"><div><h2>What I work with.</h2></div><p class="soft">Taken from my resume and grouped the way I actually use it.</p></div>
@@ -457,6 +556,7 @@ docker service ls</div>
 <div class="card rv" data-d="240"><h3>Hardware &amp; people</h3><div class="sk-tags"><span class="tag">LoRa / BLE / MQTT</span><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">mentoring</span><span class="tag">stakeholder mgmt</span><span class="tag">technical writing</span></div></div>
 </div>
 </section>
+
 
 <!-- PRESS -->
 <section class="sec" id="press" style="padding-top:0">
@@ -477,19 +577,21 @@ docker service ls</div>
 </a>
 </section>
 
+
 <!-- CONTACT -->
 <section class="sec" id="contact" style="padding-top:0">
 <div class="cta rv">
+<img class="ava" src="img/me.jpg" alt="Baseem Missaghi" width="88" height="88">
 <h2>Hiring? <em>Let's talk.</em></h2>
-<p class="lead">I'm open to software, platform and DevOps engineering roles, remote, full-time or contract. Email me the role and I'll get back to you.</p>
+<p class="lead">I'm open to remote senior software, platform and DevOps roles, full-time or contract. If you're hiring, or just want to compare notes on remote work, travel or cycling, send me a note.</p>
 <button class="email" type="button" data-copy="baseem@gmail.com">baseem@gmail.com <small>copy</small></button>
 <div class="row"><a class="btn blu" href="mailto:baseem@gmail.com">Email me <span class="arr">→</span></a><a class="btn" href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a></div>
 <div class="facts mono"><span>US citizen, no sponsorship needed</span><span>Remote from Cebu (UTC+8), overlaps US working hours</span></div>
 </div>
 </section>
-</div>
-</main>
 
+</main>
+</div>
 <footer><div class="wrap">
 <div class="foot">
 <div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">Resume, projects and nerd spot of Baseem Missaghi, software engineer. The personal twin of cyclebyte.dev.</p></div>
@@ -499,7 +601,6 @@ docker service ls</div>
 </div>
 <div class="foot-b mono"><span>© <span data-year></span> Baseem Missaghi · Cebu, PH</span></div>
 </div></footer>
-
 <script>
 // shared behaviour: sticky header, mobile menu, reveal, copy, search palette, toast, scroll-spy
 (() => {
@@ -629,5 +730,6 @@ const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('
 chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;let v=0;cards.forEach(p=>{const hide=f!=='all'&&!p.dataset.cat.split(' ').includes(f);p.classList.toggle('hide',hide);if(!hide)v++});count.textContent=f==='all'?'Showing all '+v+' projects':'Showing '+v+' '+c.textContent+' project'+(v===1?'':'s')});
 }
 </script>
+<script src="globe.js" defer></script>
 </body>
 </html>
