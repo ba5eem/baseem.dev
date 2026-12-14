@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js')</script><script>try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -381,6 +381,62 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .studio h3{font-size:24px}
 @media(max-width:900px){.studio{grid-template-columns:1fr}.studio .lshot{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;font:500 13px "Geist Mono"}.skip:focus{top:12px}
+/* ---- themes: light (default), dark, node ---- */
+:root[data-theme=dark]{--bg:#0e1014;--ink:#e8eaef;--soft:#a3a9b6;--line:#262a33;--blue:#86a2ff;--blue-soft:#18203a;--card:#151920;--green:#4ade80;color-scheme:dark}
+:root[data-theme=node]{--bg:#0a0e0b;--ink:#e2efe0;--soft:#9db29a;--line:#1e2a20;--blue:#6cc04a;--blue-soft:#132116;--card:#0f1611;--green:#6cc04a;color-scheme:dark}
+:root:is([data-theme=dark],[data-theme=node]) .side{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+:root:is([data-theme=dark],[data-theme=node]) .topbar,:root:is([data-theme=dark],[data-theme=node]) header.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+:root:is([data-theme=dark],[data-theme=node]) [role=tablist]{background:var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) [role=tab]{color:var(--soft)}
+:root:is([data-theme=dark],[data-theme=node]) [role=tab][aria-selected=true]{background:var(--card);color:var(--ink)}
+:root:is([data-theme=dark],[data-theme=node]) .tag{background:var(--line);color:var(--ink)}
+:root:is([data-theme=dark],[data-theme=node]) .tag.g{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+:root:is([data-theme=dark],[data-theme=node]) :is(.btn.pri,.btn.blu,.chip[aria-pressed=true],.store:not(.off),.toast,.skip,.toggle button.on){color:var(--bg)}
+:root:is([data-theme=dark],[data-theme=node]) :is(.feat .vis,.lshot,.avail,.pdf,.pdf .doc){background:var(--blue-soft)}
+:root:is([data-theme=dark],[data-theme=node]) .lphoto figcaption{background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink)}
+:root:is([data-theme=dark],[data-theme=node]) .cta .ava{border-color:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) .cmdk input{background:transparent;color:var(--ink)}
+:root:is([data-theme=dark],[data-theme=node]) :is(.svc span,.legacy span,.bars i){border-color:var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) :is(.win,.code){box-shadow:0 0 0 1px var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) .globe>circle:first-of-type{fill:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) .globe>circle:last-of-type{stroke:var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .grat{stroke:var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .land path{fill:#2a303b;stroke:var(--bg)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .land path.vs{fill:color-mix(in srgb,var(--blue) 45%,#2a303b)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .mk circle{fill:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .mk.lv circle{stroke:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .lbl{stroke:var(--bg)}
+:root:is([data-theme=dark],[data-theme=node]) .stage :is(.pn,.panel,.card){background:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) img.fl{filter:saturate(.9)}
+/* node: the code-first theme */
+:root[data-theme=node] body{font-family:"Geist Mono",ui-monospace,monospace;font-size:15px;background-size:24px 24px}
+:root[data-theme=node] :is(h1,h2,h3,h4,.tagline,.lead,.btn,.me .name){font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:-.03em}
+:root[data-theme=node] .heroG h2{font-size:clamp(30px,3.8vw,54px)}
+:root[data-theme=node] .heroG h2::before{content:"> ";color:var(--blue)}
+:root[data-theme=node] :is(.sec-head h2,.path h2,.cta h2)::before{content:"// ";color:var(--soft);font-weight:400}
+:root[data-theme=node] .tagline span::before{content:"// ";color:var(--soft)}
+:root[data-theme=node] :is(.card,.btn,.chip,.kbd,.status,.win,.code,[role=tablist],[role=tab],.lphoto img,.me img){border-radius:6px}
+:root[data-theme=node] .tag{color:var(--green);background:transparent;border:1px solid var(--line)}
+:root[data-theme=node] .tag::before,:root[data-theme=node] .tag::after{content:"'";color:var(--soft)}
+:root[data-theme=node] .btn.pri::before{content:"$ ";opacity:.7}
+:root[data-theme=node] .topbar .links a::before{content:"./";color:var(--soft)}
+:root[data-theme=node] .proj h3::before{content:"fn ";color:var(--blue);font-weight:400}
+.nodecode{display:none}
+:root[data-theme=node] .nodecode{display:block;margin:28px 0 26px;max-width:640px}
+/* theme switcher + shortcuts */
+.themes{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.themes button{font:500 12px "Geist Mono",monospace;border:0;background:transparent;color:var(--soft);border-radius:6px;min-height:30px;min-width:34px;padding:0 8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.themes button[aria-checked=true]{background:var(--blue-soft);color:var(--ink)}
+.themes button:hover{color:var(--ink)}
+@media(max-width:1100px){.themes .tl{display:none}}
+.topbar .themes{flex:none}
+.keys{width:min(520px,92vw)}
+.keys h2{font-size:18px;margin:0;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.keys h2 button{font:500 12px "Geist Mono";border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:6px;min-height:32px;padding:0 10px;cursor:pointer}
+.keys dl{margin:0;padding:10px 20px 18px;display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14.5px;max-height:60vh;overflow:auto}
+.keys dt{white-space:nowrap}.keys dd{margin:0;color:var(--soft)}
+.keys kbd{font:500 12px "Geist Mono";border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;background:var(--bg);color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -418,10 +474,20 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 <div class="foot2"><a class="btn pri" href="resume.html">Resume</a><a class="btn blu" href="#contact">Get in touch</a></div>
 </aside>
 <main class="main" id="main">
-<div class="topbar"><nav class="links" aria-label="Sections"><a href="#work">Work</a><a href="#field">In the field</a><a href="#exp">Experience</a><a href="#side">Apps</a><a href="#contact">Contact</a></nav><button class="kbd kbd-only" type="button" data-cmdk aria-label="Search the site"><span>Search</span><span data-kbd>Ctrl K</span></button></div>
+<div class="topbar"><nav class="links" aria-label="Sections"><a href="#work">Work</a><a href="#field">In the field</a><a href="#exp">Experience</a><a href="#side">Apps</a><a href="#contact">Contact</a></nav><div class="themes" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-t="light" aria-checked="true" aria-label="Light theme" title="Light theme">☀︎<span class="tl">Light</span></button><button type="button" role="radio" data-t="dark" aria-checked="false" aria-label="Dark theme" title="Dark theme">☾<span class="tl">Dark</span></button><button type="button" role="radio" data-t="node" aria-checked="false" aria-label="Node.js theme" title="Node.js theme">⬢<span class="tl">Node</span></button></div><button class="kbd kbd-only" type="button" data-cmdk aria-label="Search the site"><span>Search</span><span data-kbd>Ctrl K</span></button></div>
 <section class="heroG" id="top">
 <h2>I build the platforms <em>research runs on.</em></h2>
-<p class="lead">9 years building research platforms, cloud infrastructure and full-stack apps, plus the IoT, drone and augmented-reality systems that run in the field. I've done it at the University of Hawaiʻi's Applied Research Laboratory, Microsoft and my studio, Cyclebyte. I'm looking for a remote senior software, platform or DevOps role, full-time or contract.</p>
+<p class="lead">9 years building research platforms, cloud infrastructure and full-stack apps, plus the IoT, drone and augmented-reality systems that run in the field. I've done it at the University of Hawaiʻi's Applied Research Laboratory, Microsoft and my studio, Cyclebyte. I'm looking for a remote software, platform or DevOps role, full-time or contract.</p>
+<pre class="code nodecode" aria-label="My profile as a Node.js module"><span class="c">// baseem.js</span>
+module.exports = {
+  name: <span class="s">'Baseem Missaghi'</span>,
+  role: <span class="s">'software &amp; platform engineer'</span>,
+  years: <span class="n">9</span>,
+  stack: [<span class="s">'Node.js'</span>, <span class="s">'React'</span>, <span class="s">'PostgreSQL'</span>, <span class="s">'Kubernetes'</span>, <span class="s">'Azure'</span>],
+  field: [<span class="s">'LoRa'</span>, <span class="s">'MQTT'</span>, <span class="s">'AR'</span>, <span class="s">'drones'</span>],
+  based: <span class="s">'Cebu, PH (UTC+8)'</span>,
+  openTo: <span class="s">'remote roles, full-time or contract'</span>,
+};</pre>
 <div class="row"><a class="btn pri" href="#work">See my work <span class="arr">→</span></a><a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a></div>
 <ul class="stack" aria-label="Core stack"><li class="tag">Node.js</li><li class="tag">React</li><li class="tag">PostgreSQL</li><li class="tag">Kubernetes</li><li class="tag">Azure</li><li class="tag">Docker Swarm</li><li class="tag">Ansible</li><li class="tag">bash</li><li class="tag">LoRa · MQTT</li></ul>
 </section>
@@ -518,9 +584,9 @@ docker service ls</div>
 <div class="vis rec"><p class="mono soft">On the record</p><ol><li><span class="mono yr">2018</span><span>Demonstrated AISHUD at MANTAS II on Coconut Island<small><a href="https://arl.hawaii.edu/tag/drone/">ARL ↗</a></small></span></li><li><span class="mono yr">2021</span><span>Featured in the Global Maritime Forum 2021 report, which names me as the mobile app developer<small><a href="https://nmio.ise.gov/Portals/16/GMF-FinalReport-2022-0127-Submitted-Pages.pdf#page=24">Report, p. 22 ↗</a></small></span></li><li><span class="mono yr">2022</span><span>First-named inventor on US and international patent applications, published 2023<small><a href="https://patents.google.com/patent/US20230034904A1/en">US ↗</a> <a href="https://patents.google.com/patent/WO2023009613A1/en">WIPO ↗</a></small></span></li><li><span class="mono yr">2022</span><span>Selected for the UH HITIDE commercialization cohort<small><a href="https://www.hawaiibusiness.com/uh-incubator-hitide-innovation-hawaii-space-flight-laboratory/">Hawaii Business ↗</a></small></span></li><li><span class="mono yr">2022</span><span>Invention selected for the Foundry 2022 program<small><a href="https://www.linkedin.com/posts/bmissaghi_foundry2022-university-tech-activity-6925421656626667520-UxwD">LinkedIn ↗</a></small></span></li></ol></div>
 </article>
 <div class="grid fgrid">
-<div class="card proj rv"><div class="in"><div class="top"><h3>Common operating pictures</h3><span class="mono yr">2018–22</span></div><p>About 20 COPs and field tools: live maps of devices and sensors, telemetry dashboards, and tools that push updates to IoT devices in the field. One merged many APIs and sensors so decision-makers could follow land, sea and austere environments in real time.</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">MQTT</span><span class="tag">BLE</span><span class="tag">React</span><span class="tag">Node</span></div></div></div></div>
-<div class="card proj rv" data-d="80"><div class="in"><div class="top"><h3>Four drones, one obstacle course</h3><span class="mono yr">2018–22</span></div><p>UH math students had written flight-pattern algorithms for drone swarms and couldn't get them flying, so they asked me to help. I spent a month learning the Parrot SDK and its Sphinx simulator, then built the software that flew four drones at a time through an obstacle course in our office. I also planned flight patterns for drone packs that help search for missing hikers.</p><div class="ft"><div><span class="tag">Parrot SDK</span><span class="tag">Python</span><span class="tag">FAA Part 107</span></div><span class="acts"><a class="go" href="https://medium.com/@baseem/installing-parrot-sphinx-on-a-mac-a7f238940c0e">My Parrot-Sphinx guide ↗</a></span></div></div></div>
-<div class="card proj rv" data-d="160"><div class="in"><div class="top"><h3>Wearable comms over LoRa</h3><span class="mono yr">2018–22</span></div><p>A wearable that streams heart rate, GPS, pace, heading and stride over BLE, LoRa and MQTT to Node SerialPort, with Grafana dashboards.</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">MQTT</span><span class="tag">Grafana</span></div></div></div></div>
+<div class="card proj rv"><div class="in"><div class="top"><h3>Common operating pictures</h3><span class="mono yr">2018–22</span></div><p>Live maps and dashboards that show where every device and sensor is and what it is reporting. I built about 20 of them, plus the tools that configure and update IoT hardware over LoRa, BLE and MQTT. The largest merged many APIs and sensor feeds into one real-time view for decision-makers.</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">MQTT</span><span class="tag">BLE</span><span class="tag">React</span><span class="tag">Node</span></div></div></div></div>
+<div class="card proj rv" data-d="80"><div class="in"><div class="top"><h3>Four drones, one obstacle course</h3><span class="mono yr">2018–22</span></div><p>A UH mathematics team had flight-pattern algorithms for drone swarms but couldn't get real drones to fly them, so they asked me to help. I learned the Parrot SDK and its Sphinx simulator in a month, then built the control software that flew four drones at once through an obstacle course in our office. I also planned flight patterns for drone packs that help search for missing hikers.</p><div class="ft"><div><span class="tag">Parrot SDK</span><span class="tag">Python</span><span class="tag">FAA Part 107</span></div><span class="acts"><a class="go" href="https://medium.com/@baseem/installing-parrot-sphinx-on-a-mac-a7f238940c0e">My Parrot-Sphinx guide ↗</a></span></div></div></div>
+<div class="card proj rv" data-d="160"><div class="in"><div class="top"><h3>Wearable telemetry over LoRa</h3><span class="mono yr">2018–22</span></div><p>A body-worn sensor pack that tracks heart rate, GPS position, pace, heading and stride, and streams it over BLE, long-range LoRa radio and MQTT to a Node SerialPort service. Live Grafana dashboards let the team follow every wearer.</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">BLE</span><span class="tag">MQTT</span><span class="tag">Node</span><span class="tag">Grafana</span></div></div></div></div>
 </div>
 </section>
 <section class="sec howG" style="padding-top:0"><div class="sec-head rv"><div><h2>How I work.</h2></div><p class="soft">The UH Cancer Center meal-logging platform as an example: understand the need, write the code, ship it, then help people adopt it.</p></div><figure class="stage">
@@ -600,7 +666,7 @@ docker service ls</div>
 <div class="cta rv">
 <img class="ava" src="img/me.jpg" alt="Baseem Missaghi" width="88" height="88">
 <h2>Hiring? <em>Let's talk.</em></h2>
-<p class="lead">I'm open to remote senior software, platform and DevOps roles, full-time or contract. If you're hiring, or just want to compare notes on remote work, travel or cycling, send me a note.</p>
+<p class="lead">I'm open to remote software, platform and DevOps roles at any level, full-time or contract. If you're hiring, or just want to compare notes on remote work, travel or cycling, send me a note.</p>
 <button class="email" type="button" data-copy="baseem@gmail.com">baseem@gmail.com <small>copy</small></button>
 <div class="row"><a class="btn blu" href="mailto:baseem@gmail.com">Email me <span class="arr">→</span></a><a class="btn" href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a></div>
 <div class="facts mono"><span>US citizen, no sponsorship needed</span><span>Remote from Cebu (UTC+8), overlaps US working hours</span></div>
@@ -614,7 +680,7 @@ docker service ls</div>
 <div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">Resume and projects of Baseem Missaghi, software engineer. The personal twin of cyclebyte.dev.</p></div>
 <div><h5>Site</h5><a href="#work">Work</a><a href="#side">Side projects</a><a href="resume.html">Resume</a><a href="project.html">Case study</a></div>
 <div><h5>Elsewhere</h5><a href="https://github.com/ba5eem">GitHub ↗</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
-<div><h5>Contact</h5><a href="mailto:baseem@gmail.com">baseem@gmail.com</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn</a><a href="#" data-cmdk class="kbd-only">Search the site (<span data-kbd>Ctrl K</span>)</a></div>
+<div><h5>Contact</h5><a href="mailto:baseem@gmail.com">baseem@gmail.com</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn</a><a href="#" data-cmdk class="kbd-only">Search the site (<span data-kbd>Ctrl K</span>)</a><a href="#shortcuts" data-keys class="kbd-only">Keyboard shortcuts (?)</a></div>
 </div>
 <div class="foot-b mono"><span>© <span data-year></span> Baseem Missaghi · Cebu, PH</span></div>
 </div></footer>
@@ -671,7 +737,7 @@ docker service ls</div>
     ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['AISHUD patent application ↗', 'https://patents.google.com/patent/US20230034904A1/en', 'external'], ['Publications & press', 'index.html#press', 'section'],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
     ['LinkedIn ↗', 'https://linkedin.com/in/bmissaghi', 'external'],
-    ['Copy email', '#copy-email', 'action'], ['Contact', 'index.html#contact', 'section']
+    ['Copy email', '#copy-email', 'action'], ['Theme: Light', '#theme-light', 'action'], ['Theme: Dark', '#theme-dark', 'action'], ['Theme: Node.js', '#theme-node', 'action'], ['Keyboard shortcuts', '#shortcuts', 'action'], ['Contact', 'index.html#contact', 'section']
   ];
   const fallback = items.filter(i => i[1] === '#copy-email' || i[0] === 'Contact' || i[0] === 'Resume');
   const pal = document.createElement('div'); pal.className = 'cmdk';
@@ -748,5 +814,61 @@ chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x
 }
 </script>
 <script src="globe.js" defer></script>
+<script>// themes and keyboard shortcuts, shared by every page
+{
+const root = document.documentElement, $$ = s => [...document.querySelectorAll(s)];
+const NAMES = { light: 'Light', dark: 'Dark', node: 'Node.js' }, ORDER = ['light', 'dark', 'node'];
+const setTheme = (t, say) => {
+  if (!NAMES[t]) return;
+  root.dataset.theme = t;
+  try { localStorage.setItem('theme', t); } catch (e) {}
+  $$('.themes [data-t]').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  if (say && window.toast) window.toast('Theme: ' + NAMES[t]);
+};
+setTheme(root.dataset.theme || 'light');
+$$('.themes').forEach(g => {
+  const bs = [...g.querySelectorAll('[data-t]')];
+  bs.forEach((b, i) => {
+    b.addEventListener('click', () => setTheme(b.dataset.t, true));
+    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = bs[(i + d + bs.length) % bs.length]; setTheme(n.dataset.t, true); n.focus(); });
+  });
+});
+const cycle = () => setTheme(ORDER[(ORDER.indexOf(root.dataset.theme) + 1) % ORDER.length], true);
+
+// shortcuts help
+const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), K = mac ? '⌘' : 'Ctrl';
+const KEYS = [[[K, 'K'], 'Search the site'], [['/'], 'Search the site'], [['?'], 'Show these shortcuts'], [['t'], 'Switch theme: light, dark, Node.js'],
+  [['g', 'h'], 'Go home'], [['g', 'w'], 'Go to work'], [['g', 'f'], 'Go to field systems'], [['g', 'e'], 'Go to experience'], [['g', 'a'], 'Go to apps'],
+  [['g', 'c'], 'Go to contact'], [['g', 'r'], 'Open the resume'], [['g', 's'], 'Open the case study'], [['1', '2', '3'], 'Sidebar tabs: Me, World, Life'], [['Esc'], 'Close']];
+const help = document.createElement('div'); help.className = 'cmdk';
+help.innerHTML = `<div class="cmdk-box keys" role="dialog" aria-modal="true" aria-labelledby="keys-h"><h2 id="keys-h">Keyboard shortcuts <button type="button">Close</button></h2><dl>${KEYS.map(([ks, d]) => `<dt>${ks.map(k => `<kbd>${k}</kbd>`).join(ks[0] === 'g' ? ' then ' : ks.length === 3 ? ' ' : ' ')}</dt><dd>${d}</dd>`).join('')}</dl></div>`;
+document.body.append(help);
+let last = null;
+const openHelp = () => { last = document.activeElement; help.classList.add('open'); help.querySelector('button').focus(); };
+const closeHelp = () => { help.classList.remove('open'); last && last.focus && last.focus(); };
+help.addEventListener('click', e => { if (e.target === help || e.target.closest('h2 button')) closeHelp(); });
+$$('[data-keys]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openHelp(); }));
+
+// palette actions arrive as #theme-… and #shortcuts
+const onHash = () => { const h = location.hash; if (h.startsWith('#theme-')) setTheme(h.slice(7), true); else if (h === '#shortcuts') openHelp(); else return; history.replaceState(null, '', location.pathname + location.search); };
+addEventListener('hashchange', onHash); onHash();
+
+const GO = { h: 'index.html', w: 'index.html#work', f: 'index.html#field', e: 'index.html#exp', a: 'index.html#side', c: 'index.html#contact', r: 'resume.html', s: 'project.html' };
+let g = false, gt;
+addEventListener('keydown', e => {
+  if (help.classList.contains('open')) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeHelp(); } else if (e.key === 'Tab') { e.preventDefault(); help.querySelector('button').focus(); } return; }
+  if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable=true]')) return;
+  if (document.querySelector('.cmdk.open')) return;
+  const k = e.key;
+  if (g) { g = false; if (GO[k]) { e.preventDefault(); const [p, h] = GO[k].split('#'); const el = h && document.getElementById(h); if (el) { location.hash = h; } else if (!h && p === 'index.html' && document.getElementById('top')) { scrollTo({ top: 0 }); } else { location.href = GO[k]; } } return; }
+  if (k === 'g') { g = true; clearTimeout(gt); gt = setTimeout(() => g = false, 1500); return; }
+  if (k === '?') { e.preventDefault(); openHelp(); }
+  else if (k === '/') { const b = document.querySelector('[data-cmdk]'); if (b) { e.preventDefault(); b.click(); } }
+  else if (k === 't') { e.preventDefault(); cycle(); }
+  else if ('123'.includes(k) && k.length === 1) { const t = document.getElementById('t' + k); if (t && t.getAttribute('role') === 'tab') { e.preventDefault(); t.click(); t.focus(); } }
+});
+}
+</script>
 </body>
 </html>
