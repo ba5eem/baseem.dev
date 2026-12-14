@@ -49,7 +49,7 @@ body.one li{margin-bottom:1pt}
 </header>
 
 <h2>Summary</h2>
-<p class="summary">Software and platform engineer with 9 years of experience building and running systems for research, enterprise and startup teams, from Kubernetes and Azure infrastructure to Node and React apps in production. I modernise legacy systems, automate manual work and ship. Highlights include remote operations for one of the world's largest infrared telescopes, a multi-tenant HPC platform on Kubernetes, and seven live products under my studio, Cyclebyte.</p>
+<p class="summary">Software and platform engineer with 9 years of experience building and running systems for research, enterprise and startup teams, from Kubernetes and Azure infrastructure to Node and React apps in production. I modernize legacy systems, automate manual work and ship. I also build the IoT, drone and augmented-reality systems that run in the field. Highlights include remote operations for one of the world's largest infrared telescopes, a multi-tenant HPC platform on Kubernetes,<span class="x"> about 20 real-time common operating pictures, an AR app with US and international patent applications,</span> and seven live products under my studio, Cyclebyte.</p>
 
 <h2>Skills</h2>
 <div class="skills">
@@ -57,7 +57,8 @@ body.one li{margin-bottom:1pt}
 <b>Backend &amp; data</b><span>Node.js, REST APIs, microservices, PostgreSQL, Redis, MQTT</span>
 <b>Frontend &amp; mobile</b><span>React, React Native, Next.js, progressive web apps</span>
 <b>Cloud &amp; DevOps</b><span>Azure, Kubernetes, Docker / Swarm, Ansible, Terraform, Helm, GitHub Actions, Azure DevOps, Linux, IAM, Grafana</span>
-<b>IoT</b><span>LoRa, BLE, Raspberry Pi, ESP32, Arduino</span>
+<b>IoT &amp; field systems</b><span>LoRa, BLE, MQTT, Node SerialPort, Raspberry Pi, ESP32, Arduino, Grafana</span>
+<b class="x">AR &amp; drones</b><span class="x">React Native AR, sensor fusion (GPS, compass, camera), geospatial math, AIS / NMEA, Parrot SDK and Sphinx simulator, FAA Part 107</span>
 </div>
 
 <h2>Experience</h2>
@@ -72,10 +73,10 @@ body.one li{margin-bottom:1pt}
 
 <div class="job"><div class="jh"><b>Application Engineer II <span class="org">· UH Applied Research Lab / <span class="x">Maui High Performance Computing Center</span><span class="o">MHPCC</span> (remote)</span></b><span class="when">Oct 2022 – Apr 2025</span></div>
 <ul>
-<li>Led DevSecOps modernisation of the HPC portal, migrating legacy services to multi-tenant Kubernetes.</li>
+<li>Led DevSecOps modernization of the HPC portal, migrating legacy services to multi-tenant Kubernetes.</li>
 <li>Set the team's Ansible and CI/CD standards for automated, secure deployments, and improved resource use across the portal and related systems.</li>
 <li class="x">Wrote runbooks, security documentation and evaluation reports so the team could adopt the new platform.</li>
-<li>Mentored interns and junior engineers; one mentee was named Employee of the Quarter for work on the internship program.</li>
+<li class="x">Mentored interns and junior engineers; one mentee was named Employee of the Quarter for work on the internship program.</li>
 </ul></div>
 
 <div class="job"><div class="jh"><b>Technical Program Consultant <span class="org">· Microsoft, contract (concurrent, remote)</span></b><span class="when">Sep 2023 – Jul 2024</span></div>
@@ -94,13 +95,16 @@ body.one li{margin-bottom:1pt}
 
 <div class="job"><div class="jh"><b>Mobile Application Developer <span class="org">· UH Applied Research Lab (Honolulu)</span></b><span class="when">Oct 2019 – Nov 2020</span></div>
 <ul>
-<li>Led development of the Common Operating Picture, a real-time dashboard that combines API and sensor data for terrestrial, maritime and austere environments.</li>
+<li>Designed and built about 20 common operating pictures (COPs): interactive maps and dashboards of live device locations, sensor telemetry and operational data.<span class="x"> The largest integrated many APIs and sensor feeds into one real-time view for decision-makers.</span></li>
+<li class="x">Built software to configure, manage and update IoT hardware over LoRa, BLE and MQTT, and a wearable telemetry system (heart rate, GPS, pace, heading, stride) streaming over BLE, LoRa and MQTT to a Node.js serial service, with Grafana dashboards to monitor many wearers at once.</li>
+<li class="x">Worked with a UH mathematics research team to fly their swarm algorithms on real drones: learned the Parrot SDK and Sphinx simulator in a month and built software that controlled four drones at once through an indoor obstacle course; developed coordinated flight patterns for search-and-rescue of missing hikers.</li>
 <li>Built COVID-19 forecasting web tools and an API with the Hawaiʻi Pandemic Applied Modeling Work Group (featured in UH News).</li>
 </ul></div>
 
 <div class="job"><div class="jh"><b>AR/VR Software Developer <span class="org">· UH Applied Research Lab (Honolulu)</span></b><span class="when">Mar 2018 – Oct 2019</span></div>
 <ul>
-<li>Built a React Native iOS app paired with Node on a single-board computer that shows nearby vessels in 3D augmented reality from AIS and GPS radio broadcasts. A patent application was filed.</li>
+<li>Built AISHUD, a React Native iOS app that turns AIS ship broadcasts into live augmented-reality labels, even beyond the horizon and with little or no network.<span class="x"> A Raspberry Pi decodes the NMEA AIS stream and Node serves it; the app fuses GPS, compass heading and camera to place each vessel.</span></li>
+<li class="x">First-named inventor on US and international (WIPO) patent applications, published 2023. Demonstrated at MANTAS II (2018); selected for the UH HITIDE cohort and the Foundry 2022 program; the app lives on as Spectavi.</li>
 <li class="x">Wrote technical white papers and acted as the link between ARL leadership and research stakeholders.</li>
 </ul></div>
 
@@ -118,9 +122,13 @@ body.one li{margin-bottom:1pt}
 <div class="two">
 <div>
 <h2>Publications &amp; press</h2>
-<div class="line"><span>IEEE: Reconfigurable Packages for Low Cost Sensor Prototyping</span><span>2020</span></div>
+<div class="line"><span>IEEE: Reconfigurable Packages for Low-Cost Sensor Prototyping</span><span>2020</span></div>
 <div class="line x"><span>UH News: UH-developed tool helps forecast COVID-19</span><span>2020</span></div>
+<div class="line"><span>Patent applications (US, WIPO): AISHUD</span><span>2023</span></div>
+<div class="line x"><span>Global Maritime Forum report, AISHUD</span><span>2021</span></div>
 <div class="line x"><span>Hawaii Business: A UH Incubator Aims to Take Ideas to Market</span><span>2022</span></div>
+<div class="line x"><span>PMC: COVID-19 modeling, acknowledged</span><span>2022</span></div>
+<div class="line x"><span>UH News: ARL emergency support, interviewed</span><span>2024</span></div>
 </div>
 <div>
 <h2>Education</h2>
