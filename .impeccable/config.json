@@ -39,6 +39,15 @@
         ],
         "createdAt": "2026-12-13T02:12:54.747Z",
         "reason": "Agent: availability pill carries hiring facts (open to work, remote, US citizen); critique rated it a strength"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-15T11:27:15.481Z",
+        "reason": "The only match is the resume download menu, a popover that opens over the contact card; it is not a nested content card."
       }
     ]
   }
