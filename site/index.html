@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baseem Missaghi — Software engineer · platform, cloud & full-stack</title>
-<meta name="description" content="Baseem Missaghi — software engineer with 9 years across research platforms, cloud infrastructure and full-stack apps (UH Applied Research Lab, Microsoft, Cyclebyte).">
-<meta property="og:title" content="Baseem Missaghi — Senior software & platform engineer">
-<meta property="og:description" content="9 years building research platforms, cloud infrastructure and full-stack apps. Open to remote roles. US citizen.">
+<title>Baseem Missaghi — Software & systems engineer</title>
+<meta name="description" content="Baseem Missaghi — software and systems engineer with 9 years building real-time, geospatial, IoT, cloud and full-stack systems (UH Applied Research Lab, Microsoft, Cyclebyte).">
+<meta property="og:title" content="Baseem Missaghi — Senior software & systems engineer">
+<meta property="og:description" content="Software and systems engineer: 9 years connecting people, data and the physical world. Open to remote roles. US citizen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://baseem.dev/">
 <meta property="og:image" content="https://baseem.dev/og.jpg">
@@ -395,6 +395,64 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
 .studio h3{font-size:24px}
 @media(max-width:900px){.studio{grid-template-columns:1fr}.studio .lshot{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;font:500 13px "Geist Mono"}.skip:focus{top:12px}
+
+.journey .sec-head h2 em,.build h2 em{font-style:normal;color:var(--blue)}
+.jctl{display:grid;gap:12px;margin:0 0 28px}
+.jctl>p.mono{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.jchips{display:flex;flex-wrap:wrap;gap:8px}
+.jnote{margin:0;max-width:68ch;padding:12px 16px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;color:var(--ink);font-size:15px;line-height:1.55}
+.jlegend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--soft)}
+.jlegend li{display:flex;align-items:center;gap:6px}
+.jt{display:inline-flex;align-items:center;font:500 12px/1 "Geist Mono",ui-monospace,monospace;padding:5px 8px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.jt.c{background:var(--ink);color:var(--bg)}
+.jt.w{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+.jt.e{background:transparent;color:var(--soft);border:1px dashed color-mix(in srgb,var(--soft) 70%,transparent)}
+.jt.p{background:transparent;color:var(--soft);border-color:var(--line)}
+.jlist{list-style:none;margin:0;padding:0;position:relative}
+.jlist::before{content:"";position:absolute;left:83px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.jch{display:grid;grid-template-columns:72px 1fr;gap:28px;position:relative;padding-bottom:22px;transition:opacity .3s}
+.jch::before{content:"";position:absolute;left:78px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:background .3s,border-color .3s,transform .3s}
+.jch.seen::before{border-color:var(--blue);background:var(--blue)}
+.jch.big::before{width:16px;height:16px;left:76px;top:4px}
+.jy{font-size:13px;color:var(--soft);text-align:right;padding-top:3px;white-space:nowrap}
+.jcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;max-width:760px}
+.jch.big .jcard{border-color:color-mix(in srgb,var(--blue) 35%,var(--line));box-shadow:0 18px 40px -28px color-mix(in srgb,var(--blue) 60%,transparent)}
+.jk{margin:0 0 6px;font-size:12px;color:var(--blue)}
+.jcard h3{margin:0 0 10px;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.jcard>p{margin:0 0 10px;color:var(--ink);opacity:.86;line-height:1.6;max-width:66ch}
+.jw{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;margin:14px 0 12px!important;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px;opacity:1!important}
+.jw .mono{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#15803d}
+:root:is([data-theme=dark],[data-theme=node]) .jw .mono{color:var(--green)}
+.jtags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.jgo{display:inline-block;margin-top:12px;font-size:14px}
+.japps{list-style:none;margin:6px 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.japps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;align-content:start;gap:4px;font-size:14px}
+.japps span:last-child{color:var(--soft);line-height:1.45}
+.japps .mono{font-size:11px}
+.jlist.filtered .jch:not(.on){opacity:.32}
+.jlist.filtered .jch.on .jcard{border-color:var(--blue)}
+.jlist.filtered .jch.on::before{background:var(--blue);border-color:var(--blue);transform:scale(1.25)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){
+.jlist::before{left:5px}
+.jch{grid-template-columns:1fr;gap:6px;padding-left:24px}
+.jch::before{left:0}.jch.big::before{left:-2px}
+.jy{text-align:left}
+.jcard{padding:16px}
+.japps{grid-template-columns:1fr}
+.jchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*clamp(16px,4vw,56px));padding-right:16px}
+.jchips .chip{flex:none}
+}
+@media(prefers-reduced-motion:reduce){.jch,.jch::before{transition:none}}
+.build .pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.build .pgrid li{padding:20px 22px}
+.build .pgrid h3{margin:6px 0 8px;font-size:18px;letter-spacing:-.02em}
+.build .pgrid p{margin:0;color:var(--soft);line-height:1.55}
+.tiers{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}
+.tiers .card h3{margin:0 0 6px}
+.tiers .card>p{margin:0 0 12px;font-size:14px}
+.tiers .tier-e .tag{background:transparent;border:1px dashed var(--line)}
+
 /* ---- themes: light (default), dark, node ---- */
 :root[data-theme=dark]{--bg:#0e1014;--ink:#e8eaef;--soft:#a3a9b6;--line:#262a33;--blue:#86a2ff;--blue-soft:#18203a;--card:#151920;--green:#4ade80;color-scheme:dark}
 :root[data-theme=node]{--bg:#0a0e0b;--ink:#e2efe0;--soft:#9db29a;--line:#1e2a20;--blue:#6cc04a;--blue-soft:#132116;--card:#0f1611;--green:#6cc04a;color-scheme:dark}
@@ -472,7 +530,7 @@ a.go{display:inline-block;padding:8px 0}
 <aside class="side" aria-label="About Baseem">
 <div class="scroll">
 <a class="logo" href="index.html"><i></i>baseem.dev</a>
-<div class="me"><img src="img/me.jpg" alt="Baseem Missaghi smiling on Bantayan Island" width="84" height="84"><div><h1>Baseem Missaghi</h1><p class="role">Senior software &amp; platform engineer</p></div></div>
+<div class="me"><img src="img/me.jpg" alt="Baseem Missaghi smiling on Bantayan Island" width="84" height="84"><div><h1>Baseem Missaghi</h1><p class="role">Senior software &amp; systems engineer</p></div></div>
 <p class="tagline"><span>Raised in South Africa.</span><span>Built in Hawaiʻi.</span><span>Based in Cebu.</span></p>
 <span class="status mono"><i></i>Open to remote roles · US citizen</span>
 <div class="abouttabs" id="abouttabs">
@@ -503,16 +561,17 @@ a.go{display:inline-block;padding:8px 0}
 <div class="foot2"><a class="btn pri" href="resume.html">Resume</a><a class="btn blu" href="#contact">Get in touch</a></div>
 </aside>
 <main class="main" id="main">
-<div class="topbar"><nav class="links" aria-label="Sections"><a href="#work">Work</a><a href="#field">In the field</a><a href="#exp">Experience</a><a href="#side">Apps</a><a href="#contact">Contact</a></nav><div class="themes" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-t="light" aria-checked="true" aria-label="Light theme" title="Light theme">☀︎<span class="tl">Light</span></button><button type="button" role="radio" data-t="dark" aria-checked="false" aria-label="Dark theme" title="Dark theme">☾<span class="tl">Dark</span></button><button type="button" role="radio" data-t="node" aria-checked="false" aria-label="Node.js theme" title="Node.js theme">⬢<span class="tl">Node</span></button></div><button class="kbd kbd-only" type="button" data-cmdk aria-label="Search the site"><span>Search</span><span data-kbd>Ctrl K</span></button></div>
+<div class="topbar"><nav class="links" aria-label="Sections"><a href="#journey">Journey</a><a href="#work">Work</a><a href="#field">In the field</a><a href="#exp">Experience</a><a href="#side">Apps</a><a href="#contact">Contact</a></nav><div class="themes" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-t="light" aria-checked="true" aria-label="Light theme" title="Light theme">☀︎<span class="tl">Light</span></button><button type="button" role="radio" data-t="dark" aria-checked="false" aria-label="Dark theme" title="Dark theme">☾<span class="tl">Dark</span></button><button type="button" role="radio" data-t="node" aria-checked="false" aria-label="Node.js theme" title="Node.js theme">⬢<span class="tl">Node</span></button></div><button class="kbd kbd-only" type="button" data-cmdk aria-label="Search the site"><span>Search</span><span data-kbd>Ctrl K</span></button></div>
 <section class="heroG" id="top">
-<h2>I build the platforms <em>research runs on.</em></h2>
-<p class="lead">9 years building research platforms, cloud infrastructure and full-stack apps, plus the IoT, drone and augmented-reality systems that run in the field. I've done it at the University of Hawaiʻi's Applied Research Laboratory, Microsoft and my studio, Cyclebyte. I'm looking for a remote software, platform or DevOps role, full-time or contract.</p>
+<h2>Curiosity is my constant. <em>Technology is my medium.</em></h2>
+<p class="lead">I'm a software and systems engineer. For nine years I've built software that connects people, data and the physical world: real-time maps and dashboards, IoT and wearable telemetry, drones, augmented reality, cloud platforms and the apps people use every day. I've done it at the University of Hawaiʻi's Applied Research Laboratory, Microsoft and my studio, Cyclebyte. I'm looking for a remote engineering role at any level, full-time or contract.</p>
 <pre class="code nodecode" aria-label="My profile as a Node.js module"><span class="c">// baseem.js</span>
 module.exports = {
   name: <span class="s">'Baseem Missaghi'</span>,
-  role: <span class="s">'software &amp; platform engineer'</span>,
+  role: <span class="s">'software &amp; systems engineer'</span>,
   years: <span class="n">9</span>,
   stack: [<span class="s">'Node.js'</span>, <span class="s">'React'</span>, <span class="s">'PostgreSQL'</span>, <span class="s">'Kubernetes'</span>, <span class="s">'Azure'</span>],
+  curious: <span class="n">true</span>,
   field: [<span class="s">'LoRa'</span>, <span class="s">'MQTT'</span>, <span class="s">'AR'</span>, <span class="s">'drones'</span>],
   based: <span class="s">'Cebu, PH (UTC+8)'</span>,
   openTo: <span class="s">'remote roles, full-time or contract'</span>,
@@ -521,12 +580,161 @@ module.exports = {
 <ul class="stack" aria-label="Core stack"><li class="tag">Node.js</li><li class="tag">React</li><li class="tag">PostgreSQL</li><li class="tag">Kubernetes</li><li class="tag">Azure</li><li class="tag">Docker Swarm</li><li class="tag">Ansible</li><li class="tag">bash</li><li class="tag">LoRa · MQTT</li></ul>
 </section>
 
-<section class="sec" id="about"><div class="path">
-<div class="rv"><h2>How I got here.</h2>
-<p>Before software, I was at <strong>Apple</strong>. I started as a part-time sales associate, set a goal to lead the store, and got there. By then the hardware mostly sold itself. The harder problem was software that actually meets people's needs, so I set a new goal.</p>
-<p>I went through DevLeague in 2017, then spent seven years building for scientists at the <strong>University of Hawaiʻi Applied Research Laboratory</strong>, plus a <strong>Microsoft LEAP</strong> contract. Now I run <a class="blue" href="https://cyclebyte.dev">Cyclebyte</a>, delivering research platforms for the UH Cancer Center and the University of Florida.</p></div>
-<div class="win rv" data-d="120"><div class="bar"><i></i><i></i><i></i><span>~/baseem — zsh</span></div><div class="body" id="shell"><span class="pr">baseem@cebu</span> <span class="d">~</span> $ cat history.log<br><span class="y">2002</span>  UI developer (HTML/CSS) · Medtronic<br><span class="y">2009</span>  English teacher · China<br><span class="y">2012</span>  Store Leader · Apple<br><span class="y">2017</span>  DevLeague → JavaScript engineer<br><span class="y">2018</span>  UH Applied Research Lab<br><span class="y">2022</span>  Application Engineer II · UH ARL / MHPCC<br><span class="y">2023</span>  Microsoft LEAP (contract, concurrent)<br><span class="y">2025</span>  Cyclebyte<br><span class="pr">baseem@cebu</span> <span class="d">~</span> $ echo $STATUS<br>open to work · remote · US citizen<br></div></div>
-</div></section>
+<section class="sec journey" id="journey" aria-labelledby="journey-h">
+<div class="sec-head rv"><div><h2 id="journey-h">A decade of building, learning <em>and exploring.</em></h2></div><p class="soft">Technology changes. My curiosity doesn't. Here's how each interest turned into real work, and where it shows up today.</p></div>
+<div class="jctl rv">
+<p class="mono soft" id="jthreads-l">Follow a thread</p>
+<div class="jchips" role="group" aria-labelledby="jthreads-l"><button type="button" class="chip" aria-pressed="true" data-th="">Everything</button><button type="button" class="chip" aria-pressed="false" data-th="physical">The physical world</button><button type="button" class="chip" aria-pressed="false" data-th="geo">Maps &amp; geospatial</button><button type="button" class="chip" aria-pressed="false" data-th="ar">AR &amp; spatial</button><button type="button" class="chip" aria-pressed="false" data-th="ai">AI</button><button type="button" class="chip" aria-pressed="false" data-th="infra">Infrastructure</button><button type="button" class="chip" aria-pressed="false" data-th="people">People</button></div>
+<p class="jnote" aria-live="polite" hidden></p>
+<ul class="jlegend mono" aria-label="Tag legend"><li><span class="jt c">Core</span> years of daily use</li><li><span class="jt w">Shipped</span> used in production, at work or in my own apps</li><li><span class="jt e">Explored</span> researched and experimented with</li></ul>
+</div>
+<ol class="jlist">
+<li class="jch" data-th="people" style="--i:0">
+<div class="jy mono">Before</div>
+<div class="jcard">
+<p class="jk mono">01 · Before software engineering</p>
+<h3>Understanding people and technology</h3>
+<p>My professional journey began at Apple, where I built a foundation in technology, customer experience, communication, training and leadership.</p><p>Working directly with people taught me that even the most sophisticated technology is only valuable when it serves a human purpose.</p>
+
+<p class="jw"><span class="mono">at work</span>2012–2017 · Apple, Sales Associate to Store Leader, leading teams of 100+</p>
+<ul class="jtags"><li class="jt p">Apple</li><li class="jt p">Leadership</li><li class="jt p">Customer experience</li></ul>
+
+</div>
+</li>
+<li class="jch" data-th="people" style="--i:1">
+<div class="jy mono">2016–17</div>
+<div class="jcard">
+<p class="jk mono">02 · Early development</p>
+<h3>Discovering the joy of building</h3>
+<p>I started writing my own software, learning through experimentation, documentation and hands-on projects.</p><p>Those early projects taught me persistence, independent learning and how to break a complex problem into manageable pieces.</p>
+
+<p class="jw"><span class="mono">at work</span>2017 · DevLeague full-stack web development</p>
+<ul class="jtags"><li class="jt c" title="Core">JavaScript<span class="sr"> (core)</span></li><li class="jt c" title="Core">Node.js<span class="sr"> (core)</span></li><li class="jt c" title="Core">Web development<span class="sr"> (core)</span></li><li class="jt p">LogReader</li></ul>
+
+</div>
+</li>
+<li class="jch" data-th="geo ar ai" style="--i:2">
+<div class="jy mono">2018</div>
+<div class="jcard">
+<p class="jk mono">03 · Technical exploration</p>
+<h3>Beyond traditional software</h3>
+<p>My interests expanded into artificial intelligence, machine learning, computer vision, augmented and virtual reality, and geospatial computing.</p><p>I wanted to know how software could understand, represent and interact with the physical world.</p>
+
+<p class="jw"><span class="mono">at work</span>Mar 2018 · AR/VR Software Developer at the UH Applied Research Lab, building AISHUD. 2018–2021 · teaching React and Node at DevLeague and NuCamp</p>
+<ul class="jtags"><li class="jt w" title="Shipped">React Native<span class="sr"> (shipped)</span></li><li class="jt e" title="Explored">TensorFlow<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">ARKit<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">ARCore<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Three.js<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Computer vision<span class="sr"> (explored)</span></li></ul>
+<a class="go jgo" href="#field">See AISHUD →</a>
+</div>
+</li>
+<li class="jch" data-th="physical infra" style="--i:3">
+<div class="jy mono">2019</div>
+<div class="jcard">
+<p class="jk mono">04 · Connected systems</p>
+<h3>Connecting the digital and physical worlds</h3>
+<p>I got hooked on real-time communication, video transmission, embedded hardware and distributed systems.</p><p>I streamed live video from physical devices and experimented with media servers, wireless communication and immersive video.</p>
+
+<p class="jw"><span class="mono">at work</span>Oct 2019 · Mobile Application Developer at UH ARL: common operating pictures, IoT tools, wearable telemetry and drones</p>
+<ul class="jtags"><li class="jt w" title="Shipped">Raspberry Pi<span class="sr"> (shipped)</span></li><li class="jt e" title="Explored">FFmpeg<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">WebRTC<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">GStreamer<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Go<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Networking<span class="sr"> (explored)</span></li></ul>
+
+</div>
+</li>
+<li class="jch big" data-th="physical geo people" style="--i:4">
+<div class="jy mono">2018–25</div>
+<div class="jcard">
+<p class="jk mono">05 · Research &amp; development career</p>
+<h3>Engineering for the real world</h3>
+<p>My work at the lab brought together many of the technologies I had been exploring on my own.</p><p>I built about 20 real-time common operating pictures, worked with university mathematicians to fly their swarm algorithms on four drones at once, integrated wearable telemetry, and wrote software that connected physical devices to digital interfaces. It shaped my interest in engineering where software, hardware and research meet.</p>
+
+<p class="jw"><span class="mono">at work</span>Mar 2018 – Apr 2025 · University of Hawaiʻi Applied Research Laboratory</p>
+<ul class="jtags"><li class="jt w" title="Shipped">IoT<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Drone swarms<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Geospatial systems<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">LoRa<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">MQTT<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">BLE<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Grafana<span class="sr"> (shipped)</span></li></ul>
+<a class="go jgo" href="#field">See the field work →</a>
+</div>
+</li>
+<li class="jch" data-th="geo infra" style="--i:5">
+<div class="jy mono">2020</div>
+<div class="jcard">
+<p class="jk mono">06 · Independent innovation</p>
+<h3>The beginnings of Cyclebyte</h3>
+<p>I started exploring the entrepreneurial side of software through the first ideas for Cyclebyte.</p><p>My interests grew into independent mapping infrastructure, open data, public health visualization and self-hosted software.</p>
+
+<p class="jw"><span class="mono">at work</span>Nov 2020 · Software Engineer at UH ARL, making the UKIRT telescope remote-capable with Docker Swarm. 2020 · COVID-19 forecasting tool with the Hawaiʻi Pandemic Applied Modeling Work Group</p>
+<ul class="jtags"><li class="jt p">Cyclebyte</li><li class="jt c" title="Core">Docker<span class="sr"> (core)</span></li><li class="jt e" title="Explored">OpenStreetMap<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Map servers<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Open data<span class="sr"> (explored)</span></li></ul>
+<a class="go jgo" href="project.html">Read the telescope case study →</a>
+</div>
+</li>
+<li class="jch" data-th="physical ar" style="--i:6">
+<div class="jy mono">2021–22</div>
+<div class="jcard">
+<p class="jk mono">07 · Expanding perspectives</p>
+<h3>Building beyond the screen</h3>
+<p>My curiosity reached into physical design, construction, woodworking and decentralized technologies.</p><p>Working outside software gave me a deeper respect for craftsmanship, practical design and the gap between planning and execution.</p>
+
+<p class="jw"><span class="mono">at work</span>2022 · First-named inventor on the AISHUD patent applications (published 2023), selected for UH HITIDE and Foundry 2022. Oct 2022 · Application Engineer II at UH ARL / MHPCC</p>
+<ul class="jtags"><li class="jt w" title="Shipped">Bluetooth<span class="sr"> (shipped)</span></li><li class="jt e" title="Explored">3D modeling<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Physical design<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Self-hosted infrastructure<span class="sr"> (explored)</span></li></ul>
+
+</div>
+</li>
+<li class="jch" data-th="infra ai" style="--i:7">
+<div class="jy mono">2023</div>
+<div class="jcard">
+<p class="jk mono">08 · Infrastructure &amp; AI</p>
+<h3>A new era of engineering</h3>
+<p>I went deep on modern cloud infrastructure, container orchestration and DevOps while following the rapid progress of generative AI.</p><p>I became interested in how AI could change not only the products we build, but the way we build them.</p>
+
+<p class="jw"><span class="mono">at work</span>Migrating the HPC portal to multi-tenant Kubernetes at UH ARL. Sep 2023 · Microsoft LEAP contract: GenAI automation and AI and LLM curriculum</p>
+<ul class="jtags"><li class="jt w" title="Shipped">Kubernetes<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Helm<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Terraform<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">DevOps<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Generative AI<span class="sr"> (shipped)</span></li></ul>
+<a class="go jgo" href="#work">See the HPC portal work →</a>
+</div>
+</li>
+<li class="jch" data-th="physical infra" style="--i:8">
+<div class="jy mono">2024</div>
+<div class="jcard">
+<p class="jk mono">09 · Connected hardware</p>
+<h3>Returning to the physical world</h3>
+<p>I kept exploring hardware and software together: cellular communications, low-power IoT devices, satellite positioning and remote data transmission.</p><p>I also spent more time with cloud services and public data systems.</p>
+
+<p class="jw"><span class="mono">at work</span>Microsoft LEAP through Jul 2024, alongside the HPC portal work at UH ARL</p>
+<ul class="jtags"><li class="jt w" title="Shipped">Azure<span class="sr"> (shipped)</span></li><li class="jt e" title="Explored">LTE-M<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">NB-IoT<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">GNSS<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">TCP/IP<span class="sr"> (explored)</span></li><li class="jt e" title="Explored">Embedded systems<span class="sr"> (explored)</span></li></ul>
+
+</div>
+</li>
+<li class="jch" data-th="ai people" style="--i:9">
+<div class="jy mono">2025</div>
+<div class="jcard">
+<p class="jk mono">10 · A changing engineering landscape</p>
+<h3>Rethinking how software is built</h3>
+<p>As AI-assisted development matured, I built a workflow that pairs human architectural judgment with AI tools.</p><p>My focus shifted to what one independent engineer can achieve with modern tools, strong foundations and creative freedom.</p>
+
+<p class="jw"><span class="mono">at work</span>Apr 2025 · Founded Cyclebyte, delivering research platforms for the UH Cancer Center and the University of Florida</p>
+<ul class="jtags"><li class="jt w" title="Shipped">AI-assisted development<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Rapid prototyping<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Software architecture<span class="sr"> (shipped)</span></li></ul>
+<a class="go jgo" href="#build">How I build →</a>
+</div>
+</li>
+<li class="jch" data-th="physical geo ar" style="--i:10">
+<div class="jy mono">2026</div>
+<div class="jcard">
+<p class="jk mono">11 · Independent product engineering</p>
+<h3>Turning ideas into products</h3>
+<p>Through Cyclebyte, years of exploration are turning into independent apps across web, mobile, geospatial technology and connected systems, built with care for accessibility, privacy and thoughtful design.</p>
+<ul class="japps"><li><a href="https://conspectus.cyclebyte.dev"><b>Conspectus</b> ↗</a><span>A real-time geospatial and IoT platform for monitoring connected devices and research events.</span></li><li><a href="https://nouri.cyclebyte.dev"><b>Nouri</b> ↗</a><span>A privacy-focused food journal that encourages a healthier relationship with food.</span></li><li><a href="https://matchroom.cyclebyte.dev"><b>Matchroom</b> ↗</a><span>Backgammon with computer opponents, progression and match analysis.</span></li><li><b>Pelorus</b> <span class="mono soft">experimental</span><span>An experimental augmented reality maritime experience exploring spatial computing and navigation.</span></li></ul>
+<p class="jw"><span class="mono">at work</span>Conspectus, Matchroom and Nouri are on the App Store</p>
+<ul class="jtags"><li class="jt c" title="Core">PostgreSQL<span class="sr"> (core)</span></li><li class="jt w" title="Shipped">Swift<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">React Native<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">Next.js<span class="sr"> (shipped)</span></li><li class="jt w" title="Shipped">MapLibre<span class="sr"> (shipped)</span></li><li class="jt e" title="Explored">ARKit<span class="sr"> (explored)</span></li></ul>
+<a class="go jgo" href="#side">See all the apps →</a>
+</div>
+</li>
+<li class="jch last" data-th="people" style="--i:11">
+<div class="jy mono">Next</div>
+<div class="jcard">
+<p class="jk mono">12 · Today and beyond</p>
+<h3>Still curious. Still building.</h3>
+<p>I want to keep creating meaningful software, exploring new technology and working with people who believe it can make a positive difference.</p><p>I'm not interested in limiting myself to one framework, platform or discipline. There's always something new to learn and something worth building.</p>
+
+
+
+<a class="go jgo" href="#contact">Build something with me →</a>
+</div>
+</li>
+</ol>
+</section>
 <!-- FEATURED -->
 <section class="sec" style="padding-top:0">
 <div class="sec-head rv"><div><h2>Running a telescope remotely.</h2></div><p class="soft">I made the operating software for the United Kingdom Infrared Telescope work remotely, one of the largest infrared telescopes in the world.</p></div>
@@ -618,7 +826,17 @@ docker service ls</div>
 <div class="card proj rv" data-d="160"><div class="in"><div class="top"><h3>Wearable Telemetry &amp; Long-Range IoT Communications</h3><span class="mono yr">2018–22</span></div><p>Developed a wearable telemetry system that captured heart rate, GPS location, pace, heading and stride data in real time. The system combined Bluetooth Low Energy, long-range LoRa radio and MQTT communications with a Node.js serial communication service. Custom Grafana dashboards enabled the team to remotely monitor the location, movement and physiological data of multiple individuals simultaneously.</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">BLE</span><span class="tag">MQTT</span><span class="tag">Node</span><span class="tag">Grafana</span></div></div></div></div>
 </div>
 </section>
-<section class="sec howG" style="padding-top:0"><div class="sec-head rv"><div><h2>How I work.</h2></div><p class="soft">The UH Cancer Center meal-logging platform as an example: understand the need, write the code, ship it, then help people adopt it.</p></div><figure class="stage">
+<section class="sec build" id="build" aria-labelledby="build-h" style="padding-top:0">
+<div class="sec-head rv"><div><h2 id="build-h">How I build.</h2></div><p class="soft">I don't define myself by a language or a stack. I define myself by my ability to adapt, learn and build.</p></div>
+<ol class="pgrid">
+<li class="card rv"><span class="mono soft">01</span><h3>Problems before technologies.</h3><p>Not every problem needs the same framework, language or architecture. I start with what needs to be accomplished, then pick the tools that make the most sense.</p></li>
+<li class="card rv" data-d="80"><span class="mono soft">02</span><h3>Curiosity over familiarity.</h3><p>Some of my most rewarding projects started with technology I had never used. When a math team needed their swarm algorithms on real drones, I learned the Parrot SDK and simulator in a month and flew four drones at once.</p></li>
+<li class="card rv" data-d="160"><span class="mono soft">03</span><h3>AI as an engineering multiplier.</h3><p>AI speeds up my research, implementation and experiments. I stay responsible for the architecture, technical decisions, validation, security and the quality of what ships.</p></li>
+<li class="card rv" data-d="0"><span class="mono soft">04</span><h3>Technology with purpose.</h3><p>The best software isn't always the most sophisticated. It solves a real problem, respects its users and makes something easier, better or more accessible.</p></li>
+<li class="card rv" data-d="80"><span class="mono soft">05</span><h3>Learning never ends.</h3><p>There will always be something new to learn, something interesting to explore and something worth building.</p></li>
+</ol>
+</section>
+<section class="sec howG" style="padding-top:0"><div class="sec-head rv"><div><h2>One project, start to finish.</h2></div><p class="soft">The UH Cancer Center meal-logging platform: understand the need, write the code, ship it, then help people adopt it.</p></div><figure class="stage">
 <figcaption class="sr">How I work, using a meal-logging platform for the UH Cancer Center as the example: understand the need, write the code, ship it, then help people adopt it.</figcaption>
 <button class="stage-ctl" type="button" aria-pressed="false" hidden>Pause</button>
 <svg viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
@@ -665,18 +883,15 @@ docker service ls</div>
 </div>
 </section>
 
-<!-- SKILLS -->
-<section class="sec" style="padding-top:0">
-<div class="sec-head rv"><div><h2>What I work with.</h2></div><p class="soft">Taken from my resume and grouped the way I actually use it.</p></div>
-<div class="skills">
-<div class="card rv"><h3>Development</h3><div class="sk-tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">React Native</span><span class="tag">Next.js</span><span class="tag">Python</span><span class="tag">bash</span><span class="tag">REST APIs</span></div></div>
-<div class="card rv" data-d="80"><h3>Data</h3><div class="sk-tags"><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">SQL</span><span class="tag">Grafana</span><span class="tag">reporting pipelines</span></div></div>
-<div class="card rv" data-d="160"><h3>Cloud &amp; DevOps</h3><div class="sk-tags"><span class="tag">Azure</span><span class="tag">Kubernetes</span><span class="tag">Docker / Swarm</span><span class="tag">Ansible</span><span class="tag">Terraform</span><span class="tag">Helm</span><span class="tag">GitHub Actions</span><span class="tag">Azure DevOps</span><span class="tag">Linux</span><span class="tag">IAM</span></div></div>
-<div class="card rv" data-d="240"><h3>Hardware &amp; people</h3><div class="sk-tags"><span class="tag">LoRa / BLE / MQTT</span><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">mentoring</span><span class="tag">stakeholder mgmt</span><span class="tag">technical writing</span></div></div>
+<section class="sec" id="skills" style="padding-top:0">
+<div class="sec-head rv"><div><h2>What I work with.</h2></div><p class="soft">Sorted by how well I know it, so you can tell what I've mastered from what I've only explored.</p></div>
+<div class="skills tiers">
+<div class="card rv tier-c"><h3><span class="jt c">Core</span></h3><p class="soft">Years of daily use. What I reach for first.</p><div class="sk-tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">REST APIs</span><span class="tag">bash</span><span class="tag">Linux</span><span class="tag">Docker</span></div></div>
+<div class="card rv tier-w" data-d="80"><h3><span class="jt w">Shipped</span></h3><p class="soft">Used in production, at work or in my own apps.</p><div class="sk-tags"><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">React Native</span><span class="tag">Next.js</span><span class="tag">Swift</span><span class="tag">Redis</span><span class="tag">Azure</span><span class="tag">Kubernetes</span><span class="tag">Docker Swarm</span><span class="tag">Ansible</span><span class="tag">Terraform</span><span class="tag">Helm</span><span class="tag">GitHub Actions</span><span class="tag">Azure DevOps</span><span class="tag">Grafana</span><span class="tag">LoRa</span><span class="tag">BLE</span><span class="tag">MQTT</span><span class="tag">Node SerialPort</span><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">AIS / NMEA</span><span class="tag">React Native AR</span><span class="tag">Parrot SDK</span><span class="tag">MapLibre</span><span class="tag">GenAI automation</span></div></div>
+<div class="card rv tier-e" data-d="160"><h3><span class="jt e">Explored</span></h3><p class="soft">Researched and built experiments with. Not shipped yet.</p><div class="sk-tags"><span class="tag">TensorFlow</span><span class="tag">Computer vision</span><span class="tag">ARKit</span><span class="tag">ARCore</span><span class="tag">Three.js</span><span class="tag">WebRTC</span><span class="tag">FFmpeg</span><span class="tag">GStreamer</span><span class="tag">Go</span><span class="tag">OpenStreetMap</span><span class="tag">Map servers</span><span class="tag">LTE-M</span><span class="tag">NB-IoT</span><span class="tag">GNSS</span><span class="tag">3D modeling</span></div></div>
+<div class="card rv tier-p" data-d="240"><h3><span class="jt p">People</span></h3><p class="soft">The part of the job that makes software get used.</p><div class="sk-tags"><span class="tag">Mentoring</span><span class="tag">Teaching</span><span class="tag">Technical writing</span><span class="tag">Training &amp; adoption</span><span class="tag">Stakeholder management</span></div></div>
 </div>
 </section>
-
-
 <!-- PRESS -->
 <section class="sec" id="press" style="padding-top:0">
 <div class="sec-head rv"><div><h2>Publications and press.</h2></div></div>
@@ -695,7 +910,7 @@ docker service ls</div>
 <div class="cta rv">
 <img class="ava" src="img/me.jpg" alt="Baseem Missaghi" width="88" height="88">
 <h2>Hiring? <em>Let's talk.</em></h2>
-<p class="lead">I'm open to remote software, platform and DevOps roles at any level, full-time or contract. If you're hiring, or just want to compare notes on remote work, travel or cycling, send me a note.</p>
+<p class="lead">I'm open to remote software and systems engineering roles, including platform and DevOps work, at any level, full-time or contract. If you're hiring, or just want to compare notes on remote work, travel or cycling, send me a note.</p>
 <button class="email" type="button" data-copy="baseem@gmail.com">baseem@gmail.com <small>copy</small></button>
 <div class="row"><a class="btn blu" href="mailto:baseem@gmail.com">Email me <span class="arr">→</span></a><a class="btn" href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a></div>
 <div class="facts mono"><span>US citizen, no sponsorship needed</span><span>Remote from Cebu (UTC+8), overlaps US working hours</span></div>
@@ -763,7 +978,7 @@ docker service ls</div>
     ['Home', 'index.html', 'page'], ['Work', 'index.html#work', 'section'], ['Experience', 'index.html#exp', 'section'],
     ['Side projects', 'index.html#side', 'section'], ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'Baseem_Missaghi_Resume.pdf', 'file'],
     ['Case study: UKIRT remote operations', 'project.html', 'project'],
-    ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['AISHUD patent application ↗', 'https://patents.google.com/patent/US20230034904A1/en', 'external'], ['Publications & press', 'index.html#press', 'section'],
+    ['My journey: a decade of building', 'index.html#journey', 'section'], ['How I build', 'index.html#build', 'section'], ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['AISHUD patent application ↗', 'https://patents.google.com/patent/US20230034904A1/en', 'external'], ['Publications & press', 'index.html#press', 'section'],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
     ['LinkedIn ↗', 'https://linkedin.com/in/bmissaghi', 'external'],
     ['Copy email', '#copy-email', 'action'], ['Theme: Light', '#theme-light', 'action'], ['Theme: Dark', '#theme-dark', 'action'], ['Theme: Node.js', '#theme-node', 'action'], ['Keyboard shortcuts', '#shortcuts', 'action'], ['Contact', 'index.html#contact', 'section']
@@ -834,14 +1049,17 @@ ctl.addEventListener('click',()=>timer?stop(true):start());
 if(reduce||innerWidth<=700){show(3);svg.pauseAnimations&&svg.pauseAnimations()}else{ctl.hidden=false;start()}
 
 // shell types itself in once, from the same lines shown without JS
-const shell=$('shell'),SH=shell.innerHTML.split('<br>').filter(Boolean);
-if(!reduce){shell.innerHTML='';let done=false;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||done)return;done=true;o.disconnect();let i=0;const s=()=>{if(i>=SH.length)return;shell.innerHTML+=SH[i++]+'<br>';setTimeout(s,i===1?380:140)};s()},{threshold:.3}).observe(shell)}
+const shell=$('shell'),SH=shell?shell.innerHTML.split('<br>').filter(Boolean):[];
+if(shell&&!reduce){shell.innerHTML='';let done=false;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||done)return;done=true;o.disconnect();let i=0;const s=()=>{if(i>=SH.length)return;shell.innerHTML+=SH[i++]+'<br>';setTimeout(s,i===1?380:140)};s()},{threshold:.3}).observe(shell)}
 
 // work filters
 const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#projects .proj'),count=$('count');
 chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;let v=0;cards.forEach(p=>{const hide=f!=='all'&&!p.dataset.cat.split(' ').includes(f);p.classList.toggle('hide',hide);if(!hide)v++});count.textContent=f==='all'?'Showing all '+v+' projects':'Showing '+v+' '+c.textContent+' project'+(v===1?'':'s')});
 }
-</script>
+
+(()=>{const L=document.querySelector('.jlist');if(!L)return;const ch=[...L.children],note=document.querySelector('.jnote'),N={"physical":"Raspberry Pi and streaming experiments turned into LoRa, BLE and MQTT telemetry, wearables and drones at UH ARL, then cellular IoT and GNSS experiments. Conspectus, my IoT research platform, is where it comes together today.","geo":"Geospatial computing caught my interest in 2018. It became the AR math behind AISHUD, about 20 live operational maps at UH ARL, public health visualization and map servers in 2020, and the live maps in Conspectus.","ar":"AR experiments in 2018 became AISHUD, which put live ship data in augmented reality and led to published US and international patent applications. It lives on as Spectavi, and Pelorus continues the idea.","ai":"I started with TensorFlow and computer vision in 2018. In 2023 I built GenAI automation and helped write AI and LLM modules for Microsoft LEAP. Today AI is part of how I build, and I still own the architecture.","infra":"Networking experiments, then Docker Swarm to run a telescope remotely, then multi-tenant Kubernetes for an HPC portal, then self-hosted stacks for my own apps.","people":"Leading a store team at Apple, teaching at coding bootcamps, training research staff: software only matters when people can use it."};
+document.querySelectorAll('.jchips .chip').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.th;document.querySelectorAll('.jchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));L.classList.toggle('filtered',!!t);ch.forEach(c=>c.classList.toggle('on',!!t&&c.dataset.th.split(' ').includes(t)));if(t){note.textContent=N[t];note.hidden=false;const f=ch.find(c=>c.classList.contains('on'));if(f&&f.getBoundingClientRect().top>innerHeight*.8)f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}else{note.hidden=true}}));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40% 0px'});ch.forEach(c=>io.observe(c))}else ch.forEach(c=>c.classList.add('seen'))})();</script>
 <script src="globe.js" defer></script>
 <script>// themes and keyboard shortcuts, shared by every page
 {
@@ -867,7 +1085,7 @@ const cycle = () => setTheme(ORDER[(ORDER.indexOf(root.dataset.theme) + 1) % ORD
 // shortcuts help
 const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), K = mac ? '⌘' : 'Ctrl';
 const KEYS = [[[K, 'K'], 'Search the site'], [['/'], 'Search the site'], [['?'], 'Show these shortcuts'], [['t'], 'Switch theme: light, dark, Node.js'],
-  [['g', 'h'], 'Go home'], [['g', 'w'], 'Go to work'], [['g', 'f'], 'Go to field systems'], [['g', 'e'], 'Go to experience'], [['g', 'a'], 'Go to apps'],
+  [['g', 'h'], 'Go home'], [['g', 'j'], 'Go to my journey'], [['g', 'w'], 'Go to work'], [['g', 'f'], 'Go to field systems'], [['g', 'e'], 'Go to experience'], [['g', 'a'], 'Go to apps'],
   [['g', 'c'], 'Go to contact'], [['g', 'r'], 'Open the resume'], [['g', 's'], 'Open the case study'], [['1', '2', '3'], 'Sidebar tabs: Me, World, Life'], [['Esc'], 'Close']];
 const help = document.createElement('div'); help.className = 'cmdk';
 help.innerHTML = `<div class="cmdk-box keys" role="dialog" aria-modal="true" aria-labelledby="keys-h"><h2 id="keys-h">Keyboard shortcuts <button type="button">Close</button></h2><dl>${KEYS.map(([ks, d]) => `<dt>${ks.map(k => `<kbd>${k}</kbd>`).join(ks[0] === 'g' ? ' then ' : ks.length === 3 ? ' ' : ' ')}</dt><dd>${d}</dd>`).join('')}</dl></div>`;
@@ -882,7 +1100,7 @@ $$('[data-keys]').forEach(a => a.addEventListener('click', e => { e.preventDefau
 const onHash = () => { const h = location.hash; if (h.startsWith('#theme-')) setTheme(h.slice(7), true); else if (h === '#shortcuts') openHelp(); else return; history.replaceState(null, '', location.pathname + location.search); };
 addEventListener('hashchange', onHash); onHash();
 
-const GO = { h: 'index.html', w: 'index.html#work', f: 'index.html#field', e: 'index.html#exp', a: 'index.html#side', c: 'index.html#contact', r: 'resume.html', s: 'project.html' };
+const GO = { h: 'index.html', j: 'index.html#journey', w: 'index.html#work', f: 'index.html#field', e: 'index.html#exp', a: 'index.html#side', c: 'index.html#contact', r: 'resume.html', s: 'project.html' };
 let g = false, gt;
 addEventListener('keydown', e => {
   if (help.classList.contains('open')) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeHelp(); } else if (e.key === 'Tab') { e.preventDefault(); help.querySelector('button').focus(); } return; }

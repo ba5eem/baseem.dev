@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Case study: UKIRT remote operations — Baseem Missaghi</title>
-<meta name="description" content="Baseem Missaghi — software engineer with 9 years across research platforms, cloud infrastructure and full-stack apps (UH Applied Research Lab, Microsoft, Cyclebyte).">
+<meta name="description" content="Baseem Missaghi — software and systems engineer with 9 years building real-time, geospatial, IoT, cloud and full-stack systems (UH Applied Research Lab, Microsoft, Cyclebyte).">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -379,7 +379,7 @@ article .code{margin:22px 0;font-size:13px}
 <aside class="side sub" aria-label="About Baseem">
 <div class="scroll">
 <a class="logo" href="index.html"><i></i>baseem.dev</a>
-<div class="me"><img src="img/me.jpg" alt="Baseem Missaghi smiling on Bantayan Island" width="84" height="84"><div><p class="name">Baseem Missaghi</p><p class="role">Senior software &amp; platform engineer</p></div></div>
+<div class="me"><img src="img/me.jpg" alt="Baseem Missaghi smiling on Bantayan Island" width="84" height="84"><div><p class="name">Baseem Missaghi</p><p class="role">Senior software &amp; systems engineer</p></div></div>
 <p class="tagline"><span>Raised in South Africa.</span><span>Built in Hawaiʻi.</span><span>Based in Cebu.</span></p>
 <span class="status mono"><i></i>Open to remote roles · US citizen</span>
 <dl class="facts2 hide-m"><dt>based</dt><dd>Cebu, Philippines · UTC+8</dd><dt>hours</dt><dd>Overlaps US working hours</dd><dt>work</dt><dd>9 years · UH ARL, Microsoft, Cyclebyte</dd></dl>
@@ -504,7 +504,7 @@ article .code{margin:22px 0;font-size:13px}
     ['Case study: UKIRT remote operations', 'project.html', 'project'],
     ["Publications & press", "index.html#press", "section"],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
-    ['Copy email', '#copy-email', 'action'], ['Theme: Light', '#theme-light', 'action'], ['Theme: Dark', '#theme-dark', 'action'], ['Theme: Node.js', '#theme-node', 'action'], ['Keyboard shortcuts', '#shortcuts', 'action'], ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['Contact', 'index.html#contact', 'section']
+    ['Copy email', '#copy-email', 'action'], ['Theme: Light', '#theme-light', 'action'], ['Theme: Dark', '#theme-dark', 'action'], ['Theme: Node.js', '#theme-node', 'action'], ['Keyboard shortcuts', '#shortcuts', 'action'], ['My journey: a decade of building', 'index.html#journey', 'section'], ['How I build', 'index.html#build', 'section'], ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['Contact', 'index.html#contact', 'section']
   ];
   const pal = document.createElement('div'); pal.className = 'cmdk'; pal.setAttribute('role', 'dialog');
   pal.innerHTML = `<div class="cmdk-box"><input placeholder="Jump to… (pages, projects, tools)" aria-label="Command"><ul></ul><div class="hint mono"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div>`;
@@ -568,7 +568,7 @@ const cycle = () => setTheme(ORDER[(ORDER.indexOf(root.dataset.theme) + 1) % ORD
 // shortcuts help
 const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), K = mac ? '⌘' : 'Ctrl';
 const KEYS = [[[K, 'K'], 'Search the site'], [['/'], 'Search the site'], [['?'], 'Show these shortcuts'], [['t'], 'Switch theme: light, dark, Node.js'],
-  [['g', 'h'], 'Go home'], [['g', 'w'], 'Go to work'], [['g', 'f'], 'Go to field systems'], [['g', 'e'], 'Go to experience'], [['g', 'a'], 'Go to apps'],
+  [['g', 'h'], 'Go home'], [['g', 'j'], 'Go to my journey'], [['g', 'w'], 'Go to work'], [['g', 'f'], 'Go to field systems'], [['g', 'e'], 'Go to experience'], [['g', 'a'], 'Go to apps'],
   [['g', 'c'], 'Go to contact'], [['g', 'r'], 'Open the resume'], [['g', 's'], 'Open the case study'], [['1', '2', '3'], 'Sidebar tabs: Me, World, Life'], [['Esc'], 'Close']];
 const help = document.createElement('div'); help.className = 'cmdk';
 help.innerHTML = `<div class="cmdk-box keys" role="dialog" aria-modal="true" aria-labelledby="keys-h"><h2 id="keys-h">Keyboard shortcuts <button type="button">Close</button></h2><dl>${KEYS.map(([ks, d]) => `<dt>${ks.map(k => `<kbd>${k}</kbd>`).join(ks[0] === 'g' ? ' then ' : ks.length === 3 ? ' ' : ' ')}</dt><dd>${d}</dd>`).join('')}</dl></div>`;
@@ -583,7 +583,7 @@ $$('[data-keys]').forEach(a => a.addEventListener('click', e => { e.preventDefau
 const onHash = () => { const h = location.hash; if (h.startsWith('#theme-')) setTheme(h.slice(7), true); else if (h === '#shortcuts') openHelp(); else return; history.replaceState(null, '', location.pathname + location.search); };
 addEventListener('hashchange', onHash); onHash();
 
-const GO = { h: 'index.html', w: 'index.html#work', f: 'index.html#field', e: 'index.html#exp', a: 'index.html#side', c: 'index.html#contact', r: 'resume.html', s: 'project.html' };
+const GO = { h: 'index.html', j: 'index.html#journey', w: 'index.html#work', f: 'index.html#field', e: 'index.html#exp', a: 'index.html#side', c: 'index.html#contact', r: 'resume.html', s: 'project.html' };
 let g = false, gt;
 addEventListener('keydown', e => {
   if (help.classList.contains('open')) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeHelp(); } else if (e.key === 'Tab') { e.preventDefault(); help.querySelector('button').focus(); } return; }

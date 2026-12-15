@@ -2,10 +2,10 @@
 
 # Baseem Missaghi
 
-**Senior Software & Platform Engineer**
+**Senior Software & Systems Engineer**
 
-I build the platforms research runs on, from Kubernetes and Azure infrastructure to Node and React apps in production.<br>
-9 years of experience as a software engineer.
+Curiosity is my constant. Technology is my medium.<br>
+I build software that connects people, data and the physical world: real-time maps, IoT telemetry, drones, AR, cloud platforms and full-stack apps. 9 years of experience.
 
 [**baseem.dev**](https://baseem.dev) · [**Resume (PDF)**](https://baseem.dev/Baseem_Missaghi_Resume.pdf) · [**Cyclebyte**](https://cyclebyte.dev) · [**LinkedIn**](https://linkedin.com/in/bmissaghi) · [**Email**](mailto:baseem@gmail.com)
 
@@ -23,7 +23,7 @@ I build the platforms research runs on, from Kubernetes and Azure infrastructure
 
 | | |
 |---|---|
-| **Looking for** | Senior software, platform or DevOps engineering roles. Remote, full-time or contract. |
+| **Looking for** | Software and systems engineering roles, including platform and DevOps, at any level. Remote, full-time or contract. |
 | **Based in** | Cebu, Philippines (GMT+8), and a US citizen. Overlaps with US working hours. |
 | **Experience** | UH Applied Research Lab · Maui High Performance Computing Center · Microsoft · Cyclebyte (founder) |
 | **Core stack** | Node.js · React · React Native · PostgreSQL · Bash · Azure · Kubernetes · Docker · Ansible |
@@ -35,6 +35,7 @@ I build the platforms research runs on, from Kubernetes and Azure infrastructure
 - ⚡ **Automated the slow parts.** Azure automation freed up 15% of a dev team's monthly work, and one-click VM templates cut sandbox setup time by 50%.
 - 🦠 **Built COVID-19 forecasting tools** with Hawaiʻi's pandemic modeling group, [covered in UH News](https://tinyurl.com/forecastapp).
 - 🚢 **Ship radio → augmented reality.** I built an AR app that shows nearby vessels from AIS broadcasts (patent application filed). It now lives on as [Spectavi](https://spectavi.cyclebyte.dev).
+- 🛰️ **Real-time systems in the field.** About 20 common operating pictures, wearable telemetry over LoRa, BLE and MQTT, and four drones flown at once after learning the Parrot SDK in a month.
 - 📄 **Published in IEEE**: *Reconfigurable Packages for Low Cost Sensor Prototyping* (2020).
 - 🧑‍🏫 **Teacher and mentor.** Taught full-stack development at DevLeague and React at NuCamp, and mentored interns for five summers.
 
