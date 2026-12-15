@@ -432,7 +432,8 @@ main section{margin-bottom:44px}
 </div>
 </div>
 <div class="actions no-print">
-<a class="btn pri" href="Baseem_Missaghi_Resume.pdf" id="pdf" download>↓ Download PDF</a>
+<a class="btn pri" href="./Baseem_Missaghi_Resume.pdf" id="pdf" download>↓ Full PDF</a>
+<a class="btn" href="./Baseem_Missaghi_Resume_1page.pdf" download>↓ 1-page PDF</a>
 <button class="btn" onclick="print()">⎙ Print</button>
 <div class="toggle" role="group" aria-label="Length"><button class="on" data-len="full">Full</button><button data-len="short">1-page</button></div>
 </div>
@@ -629,8 +630,8 @@ main section{margin-bottom:44px}
 <section class="rv no-print" id="pdf-sec">
 <div class="card pdf">
 <div class="row" style="gap:18px"><div class="doc"><i style="top:10px"></i><i style="top:18px;right:20px"></i><i style="top:26px"></i><i style="top:34px;right:14px"></i></div>
-<div><b style="font-size:18px">Need it as a file?</b><p>A two-page, ATS-friendly PDF of this resume.</p></div></div>
-<a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Baseem_Missaghi_Resume.pdf</a>
+<div><b style="font-size:18px">Need it as a file?</b><p>Two pages with everything, or one page for a quick read. Both are ATS-friendly.</p></div></div>
+<div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn" href="./Baseem_Missaghi_Resume.pdf" download>↓ Full resume (2 pages)</a><a class="btn" href="./Baseem_Missaghi_Resume_1page.pdf" download>↓ 1-page resume</a></div>
 </div>
 </section>
 </main>
@@ -686,7 +687,7 @@ main section{margin-bottom:44px}
   // command palette
   const items = [
     ['Home', 'index.html', 'page'], ['Projects', 'index.html#work', 'section'], ['Experience', 'index.html#exp', 'section'],
-    ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'Baseem_Missaghi_Resume.pdf', 'file'],
+    ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'Baseem_Missaghi_Resume.pdf', 'file'], ['Download 1-page resume (PDF)', 'Baseem_Missaghi_Resume_1page.pdf', 'file'],
     ['Case study: UKIRT remote operations', 'project.html', 'project'],
     ["Publications & press", "index.html#press", "section"],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
@@ -724,7 +725,7 @@ main section{margin-bottom:44px}
 </script>
 <script>
 document.querySelectorAll('.more').forEach(b=>{const j=b.closest('.job');if(!j.querySelector('.extra')){b.remove();return}b.onclick=()=>{j.classList.toggle('open');b.textContent=j.classList.contains('open')?'− show less':'+ show more'}});
-document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-len]').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.len==='short';document.getElementById('main').classList.toggle('short',s);const f=s?'Baseem_Missaghi_Resume_1page.pdf':'Baseem_Missaghi_Resume.pdf';document.querySelectorAll('a[href^="Baseem_Missaghi_Resume"]').forEach(a=>{a.href=f;if(a.textContent.includes('.pdf'))a.textContent='↓ '+f});const p=document.querySelector('#pdf-sec p');if(p)p.textContent=s?'A one-page, ATS-friendly PDF of this resume.':'A two-page, ATS-friendly PDF of this resume.'});
+document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-len]').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.len==='short';document.getElementById('main').classList.toggle('short',s);const f=s?'Baseem_Missaghi_Resume_1page.pdf':'Baseem_Missaghi_Resume.pdf';document.querySelectorAll('a[href^="Baseem_Missaghi_Resume"]').forEach(a=>{a.href=f;});const p=null;if(p)p.textContent=s?'A one-page, ATS-friendly PDF of this resume.':'A two-page, ATS-friendly PDF of this resume.'});
 
 addEventListener('beforeprint',()=>document.querySelectorAll('.rv').forEach(b=>b.classList.add('in')));
 if(location.hash==='#pdf')document.getElementById('pdf-sec').scrollIntoView();
