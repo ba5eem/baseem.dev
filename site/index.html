@@ -522,6 +522,22 @@ a.go{display:inline-block;padding:8px 0}
 }
 @media(max-width:700px){.stack .tag,.tags .tag,.tag{font-size:12px!important}}
 
+/* resume download dropdown */
+.dl{position:relative;display:inline-block}
+.dl>summary{list-style:none;cursor:pointer;user-select:none}
+.dl>summary::-webkit-details-marker{display:none}
+.dl .car{display:inline-block;margin-left:2px;font-size:.8em;transition:transform .2s}
+.dl[open] .car{transform:rotate(180deg)}
+.dlm{position:absolute;left:0;top:calc(100% + 6px);z-index:60;width:max-content;min-width:230px;max-width:calc(100vw - 24px);display:grid;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(15,17,21,.35)}
+.dl.up .dlm{top:auto;bottom:calc(100% + 6px)}
+.dl.r .dlm{left:auto;right:0}
+.dlm a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 12px;border-radius:8px;color:var(--ink);font-size:14.5px;font-weight:500;text-align:left;white-space:nowrap}
+.dlm a small{font:500 11.5px "Geist Mono",ui-monospace,monospace;color:var(--soft)}
+.dlm a:hover,.dlm a:focus-visible{background:var(--blue-soft);outline:none}
+.dlm a:nth-child(2){border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;margin-bottom:4px;padding-bottom:12px}
+@media(max-width:700px){.dlm a{min-height:44px;align-items:center}}
+@media(prefers-reduced-motion:reduce){.dl .car{transition:none}}
+
 </style>
 </head>
 <body>
@@ -576,7 +592,7 @@ module.exports = {
   based: <span class="s">'Cebu, PH (UTC+8)'</span>,
   openTo: <span class="s">'remote roles, full-time or contract'</span>,
 };</pre>
-<div class="row"><a class="btn pri" href="#work">See my work <span class="arr">→</span></a><a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a><a class="btn" href="./Baseem_Missaghi_Resume_1page.pdf" download>↓ 1-page PDF</a></div>
+<div class="row"><a class="btn pri" href="#work">See my work <span class="arr">→</span></a><details class="dl"><summary class="btn">↓ Resume PDF <span class="car" aria-hidden="true">▾</span></summary><div class="dlm"><a href="./Baseem_Missaghi_Resume.pdf" download hreflang="en"><span lang="en">English</span><small>Full · 2 pages</small></a><a href="./Baseem_Missaghi_Resume_1page.pdf" download hreflang="en"><span lang="en">English</span><small>1 page</small></a><a href="./Baseem_Missaghi_Resume_JA.pdf" download hreflang="ja"><span lang="ja">日本語</span><small>Japanese</small></a><a href="./Baseem_Missaghi_Resume_KO.pdf" download hreflang="ko"><span lang="ko">한국어</span><small>Korean</small></a><a href="./Baseem_Missaghi_Resume_ZH-TW.pdf" download hreflang="zh-Hant-TW"><span lang="zh-Hant-TW">繁體中文</span><small>Taiwan</small></a></div></details></div>
 <ul class="stack" aria-label="Core stack"><li class="tag">Node.js</li><li class="tag">React</li><li class="tag">PostgreSQL</li><li class="tag">Kubernetes</li><li class="tag">Azure</li><li class="tag">Docker Swarm</li><li class="tag">Ansible</li><li class="tag">bash</li><li class="tag">LoRa · MQTT</li></ul>
 </section>
 
@@ -912,7 +928,7 @@ docker service ls</div>
 <h2>Hiring? <em>Let's talk.</em></h2>
 <p class="lead">I'm open to remote software and systems engineering roles, including platform and DevOps work, at any level, full-time or contract. If you're hiring, or just want to compare notes on remote work, travel or cycling, send me a note.</p>
 <button class="email" type="button" data-copy="baseem@gmail.com">baseem@gmail.com <small>copy</small></button>
-<div class="row"><a class="btn blu" href="mailto:baseem@gmail.com">Email me <span class="arr">→</span></a><a class="btn" href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a class="btn" href="Baseem_Missaghi_Resume.pdf" download>↓ Resume PDF</a><a class="btn" href="./Baseem_Missaghi_Resume_1page.pdf" download>↓ 1-page PDF</a></div>
+<div class="row"><a class="btn blu" href="mailto:baseem@gmail.com">Email me <span class="arr">→</span></a><a class="btn" href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><details class="dl up"><summary class="btn">↓ Resume PDF <span class="car" aria-hidden="true">▾</span></summary><div class="dlm"><a href="./Baseem_Missaghi_Resume.pdf" download hreflang="en"><span lang="en">English</span><small>Full · 2 pages</small></a><a href="./Baseem_Missaghi_Resume_1page.pdf" download hreflang="en"><span lang="en">English</span><small>1 page</small></a><a href="./Baseem_Missaghi_Resume_JA.pdf" download hreflang="ja"><span lang="ja">日本語</span><small>Japanese</small></a><a href="./Baseem_Missaghi_Resume_KO.pdf" download hreflang="ko"><span lang="ko">한국어</span><small>Korean</small></a><a href="./Baseem_Missaghi_Resume_ZH-TW.pdf" download hreflang="zh-Hant-TW"><span lang="zh-Hant-TW">繁體中文</span><small>Taiwan</small></a></div></details></div>
 <div class="facts mono"><span>US citizen, no sponsorship needed</span><span>Remote from Cebu (UTC+8), overlaps US working hours</span></div>
 </div>
 </section>
@@ -976,7 +992,7 @@ docker service ls</div>
   // search palette: modal dialog with focus trap and focus restore
   const items = [
     ['Home', 'index.html', 'page'], ['Work', 'index.html#work', 'section'], ['Experience', 'index.html#exp', 'section'],
-    ['Side projects', 'index.html#side', 'section'], ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'Baseem_Missaghi_Resume.pdf', 'file'], ['Download 1-page resume (PDF)', 'Baseem_Missaghi_Resume_1page.pdf', 'file'],
+    ['Side projects', 'index.html#side', 'section'], ['Resume', 'resume.html', 'page'], ['Download resume (PDF)', 'Baseem_Missaghi_Resume.pdf', 'file'], ['Download 1-page resume (PDF)', 'Baseem_Missaghi_Resume_1page.pdf', 'file'], ['Download resume in Japanese (PDF)', 'Baseem_Missaghi_Resume_JA.pdf', 'file'], ['Download resume in Korean (PDF)', 'Baseem_Missaghi_Resume_KO.pdf', 'file'], ['Download resume in Traditional Chinese (PDF)', 'Baseem_Missaghi_Resume_ZH-TW.pdf', 'file'],
     ['Case study: UKIRT remote operations', 'project.html', 'project'],
     ['My journey: a decade of building', 'index.html#journey', 'section'], ['How I build', 'index.html#build', 'section'], ['In the field: IoT, drones & AR', 'index.html#field', 'section'], ['AISHUD patent application ↗', 'https://patents.google.com/patent/US20230034904A1/en', 'external'], ['Publications & press', 'index.html#press', 'section'],
     ['Cyclebyte studio ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
@@ -1116,6 +1132,11 @@ addEventListener('keydown', e => {
   else if ('123'.includes(k) && k.length === 1) { const t = document.getElementById('t' + k); if (t && t.getAttribute('role') === 'tab') { e.preventDefault(); t.click(); t.focus(); } }
 });
 }
+
+// resume dropdown: one open at a time, close on outside click or Esc
+document.addEventListener('click', e => document.querySelectorAll('details.dl[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.dl[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+document.querySelectorAll('details.dl').forEach(d => d.addEventListener('toggle', () => { if (!d.open) return; document.querySelectorAll('details.dl[open]').forEach(o => { if (o !== d) o.open = false; }); d.classList.remove('r'); const m = d.querySelector('.dlm').getBoundingClientRect(); if (m.right > innerWidth - 8) d.classList.add('r'); }));
 
 // on narrow screens the Me / World / Life tabs move from the sidebar into the page, below the work
 {const t=document.getElementById('abouttabs'),slot=document.getElementById('aboutslot'),sec=document.getElementById('me'),home=t&&t.parentNode,next=t&&t.nextSibling,mq=matchMedia('(max-width:1040px)');
