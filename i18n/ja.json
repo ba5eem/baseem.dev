@@ -533,7 +533,8 @@
     "I also ran and managed these systems across UNIX and Linux environments, and used bash scripts to automate the operational tasks the team had been doing by hand.": "UNIXとLinuxの環境にまたがってこれらのシステムの運用と管理も担当し、チームがそれまで手作業で行っていた運用タスクをbashスクリプトで自動化しました。",
     "<small>05 · result</small>Outcome": "<small>05 · 成果</small>結果",
     "Telescope operations became remote-capable, running as one unified system instead of a collection of separate tools. In a cover letter I called this one of my proudest accomplishments, and it's the project I enjoy talking about most.": "望遠鏡の運用は、別々のツールの寄せ集めではなく、ひとつの統合されたシステムとして遠隔で行えるようになりました。カバーレターで、私はこれを最も誇りに思う成果のひとつと書きました。いちばん話していて楽しいプロジェクトでもあります。",
-    "<a class=\"card\" href=\"index.html#work\"><span>← back</span><b>All projects</b></a> <a class=\"card\" href=\"resume.html\" style=\"text-align:right\"><span>next →</span><b>Full resume</b></a>": "<a class=\"card\" href=\"index.html#work\"><span>← 戻る</span><b>すべてのプロジェクト</b></a> <a class=\"card\" href=\"resume.html\" style=\"text-align:right\"><span>次へ →</span><b>履歴書の全文</b></a>"
+    "<a class=\"card\" href=\"index.html#work\"><span>← back</span><b>All projects</b></a> <a class=\"card\" href=\"resume.html\" style=\"text-align:right\"><span>next →</span><b>Full resume</b></a>": "<a class=\"card\" href=\"index.html#work\"><span>← 戻る</span><b>すべてのプロジェクト</b></a> <a class=\"card\" href=\"resume.html\" style=\"text-align:right\"><span>次へ →</span><b>履歴書の全文</b></a>",
+    "Automation": "自動化"
   },
   "attr": {
     "About Baseem": "Baseemについて",
