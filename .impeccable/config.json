@@ -26,7 +26,10 @@
         "rule": "codex-grid-background",
         "value": "*",
         "files": [
-          "site/*.html"
+          "site/*.html",
+          "site/ja/*.html",
+          "site/ko/*.html",
+          "site/zh-tw/*.html"
         ],
         "createdAt": "2026-12-13T02:12:54.741Z",
         "reason": "Agent: fine grid is part of the user's pinned Cyclebyte design brief"
@@ -35,7 +38,10 @@
         "rule": "hero-eyebrow-chip",
         "value": "*",
         "files": [
-          "site/index.html"
+          "site/index.html",
+          "site/ja/index.html",
+          "site/ko/index.html",
+          "site/zh-tw/index.html"
         ],
         "createdAt": "2026-12-13T02:12:54.747Z",
         "reason": "Agent: availability pill carries hiring facts (open to work, remote, US citizen); critique rated it a strength"
@@ -44,7 +50,10 @@
         "rule": "nested-cards",
         "value": "*",
         "files": [
-          "site/index.html"
+          "site/index.html",
+          "site/ja/index.html",
+          "site/ko/index.html",
+          "site/zh-tw/index.html"
         ],
         "createdAt": "2026-12-15T11:27:15.481Z",
         "reason": "The only match is the resume download menu, a popover that opens over the contact card; it is not a nested content card."

@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baseem Missaghi — ソフトウェア＆システムエンジニア</title>
+<meta name="description" content="Baseem Missaghi — リアルタイム、地理空間、IoT、クラウド、フルスタックのシステム開発に9年携わってきたソフトウェア＆システムエンジニア（ハワイ大学 応用研究所、Microsoft、Cyclebyte）。">
+<meta property="og:title" content="Baseem Missaghi — シニア ソフトウェア＆システムエンジニア">
+<meta property="og:description" content="ソフトウェア＆システムエンジニア：9年間、人とデータと現実世界をつないできました。リモートの仕事を募集中。米国籍。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://baseem.dev/ja/">
+<meta property="og:image" content="https://baseem.dev/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script><script>try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#fbfbfc;--ink:#0f1115;--soft:#6a6e78;--line:#e6e7ec;--blue:#2f5bff;--blue-soft:#eef1ff;--card:#fff;--green:#16a34a;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:16px/1.6 "Geist",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 70% 20%,transparent 15%,var(--bg) 70%);pointer-events:none;z-index:-1}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--blue);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative}
+.mono{font:500 12.5px "Geist Mono",monospace}
+.soft{color:var(--soft)}
+.blue{color:var(--blue)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(251,251,252,.82);backdrop-filter:blur(12px);border-color:var(--line)}
+nav{display:flex;align-items:center;gap:26px;height:72px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink);border-right-color:var(--blue);transition:transform .6s}
+.logo:hover i{transform:rotate(360deg)}
+.links{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--soft);align-items:center}
+.links a{position:relative;transition:color .2s}
+.links a:hover,.links a.cur{color:var(--ink)}
+.links a.cur::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--blue);border-radius:2px}
+.kbd{font:500 11.5px "Geist Mono";border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 8px;color:var(--soft);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.kbd:hover{border-color:var(--blue);color:var(--ink)}
+.burger{display:none;margin-left:auto;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:11px;width:16px;height:1.5px;background:var(--ink);content:"";transition:.3s}
+.burger span{top:19px}.burger span::before{left:0;top:-5px}.burger span::after{left:0;top:5px}
+.menu-open .burger span{background:transparent}.menu-open .burger span::before{top:0;transform:rotate(45deg)}.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+.mobile{display:none}
+@media(max-width:880px){.links,nav>.kbd{display:none}.burger{display:block;margin-left:10px}nav>.btn{margin-left:auto;min-height:40px}
+.menu-open .mobile{display:flex;flex-direction:column;gap:4px;padding:8px 0 20px}
+.mobile a{padding:12px 4px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;font-family:inherit;color:var(--ink)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px -12px rgba(15,17,21,.35)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.blu{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn .arr{transition:transform .2s}.btn:hover .arr{transform:translateX(3px)}
+nav .btn{min-height:38px;padding:0 14px;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* type */
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;color:var(--soft);margin-bottom:24px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.2);animation:ping 2s 3}
+@keyframes ping{50%{box-shadow:0 0 0 6px rgba(22,163,74,0)}}
+h1{font-size:clamp(38px,4.1vw,58px);line-height:1.02;letter-spacing:-.045em;margin:0 0 22px;font-weight:600}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--blue)}
+h1 em{display:block}
+h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;line-height:1.05;margin:0 0 14px;font-weight:600}
+h3{letter-spacing:-.02em}
+.lead{font-size:clamp(16px,1.3vw,18.5px);color:var(--soft);max-width:52ch;margin:0 0 32px}
+.eyebrow{color:var(--blue);margin-bottom:14px;display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--blue)}
+.sec{padding:clamp(64px,11vh,120px) 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head p{margin:0;max-width:46ch}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 40px -28px rgba(15,17,21,.2);padding:20px 22px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative}
+a.card:hover,.card:has(h3 a):hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 0 0 4px rgba(47,91,255,.08),0 24px 44px -24px rgba(47,91,255,.35)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.tag{display:inline-block;background:#f1f2f5;color:#4a4f5a;border-radius:5px;padding:1px 8px;font:500 11.5px "Geist Mono";margin:0 4px 4px 0}
+.tag.g{background:#ecfdf3;color:var(--green)}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px}
+.pill b{color:var(--blue);font-weight:500}
+
+/* code */
+.code{font:12.5px/1.7 "Geist Mono",monospace;background:#0f1115;color:#d7dbe6;border-radius:10px;padding:14px 16px;white-space:pre;overflow:auto;position:relative}
+.code .k{color:#8aa4ff}.code .s{color:#9fe3c3}.code .c{color:#9aa1af}.code .n{color:#f5b971}.code .p{color:#9fe3c3}
+.copy{position:absolute;top:8px;right:8px;font:500 11px "Geist Mono";background:#1d2129;color:#aeb4c2;border:1px solid #2b303a;border-radius:5px;padding:3px 8px;cursor:pointer;opacity:0;transition:opacity .2s}
+.code:hover .copy,.copy:focus{opacity:1}
+.copy.done{color:#9fe3c3}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:40px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+@media(max-width:760px){.foot{grid-template-columns:1fr 1fr}}
+.foot h5{margin:0 0 12px;font:500 12px "Geist Mono";color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.foot a{display:block;padding:10px 0;font-size:14.5px;line-height:1.5;color:var(--soft)}.foot a:hover{color:var(--ink)}
+.foot-b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:100;background:rgba(15,17,21,.35);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+.cmdk.open{display:flex}
+.cmdk-box{width:min(560px,92vw);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 40px 80px -30px rgba(15,17,21,.5);overflow:hidden}
+.cmdk input{width:100%;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:16px "Geist";outline:none}
+.cmdk ul{list-style:none;margin:0;padding:8px;max-height:340px;overflow:auto}
+.cmdk li a{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;font-size:14.5px}
+.cmdk li a span{color:var(--soft);font:500 12px "Geist Mono"}
+.cmdk li.sel a{background:var(--blue-soft);color:var(--blue)}
+.cmdk .empty{padding:12px;color:var(--soft);font-size:14.5px}
+.cmdk .hint{padding:10px 16px;border-top:1px solid var(--line);color:var(--soft);display:flex;gap:16px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font:500 13px "Geist Mono";opacity:0;transition:.3s;z-index:120;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media print{body{background:#fff}body::before,header,footer,.no-print,.cmdk{display:none!important}.card{box-shadow:none}.rv{opacity:1;transform:none}}
+.foot a.logo{display:flex}
+
+
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(30px,6vh,64px) 0 clamp(40px,7vh,80px)}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .inc{margin-top:36px;display:flex;gap:8px;flex-wrap:wrap}
+.stage{position:relative;aspect-ratio:1.15;width:100%}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rail{fill:none;stroke:#d5d8e1;stroke-width:1.5;stroke-dasharray:4 6}
+.trace{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.16,1,.3,1)}
+.stage{margin:0}
+.stage-ctl{position:absolute;right:0;top:-6px;z-index:2;font:500 12px "Geist Mono";border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:99px;padding:0 12px;min-height:32px;cursor:pointer}
+.stage-ctl:hover{color:var(--ink);border-color:#c9ccd6}
+.pn .h b span{color:var(--blue);font:500 11.5px "Geist Mono";margin-right:6px}
+.pn{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px -24px rgba(15,17,21,.25);padding:12px 14px;font-size:13.5px;transition:border-color .3s,box-shadow .3s,transform .4s}
+.pn.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,91,255,.12),0 24px 44px -22px rgba(47,91,255,.35);transform:translateY(-4px)}
+.pn .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--soft)}.pn .h b{color:var(--ink);font:600 13.5px "Geist"}
+.p0{left:0;top:4%;width:44%}.p1{right:0;top:20%;width:50%}.p2{left:20%;bottom:0;width:34%}.p3{right:2%;bottom:4%;width:36%;font-size:12.5px}
+.p0 p{margin:0;line-height:1.5}
+.ed{font:11.5px/1.65 "Geist Mono",monospace;background:#0f1115;color:#d7dbe6;border-radius:9px;padding:10px 12px;height:150px;overflow:hidden;white-space:pre}
+.ed .k{color:#8aa4ff}.ed .s{color:#9fe3c3}.ed .c{color:#9aa1af}
+.caret{display:inline-block;width:7px;height:14px;background:#8aa4ff;vertical-align:-2px;animation:bl 1s steps(1) 8}@keyframes bl{50%{opacity:0}}
+.term{font:11.5px/1.75 "Geist Mono";white-space:nowrap;overflow:hidden;background:#0f1115;color:#d7dbe6;border-radius:9px;padding:9px 10px;min-height:74px}
+.term .g{color:#9fe3c3}
+.kv{display:flex;justify-content:space-between;padding:3px 0;color:var(--soft)}.kv b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.meter{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width 1.2s}
+@media(max-width:700px){.stage{display:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+.about p{color:var(--soft);font-size:17px;margin:0 0 16px}
+.about p strong{color:var(--ink);font-weight:500}
+.win{border-radius:14px;overflow:hidden;border:1px solid #1d2129;box-shadow:0 30px 60px -30px rgba(15,17,21,.55);background:#0f1115}
+.win .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#161a21;border-bottom:1px solid #1d2129}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#2b303a}
+.win .bar span{margin-left:auto;color:#9aa1af;font:500 11.5px "Geist Mono"}
+.win .body{padding:16px 18px;font:13px/1.8 "Geist Mono";color:#d7dbe6;min-height:330px}
+.win .pr{color:#8aa4ff}.win .g{color:#9fe3c3}.win .y{color:#f5b971}.win .d{color:#9aa1af}
+
+/* featured */
+.feat{display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;padding:0}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+.feat .txt{padding:clamp(24px,4vw,44px)}
+.feat h3{font-size:clamp(24px,2.4vw,32px);margin:10px 0 12px;line-height:1.15}
+.feat .txt p{color:var(--soft);margin:0 0 22px}
+.feat .vis{background:linear-gradient(160deg,#eef1ff,#f8f9ff 60%);border-left:1px solid var(--line);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
+.bars i{flex:1;background:#d5dcff;border-radius:4px 4px 0 0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bars i.b{background:var(--blue)}
+.legend{display:flex;justify-content:space-between;color:var(--soft);margin-top:8px}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 12.5px "Geist Mono";border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer;color:var(--soft);transition:.2s}
+.chip:hover{color:var(--ink);border-color:#c9ccd6}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.proj{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.proj.hide{display:none}
+.proj .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.proj .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.proj h3{margin:0;font-size:19px}
+.proj .yr{color:var(--soft)}
+.proj p{margin:0 0 14px;color:var(--soft);font-size:14.5px;flex:1}
+.proj .ft{display:flex;justify-content:space-between;align-items:end;gap:10px}
+.proj .go{color:var(--blue);font:500 12.5px "Geist Mono";white-space:nowrap}
+.count{margin:0 0 16px;color:var(--soft)}
+
+/* experience */
+.xp{display:grid;grid-template-columns:240px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+.xp:last-of-type{border-bottom:1px solid var(--line)}
+@media(max-width:720px){.xp{grid-template-columns:1fr;gap:4px}}
+.xp .when{color:var(--soft)}
+.xp h3{margin:0 0 4px;font-size:20px}.xp h3 span{color:var(--soft);font-weight:400}
+.xp p{margin:0;color:var(--soft);max-width:70ch}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.skills{grid-template-columns:1fr 1fr}}@media(max-width:560px){.skills{grid-template-columns:1fr}}
+.skills h3{margin:0 0 14px;font:500 12px "Geist Mono";text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.sk{display:flex;justify-content:space-between;font-size:14.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.sk:last-child{border:0}
+.dots5{display:flex;gap:3px;align-items:center}.dots5 i{width:7px;height:7px;border-radius:2px;background:var(--line)}.dots5 i.f{background:var(--blue)}
+
+/* door */
+.door{padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:center}
+@media(max-width:700px){.door{grid-template-columns:1fr}}
+.door h3{font-size:24px;margin:0;line-height:1.15}
+.door p{margin:0;color:var(--soft);max-width:62ch}
+.door .go{grid-row:1/3;grid-column:2;color:var(--blue);font:500 13px "Geist Mono";white-space:nowrap}
+@media(max-width:700px){.door .go{grid-row:auto;grid-column:auto}}
+
+/* contact */
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(32px,6vw,72px);text-align:center;position:relative;overflow:hidden;box-shadow:0 40px 80px -50px rgba(47,91,255,.5)}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(47,91,255,.1),transparent 60%)}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(34px,4.6vw,60px);max-width:16ch;margin:0 auto 16px}
+.cta .lead{margin:0 auto 30px}
+.cta .row{justify-content:center}
+.email{font:500 clamp(16px,2vw,20px) "Geist Mono";color:var(--ink);border:1px dashed #c9ccd6;border-radius:10px;padding:12px 18px;display:inline-flex;gap:12px;align-items:center;cursor:pointer;background:var(--bg);margin-bottom:26px;transition:.2s}
+.email:hover{border-color:var(--blue);color:var(--blue)}
+.email small{font-size:11.5px;color:var(--soft)}
+.facts{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--soft)}
+.facts span::before{content:"✓ ";color:var(--green)}
+@media(pointer:coarse){.kbd-only{display:none!important}}
+
+
+.flowv{display:flex;flex-direction:column;gap:10px}
+.legacy{display:flex;gap:6px;flex-wrap:wrap}
+.legacy span{border:1px dashed #c9ccd6;border-radius:6px;padding:4px 10px;font:500 12px "Geist Mono";color:var(--soft);background:var(--card)}
+.arrowd{text-align:center;color:var(--blue);font:500 12px "Geist Mono"}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.svc span{border:1px solid #d5dcff;background:var(--card);color:var(--blue);border-radius:6px;padding:6px 8px;font:500 11.5px "Geist Mono";text-align:center}
+.press{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.press .card span{color:var(--soft);font:500 12px "Geist Mono"}
+.press .card b{display:block;margin:6px 0 4px;font-size:16.5px;letter-spacing:-.01em}
+.press .card small{color:var(--blue);font:500 12px "Geist Mono"}
+.sk-tags{display:flex;flex-wrap:wrap;gap:4px}
+
+
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+@media(max-width:420px){.lgrid{grid-template-columns:1fr}}
+.live{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.live:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 0 0 4px rgba(47,91,255,.08),0 24px 44px -24px rgba(47,91,255,.35)}
+.lshot{display:block;position:relative;z-index:0;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#f3f5fb}
+.lshot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.live:hover .lshot img{transform:scale(1.03)}
+.live .in{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.live .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.live h3{margin:0;font-size:19px}.live .yr{color:var(--soft)}
+.live p{margin:0 0 14px;color:var(--soft);font-size:14.5px;flex:1}
+.live .ft{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.live .acts{display:flex;gap:10px;align-items:center}
+.live .go{color:var(--blue);font:500 12.5px "Geist Mono";white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.store{font:500 11.5px "Geist Mono";border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;padding:0 10px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}
+.store.off{background:var(--card);color:var(--soft);border-color:var(--line)}
+.live h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+.live .acts a{position:relative;z-index:1}
+.live h3 a:focus-visible{outline:none}.live:has(h3 a:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+
+
+.shell{display:grid;grid-template-columns:400px minmax(0,1fr);max-width:1400px;margin:0 auto}
+@media(max-width:1040px){.shell{grid-template-columns:1fr}}
+/* personal track */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-right:1px solid var(--line);background:rgba(251,251,252,.94);backdrop-filter:blur(8px)}
+@media(max-width:1040px){.side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
+.side .scroll{flex:1;overflow:auto;padding:24px 28px 18px clamp(16px,3vw,36px);display:flex;flex-direction:column;gap:16px;scrollbar-width:thin}
+.side .foot2{padding:14px 28px 18px clamp(16px,3vw,36px);border-top:1px solid var(--line);display:flex;gap:10px}
+.side .foot2 .btn{flex:1;justify-content:center;min-height:42px;padding:0 12px;font-size:14px}
+.side .logo{font-size:16px}
+.me{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
+.me img{width:84px;height:84px;border-radius:18px;object-fit:cover;border:1px solid var(--line)}
+.me h1{font-size:25px;letter-spacing:-.03em;margin:0;line-height:1.1}
+.me .role{color:var(--soft);font-size:14.5px;line-height:1.35;margin-top:2px}
+.tagline{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.tagline span{display:block}.tagline span:nth-child(2){color:var(--blue)}.tagline span:nth-child(3){color:var(--soft)}
+.side .status{align-self:flex-start}
+[role=tablist]{display:grid;grid-template-columns:repeat(3,1fr);background:#eef0f4;border-radius:10px;padding:3px;gap:3px}
+[role=tab]{font:500 13.5px "Geist";border:0;background:transparent;border-radius:8px;min-height:36px;cursor:pointer;color:var(--soft)}
+[role=tab][aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(15,17,21,.12)}
+[role=tabpanel]{display:flex;flex-direction:column;gap:14px}
+[role=tabpanel][hidden]{display:none}
+.side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:14px}
+.side dt{font:500 12px "Geist Mono";color:var(--soft);padding-top:2px}.side dd{margin:0}
+.side p.note{margin:0;color:var(--soft);font-size:14.5px;line-height:1.55}
+.side p.note strong{color:var(--ink);font-weight:500}
+.fhead{font:500 12px "Geist Mono";color:var(--soft);margin:0 0 8px}
+.side .frow .fl{width:24px;height:18px}
+/* globe */
+.gwrap{position:relative}
+.globe{width:100%;height:auto;touch-action:none;cursor:grab;display:block}
+.globe:active{cursor:grabbing}
+.globe .grat{fill:none;stroke:#dfe4f7;stroke-width:.6}
+.globe .land path{fill:#dfe2ea;stroke:#fff;stroke-width:.5}
+.globe .land path.vs{fill:#c2cfff}.globe .land path.lv{fill:#7f9bff}
+.globe .mk{cursor:pointer;outline:none}
+.globe .mk circle{fill:#fff;stroke:var(--blue);stroke-width:2}
+.globe .mk.lv circle{fill:var(--blue);stroke:#fff;stroke-width:2.5}
+.globe .mk.on circle,.globe .mk:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.globe .lbl{font:600 15px "Geist";fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.gcap{margin:0;font:500 12.5px "Geist Mono";color:var(--soft);min-height:20px}
+.gcap b{color:var(--ink);font-weight:600}
+.gback{font:500 12px "Geist Mono";border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;min-height:32px;cursor:pointer;color:var(--soft);align-self:flex-start}
+.lived{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.lived li{display:flex;gap:10px;align-items:center}.lived small{color:var(--soft)}
+/* life */
+.lphoto{margin:0;position:relative}
+.lphoto img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.lphoto figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:99px;padding:3px 10px;font:500 11.5px "Geist Mono"}
+.lrow{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px}
+.lrow .art{color:var(--blue);background:var(--blue-soft);border-radius:8px;padding:8px;display:grid;place-items:center}
+.lrow .bike{width:100%}
+.lrow b{display:block;font-size:15px}.lrow span{color:var(--soft);font-size:13.5px;line-height:1.4}
+/* coding track */
+.main{padding:0 clamp(16px,4vw,56px)}
+.heroG{padding-top:clamp(40px,9vh,96px)}
+.heroG h2{font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;line-height:1.02;margin:0 0 20px}
+.heroG h2 em{display:block}
+.heroG .lead{max-width:60ch}
+.heroG .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:1200px){.path{grid-template-columns:1fr}}
+.path p{color:var(--soft);font-size:17px;margin:0 0 16px;max-width:60ch}.path p strong{color:var(--ink);font-weight:500}
+.howG .stage{max-width:720px;margin:0 auto}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.skills{grid-template-columns:1fr}}
+.skills h3{margin:0 0 12px;font:500 12px "Geist Mono";text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+
+
+.side .me .role{margin:2px 0 0}
+.frow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;max-width:340px}
+.frow .fl{width:100%;height:auto;aspect-ratio:4/3}
+.frow .fl,.lived .fl{border-radius:3px;box-shadow:0 0 0 1px rgba(15,17,21,.08)}.lived .fl{width:24px;height:18px}
+.main .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.proj .yr{white-space:nowrap}.proj h3{line-height:1.25}.proj .top{align-items:baseline}
+.stack{list-style:none;padding:0}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:20px;height:60px;margin:0 calc(-1*clamp(16px,4vw,56px));padding:0 clamp(16px,4vw,56px);background:rgba(251,251,252,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .links{display:flex;gap:22px;flex:1;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.topbar .links a{flex:none;font-size:14.5px;color:var(--soft);padding:8px 0;position:relative}
+.topbar .links a:hover,.topbar .links a.cur{color:var(--ink)}
+.topbar .links a.cur::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--blue);border-radius:2px}
+@media(max-width:880px){.topbar .links{display:flex}}
+@media(max-width:700px){.topbar .kbd{display:none}.topbar{gap:0}.topbar .links{gap:18px}}
+.howG .stage{max-width:760px;margin:0 auto}
+@media(max-width:700px){.howG{display:none}}
+.proj .acts{display:flex;gap:12px;flex-wrap:wrap}
+.cta .ava{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 12px 30px -12px rgba(15,17,21,.35)}
+.shell+footer{border-top:1px solid var(--line)}
+@media(max-width:1040px){.side .scroll{overflow:visible}.side .foot2{border-top:0;padding-top:0}}
+.proj .top .yr,.live .top .yr{flex:none}.proj .top h3{min-width:0}.live .top{flex-wrap:wrap;row-gap:2px}
+
+.globe{touch-action:pan-y}
+.mtabs h2 em{font-style:normal;color:var(--blue)}
+@media(max-width:1040px){
+.side .scroll{padding-bottom:6px}
+.side .me{grid-template-columns:64px 1fr}.side .me img{width:64px;height:64px}
+.side .tagline{font-size:17px}
+.side .tagline span{display:inline}.side .tagline span+span::before{content:" "}
+.mtabs .abouttabs{max-width:560px}
+.mtabs .globe{max-width:280px;margin:0 auto}
+.mtabs [role=tablist]{max-width:420px}
+}
+@media(max-width:700px){.topbar{gap:10px}.topbar .links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:16px}.themes button{padding-left:8px;padding-right:8px}}
+
+[role=tab]{color:#555a65}
+.lphoto img{height:auto;aspect-ratio:auto}
+.aishud .rec{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+.aishud .rec>p{margin:0 0 12px}
+.aishud ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.aishud ol li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.aishud ol li:first-child{border-top:0}
+.aishud ol li small{display:block;margin-top:3px;font:500 12px "Geist Mono"}.aishud ol li small a{color:var(--blue);margin-right:10px}
+.aishud ol li .yr{color:var(--blue);padding-top:2px}
+.fgrid{margin-top:16px}
+.did{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}.did li{font-size:14.5px;line-height:1.5;color:var(--soft);padding-left:16px;position:relative}.did li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--blue)}.did b{color:var(--ink);font-weight:600}
+.fgrid .ft{flex-direction:column;align-items:flex-start}.fgrid .acts{display:flex;gap:16px;flex-wrap:wrap}
+.main .press{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.main .press{grid-template-columns:1fr}}
+.gcap{display:flex;align-items:center;gap:8px}.gcap .fl{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(15,17,21,.08)}
+.studio{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.studio .lshot{border-bottom:0;border-right:1px solid var(--line);aspect-ratio:auto;height:100%}
+.studio h3{font-size:24px}
+@media(max-width:900px){.studio{grid-template-columns:1fr}.studio .lshot{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;font:500 13px "Geist Mono"}.skip:focus{top:12px}
+
+.journey .sec-head h2 em,.build h2 em{font-style:normal;color:var(--blue)}
+.jctl{display:grid;gap:12px;margin:0 0 28px}
+.jctl>p.mono{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.jchips{display:flex;flex-wrap:wrap;gap:8px}
+.jnote{margin:0;max-width:68ch;padding:12px 16px;border:1px solid color-mix(in srgb,var(--blue) 30%,transparent);background:var(--blue-soft);border-radius:10px;color:var(--ink);font-size:15px;line-height:1.55}
+.jlegend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--soft)}
+.jlegend li{display:flex;align-items:center;gap:6px}
+.jt{display:inline-flex;align-items:center;font:500 12px/1 "Geist Mono",ui-monospace,monospace;padding:5px 8px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.jt.c{background:var(--ink);color:var(--bg)}
+.jt.w{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+.jt.e{background:transparent;color:var(--soft);border:1px dashed color-mix(in srgb,var(--soft) 70%,transparent)}
+.jt.p{background:transparent;color:var(--soft);border-color:var(--line)}
+.jlist{list-style:none;margin:0;padding:0;position:relative}
+.jlist::before{content:"";position:absolute;left:83px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.jch{display:grid;grid-template-columns:72px 1fr;gap:28px;position:relative;padding-bottom:22px;transition:opacity .3s}
+.jch::before{content:"";position:absolute;left:78px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:background .3s,border-color .3s,transform .3s}
+.jch.seen::before{border-color:var(--blue);background:var(--blue)}
+.jch.big::before{width:16px;height:16px;left:76px;top:4px}
+.jy{font-size:13px;color:var(--soft);text-align:right;padding-top:3px;white-space:nowrap}
+.jcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;max-width:760px}
+.jch.big .jcard{border-color:color-mix(in srgb,var(--blue) 35%,var(--line));box-shadow:0 18px 40px -28px color-mix(in srgb,var(--blue) 60%,transparent)}
+.jk{margin:0 0 6px;font-size:12px;color:var(--blue)}
+.jcard h3{margin:0 0 10px;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.jcard>p{margin:0 0 10px;color:var(--ink);opacity:.86;line-height:1.6;max-width:66ch}
+.jw{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;margin:14px 0 12px!important;padding:10px 0 0;border-top:1px dashed var(--line);font-size:14px;opacity:1!important}
+.jw .mono{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#15803d}
+:root:is([data-theme=dark],[data-theme=node]) .jw .mono{color:var(--green)}
+.jtags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.jgo{display:inline-block;margin-top:12px;font-size:14px}
+.japps{list-style:none;margin:6px 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.japps li{border-top:1px solid var(--line);padding:10px 0;display:grid;align-content:start;gap:4px;font-size:14px}
+.japps span:last-child{color:var(--soft);line-height:1.45}
+.japps .mono{font-size:11px}
+.jlist.filtered .jch:not(.on){opacity:.32}
+.jlist.filtered .jch.on .jcard{border-color:var(--blue)}
+.jlist.filtered .jch.on::before{background:var(--blue);border-color:var(--blue);transform:scale(1.25)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){
+.jlist::before{left:5px}
+.jch{grid-template-columns:1fr;gap:6px;padding-left:24px}
+.jch::before{left:0}.jch.big::before{left:-2px}
+.jy{text-align:left}
+.jcard{padding:16px}
+.japps{grid-template-columns:1fr}
+.jchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*clamp(16px,4vw,56px));padding-right:16px}
+.jchips .chip{flex:none}
+}
+@media(prefers-reduced-motion:reduce){.jch,.jch::before{transition:none}}
+.build .pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.build .pgrid li{padding:20px 22px}
+.build .pgrid h3{margin:6px 0 8px;font-size:18px;letter-spacing:-.02em}
+.build .pgrid p{margin:0;color:var(--soft);line-height:1.55}
+.tiers{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}
+.tiers .card h3{margin:0 0 6px}
+.tiers .card>p{margin:0 0 12px;font-size:14px}
+.tiers .tier-e .tag{background:transparent;border:1px dashed var(--line)}
+
+/* ---- themes: light (default), dark, node ---- */
+:root[data-theme=dark]{--bg:#0e1014;--ink:#e8eaef;--soft:#a3a9b6;--line:#262a33;--blue:#86a2ff;--blue-soft:#18203a;--card:#151920;--green:#4ade80;color-scheme:dark}
+:root[data-theme=node]{--bg:#0a0e0b;--ink:#e2efe0;--soft:#9db29a;--line:#1e2a20;--blue:#6cc04a;--blue-soft:#132116;--card:#0f1611;--green:#6cc04a;color-scheme:dark}
+:root:is([data-theme=dark],[data-theme=node]) .side{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+:root:is([data-theme=dark],[data-theme=node]) .topbar,:root:is([data-theme=dark],[data-theme=node]) header.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+:root:is([data-theme=dark],[data-theme=node]) [role=tablist]{background:var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) [role=tab]{color:var(--soft)}
+:root:is([data-theme=dark],[data-theme=node]) [role=tab][aria-selected=true]{background:var(--card);color:var(--ink)}
+:root:is([data-theme=dark],[data-theme=node]) .tag{background:var(--line);color:var(--ink)}
+:root:is([data-theme=dark],[data-theme=node]) .tag.g{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+:root:is([data-theme=dark],[data-theme=node]) :is(.btn.pri,.btn.blu,.chip[aria-pressed=true],.store:not(.off),.toast,.skip,.toggle button.on){color:var(--bg)}
+:root:is([data-theme=dark],[data-theme=node]) :is(.feat .vis,.lshot,.avail,.pdf,.pdf .doc){background:var(--blue-soft)}
+:root:is([data-theme=dark],[data-theme=node]) .lphoto figcaption{background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink)}
+:root:is([data-theme=dark],[data-theme=node]) .cta .ava{border-color:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) .cmdk input{background:transparent;color:var(--ink)}
+:root:is([data-theme=dark],[data-theme=node]) :is(.svc span,.legacy span,.bars i){border-color:var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) :is(.win,.code){box-shadow:0 0 0 1px var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) .globe>circle:first-of-type{fill:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) .globe>circle:last-of-type{stroke:var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .grat{stroke:var(--line)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .land path{fill:#2a303b;stroke:var(--bg)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .land path.vs{fill:color-mix(in srgb,var(--blue) 45%,#2a303b)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .mk circle{fill:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .mk.lv circle{stroke:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) .globe .lbl{stroke:var(--bg)}
+:root:is([data-theme=dark],[data-theme=node]) .stage :is(.pn,.panel,.card){background:var(--card)}
+:root:is([data-theme=dark],[data-theme=node]) img.fl{filter:saturate(.9)}
+/* node: the code-first theme */
+:root[data-theme=node] body{font-family:"Geist Mono",ui-monospace,monospace;font-size:15px;background-size:24px 24px}
+:root[data-theme=node] :is(h1,h2,h3,h4,.tagline,.lead,.btn,.me .name){font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:-.03em}
+:root[data-theme=node] .heroG h2{font-size:clamp(30px,3.8vw,54px)}
+:root[data-theme=node] .heroG h2::before{content:"> ";color:var(--blue)}
+:root[data-theme=node] :is(.sec-head h2,.path h2,.cta h2)::before{content:"// ";color:var(--soft);font-weight:400}
+:root[data-theme=node] .tagline span::before{content:"// ";color:var(--soft)}
+:root[data-theme=node] :is(.card,.btn,.chip,.kbd,.status,.win,.code,[role=tablist],[role=tab],.lphoto img,.me img){border-radius:6px}
+:root[data-theme=node] .tag{color:var(--green);background:transparent;border:1px solid var(--line)}
+:root[data-theme=node] .tag::before,:root[data-theme=node] .tag::after{content:"'";color:var(--soft)}
+:root[data-theme=node] .btn.pri::before{content:"$ ";opacity:.7}
+:root[data-theme=node] .topbar .links a::before{content:"./";color:var(--soft)}
+:root[data-theme=node] .proj h3::before{content:"fn ";color:var(--blue);font-weight:400}
+.nodecode{display:none}
+:root[data-theme=node] .nodecode{display:block;margin:28px 0 26px;max-width:640px}
+/* theme switcher + shortcuts */
+.themes{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.themes button{font:500 12px "Geist Mono",monospace;border:0;background:transparent;color:var(--soft);border-radius:6px;min-height:30px;min-width:34px;padding:0 8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.themes button[aria-checked=true]{background:var(--blue-soft);color:var(--ink)}
+.themes button:hover{color:var(--ink)}
+@media(max-width:1100px){.themes .tl{display:none}}
+.topbar .themes{flex:none}
+.keys{width:min(520px,92vw)}
+.keys h2{font-size:18px;margin:0;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.keys h2 button{font:500 12px "Geist Mono";border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:6px;min-height:32px;padding:0 10px;cursor:pointer}
+.keys dl{margin:0;padding:10px 20px 18px;display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14.5px;max-height:60vh;overflow:auto}
+.keys dt{white-space:nowrap}.keys dd{margin:0;color:var(--soft)}
+.keys kbd{font:500 12px "Geist Mono";border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;background:var(--bg);color:var(--ink)}
+:root[data-theme=node] .side .tagline span{display:block}
+:root:is([data-theme=dark],[data-theme=node]) .pdf .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* phones and tablets: bigger tap targets, no keyboard-only hints */
+@media(pointer:coarse){.kbd-only,footer [data-cmdk],footer [data-keys]{display:none!important}}
+@media(max-width:700px),(pointer:coarse){
+.themes button{min-width:40px;min-height:36px}
+.copy{min-height:32px;padding-left:10px;padding-right:10px}
+a.go{display:inline-block;padding:8px 0}
+.more,.crumb a{display:inline-block;padding-top:8px!important;padding-bottom:8px!important}
+.contact.mono a{min-height:36px;display:inline-flex;align-items:center}
+}
+@media(max-width:700px){.stack .tag,.tags .tag,.tag{font-size:12px!important}}
+
+/* resume download dropdown */
+.dl{position:relative;display:inline-block}
+.dl>summary{list-style:none;cursor:pointer;user-select:none}
+.dl>summary::-webkit-details-marker{display:none}
+.dl .car{display:inline-block;margin-left:2px;font-size:.8em;transition:transform .2s}
+.dl[open] .car{transform:rotate(180deg)}
+.dlm{position:absolute;left:0;top:calc(100% + 6px);z-index:60;width:max-content;min-width:230px;max-width:calc(100vw - 24px);display:grid;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(15,17,21,.35)}
+.dl.up .dlm{top:auto;bottom:calc(100% + 6px)}
+.dl.r .dlm{left:auto;right:0}
+.dlm a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 12px;border-radius:8px;color:var(--ink);font-size:14.5px;font-weight:500;text-align:left;white-space:nowrap}
+.dlm a small{font:500 11.5px "Geist Mono",ui-monospace,monospace;color:var(--soft)}
+.dlm a:hover,.dlm a:focus-visible{background:var(--blue-soft);outline:none}
+.dlm a:nth-child(2){border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;margin-bottom:4px;padding-bottom:12px}
+@media(max-width:700px){.dlm a{min-height:44px;align-items:center}}
+@media(prefers-reduced-motion:reduce){.dl .car{transition:none}}
+
+</style>
+
+
+
+
+<!--i18n-alt--><link rel="alternate" hreflang="en" href="https://baseem.dev/"><link rel="alternate" hreflang="ja" href="https://baseem.dev/ja/"><link rel="alternate" hreflang="ko" href="https://baseem.dev/ko/"><link rel="alternate" hreflang="zh-Hant-TW" href="https://baseem.dev/zh-tw/"><link rel="alternate" hreflang="x-default" href="https://baseem.dev/"><!--/i18n-alt-->
+<style>:root body{font-family:"Geist","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif}:is(p,li,h1,h2,h3,dd,figcaption,small,b){word-break:auto-phrase;line-break:strict}:is(h1,h2,h3){letter-spacing:-.01em!important}</style>
+<style id="i18n-css">
+.langs{margin-left:2px}
+.langs>summary{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 12.5px "Geist Mono",ui-monospace,monospace;white-space:nowrap}
+.langs>summary:hover{border-color:var(--soft)}
+.langs .dlm{min-width:190px}
+.langs .dlm a[aria-current]{background:var(--blue-soft);color:var(--blue)}
+.langs .dlm a:nth-child(2){border-bottom:0;border-radius:8px;margin-bottom:0;padding-bottom:10px}
+@media(max-width:700px){.langs>summary{min-height:36px;padding:0 8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<div class="shell">
+<aside class="side" aria-label="Baseemについて">
+<div class="scroll">
+<a class="logo" href="index.html"><i></i>baseem.dev</a>
+<div class="me"><img src="../img/me.jpg" alt="バンタヤン島で笑顔のBaseem Missaghi" width="84" height="84"><div><h1>Baseem Missaghi</h1><p class="role">シニア ソフトウェア&amp;システムエンジニア</p></div></div>
+<p class="tagline"><span>南アフリカで育ち、</span><span>ハワイで経験を積み、</span><span>いまはセブが拠点。</span></p>
+<span class="status mono"><i></i>リモートの仕事を募集中 · 米国籍</span>
+<div class="abouttabs" id="abouttabs">
+<div role="tablist" aria-label="自己紹介"><button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">私</button><button role="tab" type="button" id="t2" aria-controls="p2" aria-selected="true">世界</button><button role="tab" type="button" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">暮らし</button></div>
+
+<div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0" hidden="">
+<dl><dt>拠点</dt><dd>フィリピン・セブ · UTC+8</dd><dt>時間帯</dt><dd>米国の勤務時間と重なります</dd><dt>家族</dt><dd>既婚、子ども2人、トイプードルのモチ</dd><dt>仕事</dt><dd>経験9年 · UH ARL、Microsoft、Cyclebyte</dd></dl>
+<p class="note">ハワイで過ごした9年間は、さまざまな文化が本当に入り混じる環境で、多様性が自分の一部になりました。フィリピンに来たのは、この国の人と文化が大好きになったから。ここで結婚し、そのまま暮らしています。</p>
+<div><p class="fhead">24の国と地域</p><ul class="frow" aria-label="私が暮らした、または訪れた24の国と地域の旗"><li title="南アフリカ"><img class="fl" src="../img/flags/za.png" alt="南アフリカ" data-c="za" width="24" height="18"></li><li title="ボツワナ"><img class="fl" src="../img/flags/bw.png" alt="ボツワナ" data-c="bw" width="24" height="18"></li><li title="エスワティニ（スワジランド）"><img class="fl" src="../img/flags/sz.png" alt="エスワティニ（スワジランド）" data-c="sz" width="24" height="18"></li><li title="ケニア"><img class="fl" src="../img/flags/ke.png" alt="ケニア" data-c="ke" width="24" height="18"></li><li title="ウガンダ"><img class="fl" src="../img/flags/ug.png" alt="ウガンダ" data-c="ug" width="24" height="18"></li><li title="エチオピア"><img class="fl" src="../img/flags/et.png" alt="エチオピア" data-c="et" width="24" height="18"></li><li title="スペイン"><img class="fl" src="../img/flags/es.png" alt="スペイン" data-c="es" width="24" height="18"></li><li title="イタリア"><img class="fl" src="../img/flags/it.png" alt="イタリア" data-c="it" width="24" height="18"></li><li title="イギリス"><img class="fl" src="../img/flags/gb.png" alt="イギリス" data-c="gb" width="24" height="18"></li><li title="ドイツ"><img class="fl" src="../img/flags/de.png" alt="ドイツ" data-c="de" width="24" height="18"></li><li title="アメリカ合衆国"><img class="fl" src="../img/flags/us.png" alt="アメリカ合衆国" data-c="us" width="24" height="18"></li><li title="カナダ"><img class="fl" src="../img/flags/ca.png" alt="カナダ" data-c="ca" width="24" height="18"></li><li title="バハマ"><img class="fl" src="../img/flags/bs.png" alt="バハマ" data-c="bs" width="24" height="18"></li><li title="中国"><img class="fl" src="../img/flags/cn.png" alt="中国" data-c="cn" width="24" height="18"></li><li title="香港"><img class="fl" src="../img/flags/hk.png" alt="香港" data-c="hk" width="24" height="18"></li><li title="マカオ"><img class="fl" src="../img/flags/mo.png" alt="マカオ" data-c="mo" width="24" height="18"></li><li title="台湾"><img class="fl" src="../img/flags/tw.png" alt="台湾" data-c="tw" width="24" height="18"></li><li title="日本"><img class="fl" src="../img/flags/jp.png" alt="日本" data-c="jp" width="24" height="18"></li><li title="韓国"><img class="fl" src="../img/flags/kr.png" alt="韓国" data-c="kr" width="24" height="18"></li><li title="フィリピン"><img class="fl" src="../img/flags/ph.png" alt="フィリピン" data-c="ph" width="24" height="18"></li><li title="ベトナム"><img class="fl" src="../img/flags/vn.png" alt="ベトナム" data-c="vn" width="24" height="18"></li><li title="タイ"><img class="fl" src="../img/flags/th.png" alt="タイ" data-c="th" width="24" height="18"></li><li title="インドネシア"><img class="fl" src="../img/flags/id.png" alt="インドネシア" data-c="id" width="24" height="18"></li><li title="シンガポール"><img class="fl" src="../img/flags/sg.png" alt="シンガポール" data-c="sg" width="24" height="18"></li></ul></div>
+</div>
+
+<div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
+<div class="gwrap"><svg class="globe" viewBox="0 0 500 500" role="group" aria-label="アジアを中心にした地球儀。私が訪れた国と地域を示しています。ドラッグで回転でき、各点はボタンになっています。"><defs><radialGradient id="sea" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#eef1ff"></stop></radialGradient></defs><circle cx="250" cy="250" r="236" fill="url(#sea)"></circle><path class="grat"></path><g class="land"></g><g class="mks"></g><circle cx="250" cy="250" r="236" fill="none" stroke="#d5dcff"></circle></svg></div>
+<p class="gcap" aria-live="polite">点をタップしてください。ドラッグするとアフリカと米国が見えます。</p>
+<button class="gback" type="button">↺ アジアに戻る</button>
+<p class="note">アフリカで育ち、米国でキャリアを築き、いまはアジアで暮らしています。これだけ多くの土地で実際に過ごした経験が、どこにいるユーザーやチームでも理解する助けになっています。</p>
+<ul class="lived"><li><img class="fl" src="../img/flags/za.png" alt="" data-c="za" width="24" height="18"><span><b>南アフリカ</b> <small>· 育った国</small></span></li><li><img class="fl" src="../img/flags/us.png" alt="" data-c="us" width="24" height="18"><span><b>アメリカ合衆国</b> <small>· ミネソタとハワイ</small></span></li><li><img class="fl" src="../img/flags/cn.png" alt="" data-c="cn" width="24" height="18"><span><b>中国</b> <small>· 英語を教えた国</small></span></li><li><img class="fl" src="../img/flags/ph.png" alt="" data-c="ph" width="24" height="18"><span><b>フィリピン</b> <small>· いまの住まい · セブ</small></span></li></ul>
+</div>
+
+<div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden="">
+<figure class="lphoto"><img src="../img/mochi.jpg" alt="バイクに乗るBaseem。リュックからトイプードルのモチが顔をのぞかせている" width="800" height="676" loading="lazy"><figcaption>モチも一緒に · バンタヤン</figcaption></figure>
+<div class="lrow"><div class="art"><svg class="bike" viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="52" cy="96" r="36"></circle><circle cx="188" cy="96" r="36"></circle><path d="M52 96 96 50h68M96 50l34 46H52M130 96l40-62M164 50l24 46M86 36h22M160 26h22"></path></g><circle cx="130" cy="96" r="7" fill="currentColor"></circle></svg></div><div><b>ロードバイク</b><span>Cyclebyteという名前は、私の2つの情熱、サイクリングとコーディングから付けました。</span></div></div>
+<figure class="lphoto"><img src="../img/bantayan.jpg" alt="バンタヤン島の木の下で笑顔のBaseem。背景にはラグーンとヤシの木" width="800" height="600" loading="lazy"><figcaption>週末 · バンタヤン島</figcaption></figure>
+<p class="note">週末は子どもたちと島を探検して、できるときはいつでも泳ぎます。</p>
+</div>
+</div>
+</div>
+<div class="foot2"><a class="btn pri" href="resume.html">履歴書</a><a class="btn blu" href="#contact">お問い合わせ</a></div>
+</aside>
+<main class="main" id="main">
+<div class="topbar"><nav class="links" aria-label="セクション"><a href="#journey">歩み</a><a href="#work">仕事</a><a href="#field">現場</a><a href="#exp">経歴</a><a href="#side">アプリ</a><a href="#contact">連絡先</a></nav><div class="themes" role="radiogroup" aria-label="テーマ"><button type="button" role="radio" data-t="light" aria-checked="true" aria-label="ライトテーマ" title="ライトテーマ">☀︎<span class="tl">ライト</span></button><button type="button" role="radio" data-t="dark" aria-checked="false" aria-label="ダークテーマ" title="ダークテーマ">☾<span class="tl">ダーク</span></button><button type="button" role="radio" data-t="node" aria-checked="false" aria-label="Node.jsテーマ" title="Node.jsテーマ">⬢<span class="tl">Node</span></button></div><details class="dl langs" data-i18n-skip><summary aria-label="Language: 日本語"><span aria-hidden="true">文A</span> 日本語 <span class="car" aria-hidden="true">▾</span></summary><div class="dlm"><a href="../index.html" hreflang="en" lang="en"><span>English</span><small>EN</small></a><a href="../ja/index.html" hreflang="ja" lang="ja" aria-current="true"><span>日本語</span><small>JA</small></a><a href="../ko/index.html" hreflang="ko" lang="ko"><span>한국어</span><small>KO</small></a><a href="../zh-tw/index.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW"><span>繁體中文</span><small>繁中</small></a></div></details><button class="kbd kbd-only" type="button" data-cmdk="" aria-label="サイト内を検索"><span>検索</span><span data-kbd="">Ctrl K</span></button></div>
+<section class="heroG" id="top">
+<h2>変わらないのは好奇心。<em>表現の手段はテクノロジー。</em></h2>
+<p class="lead">私はソフトウェア＆システムエンジニアです。9年間、人とデータと現実世界をつなぐソフトウェアを作ってきました。リアルタイムの地図やダッシュボード、IoTやウェアラブルのテレメトリ、ドローン、拡張現実（AR）、クラウドプラットフォーム、そして人々が毎日使うアプリです。ハワイ大学 応用研究所、Microsoft、そして自分のスタジオであるCyclebyteで取り組んできました。現在、レベルを問わず、正社員または契約でのリモートのエンジニア職を探しています。</p>
+<pre class="code nodecode" aria-label="Node.jsモジュールとして書いた私のプロフィール"><span class="c">// baseem.js</span>
+module.exports = {
+  name: <span class="s">'Baseem Missaghi'</span>,
+  role: <span class="s">'software &amp; systems engineer'</span>,
+  years: <span class="n">9</span>,
+  stack: [<span class="s">'Node.js'</span>, <span class="s">'React'</span>, <span class="s">'PostgreSQL'</span>, <span class="s">'Kubernetes'</span>, <span class="s">'Azure'</span>],
+  curious: <span class="n">true</span>,
+  field: [<span class="s">'LoRa'</span>, <span class="s">'MQTT'</span>, <span class="s">'AR'</span>, <span class="s">'drones'</span>],
+  based: <span class="s">'Cebu, PH (UTC+8)'</span>,
+  openTo: <span class="s">'remote roles, full-time or contract'</span>,
+};</pre>
+<div class="row"><a class="btn pri" href="#work">実績を見る <span class="arr">→</span></a><details class="dl"><summary class="btn">↓ 履歴書PDF <span class="car" aria-hidden="true">▾</span></summary><div class="dlm"><a href="../Baseem_Missaghi_Resume.pdf" download="" hreflang="en"><span lang="en">English</span><small>完全版 · 2ページ</small></a><a href="../Baseem_Missaghi_Resume_1page.pdf" download="" hreflang="en"><span lang="en">English</span><small>1ページ</small></a><a href="../Baseem_Missaghi_Resume_JA.pdf" download="" hreflang="ja"><span lang="ja">日本語</span><small>日本語版</small></a><a href="../Baseem_Missaghi_Resume_KO.pdf" download="" hreflang="ko"><span lang="ko">한국어</span><small>韓国語版</small></a><a href="../Baseem_Missaghi_Resume_ZH-TW.pdf" download="" hreflang="zh-Hant-TW"><span lang="zh-Hant-TW">繁體中文</span><small>台湾</small></a></div></details></div>
+<ul class="stack" aria-label="主な技術スタック"><li class="tag">Node.js</li><li class="tag">React</li><li class="tag">PostgreSQL</li><li class="tag">Kubernetes</li><li class="tag">Azure</li><li class="tag">Docker Swarm</li><li class="tag">Ansible</li><li class="tag">bash</li><li class="tag">LoRa · MQTT</li></ul>
+</section>
+
+<section class="sec journey" id="journey" aria-labelledby="journey-h">
+<div class="sec-head rv"><div><h2 id="journey-h">作り、学び、<em>探求してきた10年。</em></h2></div><p class="soft">技術は変わっても、私の好奇心は変わりません。それぞれの興味がどう実際の仕事につながり、いまどこに生きているのかを紹介します。</p></div>
+<div class="jctl rv">
+<p class="mono soft" id="jthreads-l">テーマでたどる</p>
+<div class="jchips" role="group" aria-labelledby="jthreads-l"><button type="button" class="chip" aria-pressed="true" data-th="">すべて</button><button type="button" class="chip" aria-pressed="false" data-th="physical">現実世界</button><button type="button" class="chip" aria-pressed="false" data-th="geo">地図・地理空間</button><button type="button" class="chip" aria-pressed="false" data-th="ar">AR・空間コンピューティング</button><button type="button" class="chip" aria-pressed="false" data-th="ai">AI</button><button type="button" class="chip" aria-pressed="false" data-th="infra">インフラ</button><button type="button" class="chip" aria-pressed="false" data-th="people">人</button></div>
+<p class="jnote" aria-live="polite" hidden=""></p>
+<ul class="jlegend mono" aria-label="タグの凡例"><li><span class="jt c">コア</span> 長年、毎日使っている</li><li><span class="jt w">実運用</span> 仕事または自分のアプリで本番運用</li><li><span class="jt e">検証</span> 調査し、実験したもの</li></ul>
+</div>
+<ol class="jlist">
+<li class="jch" data-th="people" style="--i:0">
+<div class="jy mono">以前</div>
+<div class="jcard">
+<p class="jk mono">01 · ソフトウェアエンジニアになる前</p>
+<h3>人とテクノロジーを理解する</h3>
+<p>私のキャリアはAppleから始まりました。そこで、テクノロジー、顧客体験、コミュニケーション、トレーニング、リーダーシップの基礎を築きました。</p><p>人と直接向き合う仕事を通して、どんなに高度な技術も、人の役に立ってこそ価値があると学びました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2012–2017 · Apple、セールスアソシエイトからストアリーダーへ。100名以上のチームを統括</p>
+<ul class="jtags"><li class="jt p">Apple</li><li class="jt p">リーダーシップ</li><li class="jt p">顧客体験</li></ul>
+
+</div>
+</li>
+<li class="jch" data-th="people" style="--i:1">
+<div class="jy mono">2016–17</div>
+<div class="jcard">
+<p class="jk mono">02 · 開発との出会い</p>
+<h3>作る楽しさを知る</h3>
+<p>試行錯誤やドキュメント、手を動かすプロジェクトを通して学びながら、自分でソフトウェアを書き始めました。</p><p>そうした初期のプロジェクトから、粘り強さ、自分で学ぶ力、そして複雑な問題を扱いやすい単位に分解する方法を学びました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2017 · DevLeagueでフルスタックWeb開発を修了</p>
+<ul class="jtags"><li class="jt c" title="コア">JavaScript<span class="sr">（コア）</span></li><li class="jt c" title="コア">Node.js<span class="sr">（コア）</span></li><li class="jt c" title="コア">Web開発<span class="sr">（コア）</span></li><li class="jt p">LogReader</li></ul>
+
+</div>
+</li>
+<li class="jch" data-th="geo ar ai" style="--i:2">
+<div class="jy mono">2018</div>
+<div class="jcard">
+<p class="jk mono">03 · 技術の探求</p>
+<h3>従来のソフトウェアの枠を超えて</h3>
+<p>興味は、人工知能、機械学習、コンピュータビジョン、拡張現実・仮想現実、地理空間コンピューティングへと広がりました。</p><p>ソフトウェアが現実世界をどう理解し、表現し、関わっていけるのかを知りたかったのです。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2018年3月 · ハワイ大学 応用研究所でAR/VRソフトウェア開発者としてAISHUDを開発。2018–2021 · DevLeagueとNuCampでReactとNodeを指導</p>
+<ul class="jtags"><li class="jt w" title="実運用">React Native<span class="sr">（実運用）</span></li><li class="jt e" title="検証">TensorFlow<span class="sr">（検証）</span></li><li class="jt e" title="検証">ARKit<span class="sr">（検証）</span></li><li class="jt e" title="検証">ARCore<span class="sr">（検証）</span></li><li class="jt e" title="検証">Three.js<span class="sr">（検証）</span></li><li class="jt e" title="検証">コンピュータビジョン<span class="sr">（検証）</span></li></ul>
+<a class="go jgo" href="#field">AISHUDを見る →</a>
+</div>
+</li>
+<li class="jch" data-th="physical infra" style="--i:3">
+<div class="jy mono">2019</div>
+<div class="jcard">
+<p class="jk mono">04 · つながるシステム</p>
+<h3>デジタルと現実の世界をつなぐ</h3>
+<p>リアルタイム通信、映像伝送、組み込みハードウェア、分散システムに夢中になりました。</p><p>物理デバイスからライブ映像を配信し、メディアサーバー、無線通信、没入型映像を試しました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2019年10月 · UH ARLでモバイルアプリケーション開発者：共通状況表示（COP）、IoTツール、ウェアラブルテレメトリ、ドローン</p>
+<ul class="jtags"><li class="jt w" title="実運用">Raspberry Pi<span class="sr">（実運用）</span></li><li class="jt e" title="検証">FFmpeg<span class="sr">（検証）</span></li><li class="jt e" title="検証">WebRTC<span class="sr">（検証）</span></li><li class="jt e" title="検証">GStreamer<span class="sr">（検証）</span></li><li class="jt e" title="検証">Go<span class="sr">（検証）</span></li><li class="jt e" title="検証">ネットワーク<span class="sr">（検証）</span></li></ul>
+
+</div>
+</li>
+<li class="jch big" data-th="physical geo people" style="--i:4">
+<div class="jy mono">2018–25</div>
+<div class="jcard">
+<p class="jk mono">05 · 研究開発のキャリア</p>
+<h3>現実世界のためのエンジニアリング</h3>
+<p>研究所での仕事は、それまで独学で探求してきた多くの技術をひとつにまとめるものでした。</p><p>リアルタイムの共通状況表示（COP）を約20件構築し、大学の数学者と協力して彼らの群制御アルゴリズムで4機のドローンを同時に飛ばし、ウェアラブルテレメトリを統合し、物理デバイスとデジタルのインターフェースをつなぐソフトウェアを書きました。この経験から、ソフトウェア、ハードウェア、研究が交わる領域のエンジニアリングに強く惹かれるようになりました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2018年3月 – 2025年4月 · ハワイ大学 応用研究所</p>
+<ul class="jtags"><li class="jt w" title="実運用">IoT<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">ドローンの群制御<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">地理空間システム<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">LoRa<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">MQTT<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">BLE<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">Grafana<span class="sr">（実運用）</span></li></ul>
+<a class="go jgo" href="#field">現場での仕事を見る →</a>
+</div>
+</li>
+<li class="jch" data-th="geo infra" style="--i:5">
+<div class="jy mono">2020</div>
+<div class="jcard">
+<p class="jk mono">06 · 独立への一歩</p>
+<h3>Cyclebyteの始まり</h3>
+<p>Cyclebyteの最初のアイデアを通して、ソフトウェアの起業的な側面を探り始めました。</p><p>興味は、独立した地図インフラ、オープンデータ、公衆衛生の可視化、セルフホスト型ソフトウェアへと広がりました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2020年11月 · UH ARLでソフトウェアエンジニアとして、Docker SwarmでUKIRT望遠鏡の遠隔運用を実現。2020 · ハワイ州パンデミック応用モデリング作業部会とCOVID-19予測ツールを開発</p>
+<ul class="jtags"><li class="jt p">Cyclebyte</li><li class="jt c" title="コア">Docker<span class="sr">（コア）</span></li><li class="jt e" title="検証">OpenStreetMap<span class="sr">（検証）</span></li><li class="jt e" title="検証">地図サーバー<span class="sr">（検証）</span></li><li class="jt e" title="検証">オープンデータ<span class="sr">（検証）</span></li></ul>
+<a class="go jgo" href="project.html">望遠鏡のケーススタディを読む →</a>
+</div>
+</li>
+<li class="jch" data-th="physical ar" style="--i:6">
+<div class="jy mono">2021–22</div>
+<div class="jcard">
+<p class="jk mono">07 · 視野を広げる</p>
+<h3>画面の外へ</h3>
+<p>好奇心は、物理的なデザイン、建築、木工、分散型技術にまで広がりました。</p><p>ソフトウェア以外の仕事を通して、職人技や実用的なデザイン、そして計画と実行の間にある隔たりに、より深い敬意を抱くようになりました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2022 · AISHUDの特許出願で筆頭発明者に（2023年公開）。ハワイ大学HITIDEとFoundry 2022に選出。2022年10月 · UH ARL / MHPCCでアプリケーションエンジニアII</p>
+<ul class="jtags"><li class="jt w" title="実運用">Bluetooth<span class="sr">（実運用）</span></li><li class="jt e" title="検証">3Dモデリング<span class="sr">（検証）</span></li><li class="jt e" title="検証">物理的なデザイン<span class="sr">（検証）</span></li><li class="jt e" title="検証">セルフホスト型インフラ<span class="sr">（検証）</span></li></ul>
+
+</div>
+</li>
+<li class="jch" data-th="infra ai" style="--i:7">
+<div class="jy mono">2023</div>
+<div class="jcard">
+<p class="jk mono">08 · インフラとAI</p>
+<h3>エンジニアリングの新時代</h3>
+<p>生成AIの急速な進歩を追いながら、最新のクラウドインフラ、コンテナオーケストレーション、DevOpsを深く学びました。</p><p>AIが変えるのは、私たちが作るプロダクトだけでなく、作り方そのものかもしれない。そこに関心を持つようになりました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>UH ARLでHPCポータルをマルチテナントKubernetesへ移行。2023年9月 · Microsoft LEAPの契約業務：生成AIによる自動化と、AI・LLMのカリキュラム</p>
+<ul class="jtags"><li class="jt w" title="実運用">Kubernetes<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">Helm<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">Terraform<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">DevOps<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">生成AI<span class="sr">（実運用）</span></li></ul>
+<a class="go jgo" href="#work">HPCポータルの仕事を見る →</a>
+</div>
+</li>
+<li class="jch" data-th="physical infra" style="--i:8">
+<div class="jy mono">2024</div>
+<div class="jcard">
+<p class="jk mono">09 · つながるハードウェア</p>
+<h3>ふたたび現実世界へ</h3>
+<p>ハードウェアとソフトウェアを組み合わせた探求を続けました。セルラー通信、低消費電力のIoTデバイス、衛星測位、遠隔データ伝送などです。</p><p>クラウドサービスや公共データシステムにも、より多くの時間を費やしました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2024年7月までMicrosoft LEAP。並行してUH ARLでHPCポータルの仕事</p>
+<ul class="jtags"><li class="jt w" title="実運用">Azure<span class="sr">（実運用）</span></li><li class="jt e" title="検証">LTE-M<span class="sr">（検証）</span></li><li class="jt e" title="検証">NB-IoT<span class="sr">（検証）</span></li><li class="jt e" title="検証">GNSS<span class="sr">（検証）</span></li><li class="jt e" title="検証">TCP/IP<span class="sr">（検証）</span></li><li class="jt e" title="検証">組み込みシステム<span class="sr">（検証）</span></li></ul>
+
+</div>
+</li>
+<li class="jch" data-th="ai people" style="--i:9">
+<div class="jy mono">2025</div>
+<div class="jcard">
+<p class="jk mono">10 · 変わりゆくエンジニアリング</p>
+<h3>ソフトウェアの作り方を見直す</h3>
+<p>AI支援開発が成熟するにつれ、人間によるアーキテクチャの判断とAIツールを組み合わせたワークフローを築きました。</p><p>関心は、一人の独立したエンジニアが、最新のツールと確かな基礎、そして創造の自由によって何を成し遂げられるかへと移っていきました。</p>
+
+<p class="jw"><span class="mono">仕事では</span>2025年4月 · Cyclebyteを創業し、ハワイ大学がんセンターとフロリダ大学に研究プラットフォームを提供</p>
+<ul class="jtags"><li class="jt w" title="実運用">AI支援開発<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">ラピッドプロトタイピング<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">ソフトウェアアーキテクチャ<span class="sr">（実運用）</span></li></ul>
+<a class="go jgo" href="#build">私の作り方 →</a>
+</div>
+</li>
+<li class="jch" data-th="physical geo ar" style="--i:10">
+<div class="jy mono">2026</div>
+<div class="jcard">
+<p class="jk mono">11 · 独立したプロダクト開発</p>
+<h3>アイデアをプロダクトに</h3>
+<p>Cyclebyteを通じて、長年の探求が、Web、モバイル、地理空間技術、つながるシステムにわたる自作アプリとして形になりつつあります。アクセシビリティ、プライバシー、そして丁寧なデザインを大切にして作っています。</p>
+<ul class="japps"><li><a href="https://conspectus.cyclebyte.dev"><b>Conspectus</b> ↗</a><span>接続されたデバイスや研究イベントを監視するための、リアルタイムの地理空間・IoTプラットフォーム。</span></li><li><a href="https://nouri.cyclebyte.dev"><b>Nouri</b> ↗</a><span>食べ物とのより健康的な関係を後押しする、プライバシー重視の食事記録アプリ。</span></li><li><a href="https://matchroom.cyclebyte.dev"><b>Matchroom</b> ↗</a><span>コンピュータ対戦相手、成長要素、試合分析を備えたバックギャモン。</span></li><li><b>Pelorus</b> <span class="mono soft">実験的</span><span>空間コンピューティングとナビゲーションを探る、実験的な海のAR体験。</span></li></ul>
+<p class="jw"><span class="mono">仕事では</span>Conspectus、Matchroom、NouriはApp Storeで公開中</p>
+<ul class="jtags"><li class="jt c" title="コア">PostgreSQL<span class="sr">（コア）</span></li><li class="jt w" title="実運用">Swift<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">React Native<span class="sr">（実運用）</span></li><li class="jt w" title="実運用">Next.js<span class="sr">（実運用）</span></li><li class="jt e" title="検証">ARKit<span class="sr">（検証）</span></li></ul>
+<a class="go jgo" href="#side">すべてのアプリを見る →</a>
+</div>
+</li>
+<li class="jch last" data-th="people" style="--i:11">
+<div class="jy mono">次へ</div>
+<div class="jcard">
+<p class="jk mono">12 · いま、そしてこれから</p>
+<h3>好奇心は今も。作り続ける日々も。</h3>
+<p>これからも意味のあるソフトウェアを作り、新しい技術を探求し、テクノロジーが良い変化をもたらせると信じる人たちと一緒に働きたいと思っています。</p><p>ひとつのフレームワークやプラットフォーム、分野に自分を限定するつもりはありません。学ぶべき新しいことも、作る価値のあるものも、いつだってあります。</p>
+
+
+
+<a class="go jgo" href="#contact">一緒に何か作りましょう →</a>
+</div>
+</li>
+</ol>
+</section>
+<!-- FEATURED -->
+<section class="sec" style="padding-top:0">
+<div class="sec-head rv"><div><h2>望遠鏡を遠隔で動かす。</h2></div><p class="soft">世界最大級の赤外線望遠鏡のひとつ、英国赤外線望遠鏡の運用ソフトウェアを遠隔で使えるようにしました。</p></div>
+<article class="card feat rv">
+<div class="txt">
+<span class="mono soft">ハワイ大学 応用研究所 · 天文学研究所 · 2020 – 2022</span>
+<h3>4つの言語で書かれたレガシーソフトウェアを、遠隔運用できるひとつのシステムに統合</h3>
+<p>UKIRTの運用は、C/C++、Java、Perl、PHPで書かれた別々のアプリケーションで成り立っていました。私はそれらを、Docker Swarmのマイクロサービス上に構築し、bashで自動化した、ひとつのモダンなシステムに統合しました。また、UNIXとLinuxの環境にまたがって、その運用と管理も担当しました。</p>
+<div class="row"><a class="btn pri" href="project.html">ケーススタディを読む <span class="arr">→</span></a><span><span class="tag">Docker Swarm</span><span class="tag">bash</span><span class="tag">Linux</span></span></div>
+</div>
+<div class="vis">
+<div class="chart flowv">
+<div class="legend mono" style="margin:0"><span>以前</span><span>現地でのみ運用</span></div>
+<div class="legacy"><span>C/C++</span><span>Java</span><span>Perl</span><span>PHP</span></div>
+<div class="arrowd">↓ コンテナ化 · 自動化 · 統合</div>
+<div class="svc"><span>ops-api</span><span>scheduler</span><span>telemetry</span><span>control</span><span>archive</span><span>ui</span></div>
+<div class="legend mono" style="margin:0"><span>以後</span><span class="blue">遠隔運用が可能に ✓</span></div>
+</div>
+<div class="code"><span class="c"># deploy the stack</span>
+docker stack deploy -c ukirt.yml ops
+docker service ls</div>
+</div>
+</article>
+</section>
+
+
+<!-- WORK -->
+<section class="sec" id="work" style="padding-top:0">
+<div class="sec-head rv"><div><h2>詳しくご説明できる、研究とプラットフォームの仕事。</h2></div>
+<div class="filters" role="group" aria-label="分野で実績を絞り込む">
+<button class="chip" type="button" aria-pressed="true" data-f="all">すべて</button><button class="chip" type="button" aria-pressed="false" data-f="research">研究</button><button class="chip" type="button" aria-pressed="false" data-f="devops">DevOps</button>
+</div></div>
+<p class="count mono" id="count" role="status">全6件のプロジェクトを表示中</p>
+<div class="grid" id="projects">
+
+<a class="card proj rv" href="project.html" data-cat="research devops"><div class="in"><div class="top"><h3>UKIRTの遠隔運用</h3><span class="mono yr">2020–22</span></div> <p>望遠鏡のC/C++、Java、Perl、PHPのツールを、Docker Swarmのマイクロサービス上で遠隔運用できるひとつのシステムに統合しました。</p> <div class="ft"><div><span class="tag">Docker Swarm</span><span class="tag">bash</span><span class="tag">Linux</span></div><span class="go">ケーススタディ →</span></div></div></a>
+
+<div class="card proj rv" data-cat="devops" data-d="80">
+<div class="in"><div class="top"><h3>HPCポータル → Kubernetes</h3><span class="mono yr">2022–25</span></div>
+<p>レガシーのHPCポータルをマルチテナントKubernetesへ移行するDevSecOpsの取り組みを主導し、AnsibleとCI/CDの自動化標準と運用手順書を整備しました。</p>
+<div class="ft"><div><span class="tag">Kubernetes</span><span class="tag">Ansible</span><span class="tag">CI/CD</span></div></div></div></div>
+
+<div class="card proj rv" data-cat="research" data-d="160">
+<div class="in"><div class="top"><h3>食事記録の研究用PWA</h3><span class="mono yr">2025</span></div>
+<p>ハワイ大学がんセンターの研究参加者が食事を記録するためのプログレッシブWebアプリ。自動レポート、APIガイド、アプリ内チュートリアル、研究者向けトレーニングと合わせて提供しました。</p>
+<div class="ft"><div><span class="tag">PWA</span><span class="tag">Node</span><span class="tag">Postgres</span></div></div></div></div>
+
+<a class="card proj rv" href="https://www.hawaii.edu/news/2020/07/16/tool-helps-forecast-covid19/" data-cat="research"><div class="in"><div class="top"><h3>COVID-19予測ツール</h3><span class="mono yr">2020</span></div> <p>ハワイ州パンデミック応用モデリング作業部会で、州の医師や疫学者と共に構築した公衆衛生の予測サイトとAPI。UH Newsで紹介されました。</p> <div class="ft"><div><span class="tag">React</span><span class="tag">Node</span><span class="tag">API</span></div><span class="go">UH News ↗</span></div></div></a>
+
+<div class="card proj rv" data-cat="devops" data-d="80">
+<div class="in"><div class="top"><h3>ワンクリックのAzureサンドボックス</h3><span class="mono yr">2020–22</span></div>
+<p>YAMLテンプレートによるVMプロビジョニングで準備時間を50%短縮し、研究者が必要なときにすぐサンドボックスを使えるようにしました。ほかのAzure自動化でも、チームの月間作業の15%を削減しました。</p>
+<div class="ft"><div><span class="tag">Azure</span><span class="tag">YAML</span><span class="tag">自動化</span></div></div></div></div>
+
+<div class="card proj rv" data-cat="devops" data-d="160">
+<div class="in"><div class="top"><h3>Node.jsパフォーマンスベンチマーク</h3><span class="mono yr">オープンソース</span></div>
+<p>OWASPに沿ったパスワードハッシュ（PBKDF2、bcrypt、scrypt、Argon2id）と、PostgreSQLのアクセス層（raw pg、Knex、Prisma、Sequelize）を比較する、再現可能なCLIスイート。ウォームアップサイクル、中央値とp95のレイテンシ計測、Docker化された環境を備えています。</p>
+<div class="ft"><div><span class="tag">TypeScript</span><span class="tag">Postgres</span><span class="tag">Docker</span></div><span class="acts"><a class="go" href="https://github.com/ba5eem/node-perf-tests">GitHub ↗</a> <a class="go" href="https://lnkd.in/p/d9JphbX7">解説記事 ↗</a></span></div></div></div>
+
+</div>
+</section>
+
+
+<section class="sec" id="field" style="padding-top:0">
+<div class="sec-head rv"><div><h2><em>現場で動く</em>システムも作っています。</h2></div><p class="soft">ハワイ大学 応用研究所で手がけた、IoTネットワーク、ドローン、拡張現実。</p></div>
+<article class="card feat aishud rv">
+<div class="txt">
+<span class="mono soft">ハワイ大学 応用研究所 · 2018 – 2022</span>
+<h3>AISHUD：船舶のライブデータを拡張現実で</h3>
+<p>船舶は、自船の識別情報、位置、針路をAIS無線メッセージとして発信しています。私は、そのメッセージを拡張現実に変えるシステムを作りました。普通のiPhoneを海に向けると、視界にある各船舶にライブのラベルが表示されます。水平線の向こうにいる船でも、ネットワークがほとんど、あるいはまったくない環境でも動作します。このシステムは現在、<a class="blue" href="https://spectavi.cyclebyte.dev">Spectavi</a>として受け継がれています。</p>
+<ul class="did">
+<li><b>エッジでのデコード。</b> Raspberry PiがNMEA AISストリームを受信・解読し、Nodeがそれをスマートフォンに配信します。</li>
+<li><b>センサーフュージョン。</b> React Nativeアプリが、スマートフォンのGPS、コンパス方位、カメラを統合します。</li>
+<li><b>地理空間AR。</b> 各船舶の緯度・経度を、スマートフォンから見た方位と距離に変換することで、カメラ映像の中の船の上にマーカーが重なります。</li>
+</ul>
+<div class="row"><a class="btn pri" href="https://patents.google.com/patent/US20230034904A1/en">特許出願を読む ↗</a><span><span class="tag">React Native</span><span class="tag">Node</span><span class="tag">Raspberry Pi</span><span class="tag">AIS · NMEA</span><span class="tag">AR</span><span class="tag">地理空間</span></span></div>
+</div>
+<div class="vis rec"><p class="mono soft">記録に残る実績</p><ol><li><span class="mono yr">2018</span><span>ココナッツ島で開催されたMANTAS IIでAISHUDを実演<small><a href="https://arl.hawaii.edu/tag/drone/">ARL ↗</a></small></span></li><li><span class="mono yr">2021</span><span>Global Maritime Forumの2021年報告書に掲載され、モバイルアプリ開発者として名前が記載<small><a href="https://nmio.ise.gov/Portals/16/GMF-FinalReport-2022-0127-Submitted-Pages.pdf#page=24">報告書 p. 22 ↗</a></small></span></li><li><span class="mono yr">2022</span><span>米国および国際特許出願の筆頭発明者（2023年公開）<small><a href="https://patents.google.com/patent/US20230034904A1/en">米国 ↗</a> <a href="https://patents.google.com/patent/WO2023009613A1/en">WIPO ↗</a></small></span></li><li><span class="mono yr">2022</span><span>ハワイ大学HITIDEの事業化コホートに選出<small><a href="https://www.hawaiibusiness.com/uh-incubator-hitide-innovation-hawaii-space-flight-laboratory/">Hawaii Business ↗</a></small></span></li><li><span class="mono yr">2022</span><span>発明がFoundry 2022プログラムに選出<small><a href="https://www.linkedin.com/posts/bmissaghi_foundry2022-university-tech-activity-6925421656626667520-UxwD">LinkedIn ↗</a></small></span></li></ol></div>
+</article>
+<div class="grid fgrid">
+<div class="card proj rv"><div class="in"><div class="top"><h3>リアルタイムの共通状況表示（COP）</h3><span class="mono yr">2018–22</span></div><p>約20件の共通状況表示（COP）を設計・開発し、デバイスの現在位置、センサーテレメトリ、運用データを、統合された対話型の地図とダッシュボードにまとめました。LoRa、BLE、MQTTでIoTハードウェアを設定・管理・更新するソフトウェアも開発しました。最大のものでは、多数のAPIとセンサーフィードを単一のリアルタイム運用画面に統合し、意思決定者がより的確に状況を把握できるようにしました。</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">MQTT</span><span class="tag">BLE</span><span class="tag">React</span><span class="tag">Node</span></div></div></div></div>
+<div class="card proj rv" data-d="80"><div class="in"><div class="top"><h3>複数ドローンの制御と群制御の研究</h3><span class="mono yr">2018–22</span></div><p>ハワイ大学の数学研究チームと協力し、理論上の群制御アルゴリズムと実際のドローン運用との間にある溝を埋めました。1か月でParrot SDKとSphinxシミュレーション環境を習得し、屋内の障害物コースを進む4機のドローンを同時に制御できるソフトウェアを開発しました。また、行方不明の登山者を捜索・救助するための、ドローンの協調飛行パターンの開発にも取り組みました。</p><div class="ft"><div><span class="tag">Parrot SDK</span><span class="tag">Python</span><span class="tag">FAA Part 107</span></div><span class="acts"><a class="go" href="https://medium.com/@baseem/installing-parrot-sphinx-on-a-mac-a7f238940c0e">私のParrot-Sphinxガイド ↗</a></span></div></div></div>
+<div class="card proj rv" data-d="160"><div class="in"><div class="top"><h3>ウェアラブルテレメトリと長距離IoT通信</h3><span class="mono yr">2018–22</span></div><p>心拍数、GPS位置、ペース、方位、歩幅のデータをリアルタイムで取得するウェアラブルテレメトリシステムを開発しました。Bluetooth Low Energy、長距離のLoRa無線、MQTT通信を、Node.jsのシリアル通信サービスと組み合わせています。独自のGrafanaダッシュボードにより、チームは複数の人の位置、動き、生体データを同時に遠隔で監視できるようになりました。</p><div class="ft"><div><span class="tag">LoRa</span><span class="tag">BLE</span><span class="tag">MQTT</span><span class="tag">Node</span><span class="tag">Grafana</span></div></div></div></div>
+</div>
+</section>
+<section class="sec build" id="build" aria-labelledby="build-h" style="padding-top:0">
+<div class="sec-head rv"><div><h2 id="build-h">私の作り方。</h2></div><p class="soft">私は、自分を言語や技術スタックで定義しません。適応し、学び、作り上げる力で定義しています。</p></div>
+<ol class="pgrid">
+<li class="card rv"><span class="mono soft">01</span><h3>技術より、まず課題。</h3><p>すべての課題に同じフレームワーク、言語、アーキテクチャが必要なわけではありません。まず何を達成すべきかを考え、それから最も理にかなったツールを選びます。</p></li>
+<li class="card rv" data-d="80"><span class="mono soft">02</span><h3>慣れより、好奇心。</h3><p>特にやりがいを感じたプロジェクトのいくつかは、一度も使ったことのない技術から始まりました。数学チームが群制御アルゴリズムを実際のドローンで動かしたいとなったとき、私は1か月でParrot SDKとシミュレータを習得し、4機のドローンを同時に飛ばしました。</p></li>
+<li class="card rv" data-d="160"><span class="mono soft">03</span><h3>AIは、開発力を何倍にもする。</h3><p>AIは、調査、実装、実験のスピードを上げてくれます。アーキテクチャ、技術的な判断、検証、セキュリティ、そしてリリースするものの品質には、私自身が責任を持ちます。</p></li>
+<li class="card rv" data-d="0"><span class="mono soft">04</span><h3>目的のあるテクノロジー。</h3><p>最高のソフトウェアが、いつも最も高度なものとは限りません。現実の課題を解決し、ユーザーを尊重し、何かをより簡単に、より良く、より使いやすくするものです。</p></li>
+<li class="card rv" data-d="80"><span class="mono soft">05</span><h3>学びに終わりはない。</h3><p>学ぶべき新しいこと、探求したい面白いこと、作る価値のあるものは、いつだってあります。</p></li>
+</ol>
+</section>
+<section class="sec howG" style="padding-top:0"><div class="sec-head rv"><div><h2>ひとつのプロジェクトを、最初から最後まで。</h2></div><p class="soft">ハワイ大学がんセンターの食事記録プラットフォーム：ニーズを理解し、コードを書き、リリースし、使ってもらえるよう支援する。</p></div><figure class="stage">
+<figcaption class="sr">私の仕事の進め方を、ハワイ大学がんセンター向けの食事記録プラットフォームを例に紹介します：ニーズを理解し、コードを書き、リリースし、使ってもらえるよう支援する。</figcaption>
+<button class="stage-ctl" type="button" aria-pressed="false" hidden="">一時停止</button>
+<svg viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
+<path id="loop" class="rail" d="M140 80 H450 V300 H222 V460 H60 V80 Z"></path>
+<path id="liveP" class="trace" pathLength="100" stroke-dasharray="100 100" d="M140 80 H450 V300 H222 V460 H60 V80 Z"></path>
+<circle fill="#2f5bff" r="5"><animateMotion dur="16s" repeatCount="2" fill="freeze" begin="indefinite" id="dot1"><mpath href="#loop"></mpath></animateMotion></circle>
+<circle fill="#2f5bff" r="11" opacity=".15"><animateMotion dur="16s" repeatCount="2" fill="freeze" begin="dot1.begin"><mpath href="#loop"></mpath></animateMotion></circle>
+</svg>
+<div class="pn p0" id="p0" aria-hidden="true"><div class="h"><b><span>1</span>ニーズ</b><span class="mono">ハワイ大学がんセンター</span></div><p>研究参加者には食事を簡単に記録できる方法が、研究者には手作業でエクスポートしなくてもそのデータを得られる方法が必要でした。</p><div style="margin-top:8px"><span class="tag">PWA</span><span class="tag">Node</span><span class="tag">Postgres</span></div></div>
+<div class="pn p1" id="p1" aria-hidden="true"><div class="h"><b><span>2</span>コード</b><span class="mono">meals.ts</span></div><div class="ed" id="ed"><span class="c">// meals.ts</span> <span class="k">export async function</span> logMeal(meal) { const row = await db <span class="s"> .insert("meals", meal)</span> await report.queue(row.study) <span class="k"> return</span> row }</div><div class="mono soft" style="margin-top:8px">APIガイド · アプリ内チュートリアル</div></div>
+<div class="pn p2" id="p2" aria-hidden="true"><div class="h"><b><span>3</span>リリース</b><span class="mono">デプロイ</span></div><div class="term" id="term"><span class="g">$</span> ./deploy.sh prod<br>→ build ✓ tests ✓<br>→ PWA cached<br><span class="g">→ live ✓</span></div></div>
+<div class="pn p3 on" id="p3" aria-hidden="true"><div class="h"><b><span>4</span>定着</b><span class="mono">稼働中</span></div><div class="kv"><span>手作業のエクスポート</span><b id="m1">自動化</b></div><div class="kv"><span>ドキュメント</span><b id="m2">公開済み</b></div><div class="kv"><span>トレーニング</span><b id="m3">実施済み</b></div><div class="meter"><i id="mm" style="width:100%"></i></div></div>
+</figure></section>
+<!-- EXPERIENCE -->
+<section class="sec" id="exp" style="padding-top:0">
+<div class="sec-head rv"><div><h2>これまでの仕事。</h2></div><a class="btn" href="resume.html">履歴書の全文 <span class="arr">→</span></a></div>
+<div class="rv">
+<div class="xp"><span class="mono when">2025年4月 — 現在</span><div><h3>創業者・テクニカルリード <span>· Cyclebyte</span></h3><p>ハワイ大学がんセンターとフロリダ大学向けに、要件定義、PWA、分析パイプライン、ドキュメント、トレーニングまで、研究プラットフォームを最初から最後まで提供しています。</p></div></div>
+<div class="xp"><span class="mono when">2022年10月 — 2025年4月</span><div><h3>アプリケーションエンジニアII <span>· UH ARL / マウイ高性能計算センター</span></h3><p>DevSecOpsと近代化を主導しました。レガシーシステムをマルチテナントKubernetesへ移行し、AnsibleとCI/CDの標準を定め、インターンを指導しました。</p></div></div>
+<div class="xp"><span class="mono when">2023年9月 — 2024年7月</span><div><h3>テクニカルプログラムコンサルタント <span>· Microsoft（契約、UH ARLと兼務）</span></h3><p>Microsoft LEAP向けに自動化、AI、LLMのカリキュラムを作成し、オンボーディングとレポート作成のための生成AIツールも開発しました。</p></div></div>
+<div class="xp"><span class="mono when">2018年3月 — 2022年7月</span><div><h3>ソフトウェアエンジニア · モバイル · AR/VR <span>· ハワイ大学 応用研究所</span></h3><p>UKIRTの遠隔運用、Azureの自動化、共通状況表示（COP）、COVID-19予測ツール、海上ARアプリ。</p></div></div>
+</div>
+</section>
+
+
+<section class="sec" id="side" style="padding-top:0">
+<div class="sec-head rv"><div><h2>Cyclebyteと、これまで作ったアプリ。</h2></div><p class="soft">どれも私自身が設計・開発・運用しています。ほとんどが公開中なので、実際に試せます。</p></div>
+<div class="lgrid">
+<article class="card live studio rv"><div class="lshot"><img src="../img/cyclebyte.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://cyclebyte.dev">Cyclebyte</a></h3><span class="mono yr">私のソフトウェアスタジオ · 2025年から</span></div><p>クライアント向けにアプリを作るために立ち上げた会社です。モバイルアプリ、Webサイト、Webアプリ、バックエンド、クラウドを手がけています。クライアントのプロジェクトには必ず、進捗ポータル、課題トラッカー、ドキュメントサイトが付きます。以下のアプリは私自身のもので、同じやり方で作っています。</p><div class="ft"><div><span class="tag">スタジオ</span><span class="tag">受託開発</span></div><div class="acts"><span class="go">cyclebyte.dev ↗</span></div></div></div></article>
+<article class="card live rv"><div class="lshot"><img src="../img/nouri.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://nouri.cyclebyte.dev">Nouri</a></h3><span class="mono yr">iPhone向け食事記録アプリ</span></div><p>食事のひとつひとつが形になり、一日が一枚の静物画になる、無料の食事記録アプリ。広告もトラッキングもありません。</p><div class="ft"><div><span class="tag">iOS</span><span class="tag">オープンソース</span></div><div class="acts"><a class="store" href="https://apps.apple.com/us/app/nouri-by-cyclebyte/id6846930363">App Store ↗</a></div></div></div></article>
+<article class="card live rv" data-d="80"><div class="lshot"><img src="../img/spectavi.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://spectavi.cyclebyte.dev">Spectavi</a></h3><span class="mono yr">船の無線をARに · 2018年から</span></div><p>Raspberry Piで船舶のAISトランスポンダーの信号をリアルタイムに解読し、近くの船舶をモバイルの拡張現実に映し出します。2018〜19年にUH ARLで、シングルボードコンピュータ上のNodeと組み合わせたReact NativeのiOSアプリとして始まり、特許出願も行いました。</p><div class="ft"><div><span class="tag">ハードウェア</span><span class="tag">AR</span><span class="tag">React Native</span><span class="tag">AIS</span></div></div></div></article>
+<article class="card live rv"><div class="lshot"><img src="../img/kinetics.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://kinetics.cyclebyte.dev">Kinetics</a></h3><span class="mono yr">スポーツインテリジェンス</span></div><p>学校やアマチュアのチーム向けの、オープンソースでセルフホスト型のスポーツプラットフォーム。リアルタイムの現場コーチング、セッションのリプレイ、デジタルのプレイブック、SwiftによるiPhoneとApple Watchのアプリを、ひとつのDockerスタックにまとめています。</p><div class="ft"><div><span class="tag">TypeScript</span><span class="tag">Swift</span><span class="tag">Docker</span><span class="tag">オープンソース</span></div><div class="acts"><span class="store off">開発中</span></div></div></div></article>
+<article class="card live rv" data-d="80"><div class="lshot"><img src="../img/conspectus.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://conspectus.cyclebyte.dev">Conspectus</a></h3><span class="mono yr">IoT研究インフラ</span></div><p>IoTのフィールド実験のための、オンデマンドで隔離された環境。ライブマップ、テレメトリ、アラート、再生、完全なデータエクスポートを備えています。</p><div class="ft"><div><span class="tag">iOS</span><span class="tag">IoT</span><span class="tag">クラウド</span></div><div class="acts"><a class="store" href="https://apps.apple.com/us/app/conspectus-by-cyclebyte/id6843213993">App Store ↗</a></div></div></div></article>
+<article class="card live rv"><div class="lshot"><img src="../img/matchroom.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://matchroom.cyclebyte.dev">Matchroom</a></h3><span class="mono yr">iPhone向けバックギャモン</span></div><p>100人の架空のAI対戦相手と遊べる、無料のオフラインバックギャモン。AI対戦相手は、Hugging Faceのデータを使って作りました。広告、課金、アカウント、トラッキングは一切ありません。</p><div class="ft"><div><span class="tag">iOS</span><span class="tag">Web</span><span class="tag">ゲーム</span></div><div class="acts"><a class="store" href="https://apps.apple.com/us/app/backgammon-ai-road-to-mastery/id6840949604">App Store ↗</a></div></div></div></article>
+<article class="card live rv" data-d="80"><div class="lshot"><img src="../img/workshop.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://workshop.cyclebyte.dev">Workshop</a></h3><span class="mono yr">連鎖反応パズルゲーム</span></div><p>パーツを組み合わせて装置を作り、ボールをゴールへ導きます。無料で遊べて、広告もトラッキングもありません。</p><div class="ft"><div><span class="tag">Web</span><span class="tag">ゲーム</span><span class="tag">オープンソース</span></div></div></div></article>
+<article class="card live rv"><div class="lshot"><img src="../img/baseem-lib.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://ba5eem.github.io/baseem/">Baseem</a></h3><span class="mono yr">JavaScriptライブラリ · 2017年から</span></div><p>表情豊かなテキスト、遊び心のあるキャラクター、ちょっとした喜びの瞬間で、インターフェースに命を吹き込むオープンソースライブラリ。2017年に、文字列に :) を付け足すひとつの関数から始まりました。</p><div class="ft"><div><span class="tag">JavaScript</span><span class="tag">npm</span><span class="tag">MIT</span></div></div></div></article>
+<article class="card live rv" data-d="80"><div class="lshot"><img src="../img/eleve.jpg" alt="" loading="lazy" width="960" height="600"></div><div class="in"><div class="top"><h3><a href="https://eleve.cyclebyte.dev">Elevé</a></h3><span class="mono yr">履歴書カスタマイズツール</span></div><p>求人票を貼り付けると、それに合う経験を見つけ出し、ATSに対応したあなた専用の履歴書を作成します。すべて端末上で動作します。</p><div class="ft"><div><span class="tag">Webアプリ</span><span class="tag">iOS · TestFlight</span></div><div class="acts"><span class="store off">App Store · 近日公開</span></div></div></div></article>
+</div>
+</section>
+
+<section class="sec" id="skills" style="padding-top:0">
+<div class="sec-head rv"><div><h2>使っている技術。</h2></div><p class="soft">習熟度の順に並べているので、使いこなしているものと、試しただけのものの違いがわかります。</p></div>
+<div class="skills tiers">
+<div class="card rv tier-c"><h3><span class="jt c">コア</span></h3><p class="soft">長年、毎日使っているもの。真っ先に手に取る技術です。</p><div class="sk-tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">REST API</span><span class="tag">bash</span><span class="tag">Linux</span><span class="tag">Docker</span></div></div>
+<div class="card rv tier-w" data-d="80"><h3><span class="jt w">実運用</span></h3><p class="soft">仕事または自分のアプリで、本番環境で使っているもの。</p><div class="sk-tags"><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">React Native</span><span class="tag">Next.js</span><span class="tag">Swift</span><span class="tag">Redis</span><span class="tag">Azure</span><span class="tag">Kubernetes</span><span class="tag">Docker Swarm</span><span class="tag">Ansible</span><span class="tag">Terraform</span><span class="tag">Helm</span><span class="tag">GitHub Actions</span><span class="tag">Azure DevOps</span><span class="tag">Grafana</span><span class="tag">LoRa</span><span class="tag">BLE</span><span class="tag">MQTT</span><span class="tag">Node SerialPort</span><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">AIS / NMEA</span><span class="tag">React Native AR</span><span class="tag">Parrot SDK</span><span class="tag">Leaflet</span><span class="tag">生成AIによる自動化</span></div></div>
+<div class="card rv tier-e" data-d="160"><h3><span class="jt e">検証</span></h3><p class="soft">調査し、実験的に作ってみたもの。まだ本番では使っていません。</p><div class="sk-tags"><span class="tag">TensorFlow</span><span class="tag">コンピュータビジョン</span><span class="tag">ARKit</span><span class="tag">ARCore</span><span class="tag">Three.js</span><span class="tag">WebRTC</span><span class="tag">FFmpeg</span><span class="tag">GStreamer</span><span class="tag">Go</span><span class="tag">OpenStreetMap</span><span class="tag">地図サーバー</span><span class="tag">LTE-M</span><span class="tag">NB-IoT</span><span class="tag">GNSS</span><span class="tag">3Dモデリング</span></div></div>
+<div class="card rv tier-p" data-d="240"><h3><span class="jt p">人</span></h3><p class="soft">ソフトウェアを実際に使ってもらうための、仕事の大切な一部。</p><div class="sk-tags"><span class="tag">メンタリング</span><span class="tag">指導</span><span class="tag">テクニカルライティング</span><span class="tag">トレーニングと定着支援</span><span class="tag">ステークホルダー管理</span></div></div>
+</div>
+</section>
+<!-- PRESS -->
+<section class="sec" id="press" style="padding-top:0">
+<div class="sec-head rv"><div><h2>論文・メディア掲載。</h2></div></div>
+<div class="press"><a class="card rv" href="https://ieeexplore.ieee.org/author/37088565848"><span>IEEE · 2020</span><b>Reconfigurable Packages for Low Cost Sensor Prototyping</b><small>IEEE Xplore ↗</small></a> <a class="card rv" data-d="80" href="https://www.hawaii.edu/news/2020/07/16/tool-helps-forecast-covid19/"><span>UH News · 2020</span><b>UH-developed tool helps forecast COVID-19</b><small>hawaii.edu ↗</small></a> <a class="card rv" data-d="160" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9140577/"><span>研究論文 · 2022</span><b>Mitigation Planning and Policies Informed by COVID-19 Modeling</b><small>謝辞に記載 · PMC ↗</small></a> <a class="card rv" href="https://www.hawaii.edu/news/2024/05/09/arl-at-uh-community/"><span>UH News · 2024</span><b>ARL at UH provides support for Hawaiʻi during emergencies</b><small>インタビュー · hawaii.edu ↗</small></a></div>
+</section>
+
+
+<section class="sec mtabs" id="me" aria-labelledby="me-h" hidden=""><h2 id="me-h">私と、私の世界、<em>そして暮らし。</em></h2><div id="aboutslot"></div></section>
+<!-- CONTACT -->
+<section class="sec" id="contact" style="padding-top:0">
+<div class="cta rv">
+<img class="ava" src="../img/me.jpg" alt="Baseem Missaghi" width="88" height="88">
+<h2>採用をお考えですか？<em>ぜひお話ししましょう。</em></h2>
+<p class="lead">プラットフォームやDevOpsを含む、ソフトウェア＆システムエンジニアリングのリモート職を探しています。レベルは問わず、正社員でも契約でも構いません。採用をご検討中の方はもちろん、リモートワークや旅、サイクリングについて情報交換したいだけの方も、お気軽にご連絡ください。</p>
+<button class="email" type="button" data-copy="baseem@gmail.com">baseem@gmail.com <small>コピー</small></button>
+<div class="row"><a class="btn blu" href="mailto:baseem@gmail.com">メールを送る <span class="arr">→</span></a><a class="btn" href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><details class="dl up"><summary class="btn">↓ 履歴書PDF <span class="car" aria-hidden="true">▾</span></summary><div class="dlm"><a href="../Baseem_Missaghi_Resume.pdf" download="" hreflang="en"><span lang="en">English</span><small>完全版 · 2ページ</small></a><a href="../Baseem_Missaghi_Resume_1page.pdf" download="" hreflang="en"><span lang="en">English</span><small>1ページ</small></a><a href="../Baseem_Missaghi_Resume_JA.pdf" download="" hreflang="ja"><span lang="ja">日本語</span><small>日本語版</small></a><a href="../Baseem_Missaghi_Resume_KO.pdf" download="" hreflang="ko"><span lang="ko">한국어</span><small>韓国語版</small></a><a href="../Baseem_Missaghi_Resume_ZH-TW.pdf" download="" hreflang="zh-Hant-TW"><span lang="zh-Hant-TW">繁體中文</span><small>台湾</small></a></div></details></div>
+<div class="facts mono"><span>米国籍のため、ビザのスポンサーは不要です</span><span>セブからリモート（UTC+8）、米国の勤務時間と重なります</span></div>
+</div>
+</section>
+
+</main>
+</div>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="index.html" style="padding:0;color:var(--ink)"><i></i>baseem.dev</a><p class="soft" style="font-size:14.5px;max-width:32ch">ソフトウェアエンジニア、Baseem Missaghiの履歴書とプロジェクト。cyclebyte.devの個人版です。</p></div>
+<div><h5>サイト</h5><a href="#work">仕事</a><a href="#side">個人プロジェクト</a><a href="resume.html">履歴書</a><a href="project.html">ケーススタディ</a></div>
+<div><h5>その他のリンク</h5><a href="https://github.com/ba5eem">GitHub ↗</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn ↗</a><a href="https://cyclebyte.dev">Cyclebyte ↗</a></div>
+<div><h5>連絡先</h5><a href="mailto:baseem@gmail.com">baseem@gmail.com</a><a href="https://linkedin.com/in/bmissaghi">LinkedIn</a><a href="#" data-cmdk="" class="kbd-only">サイト内を検索（<span data-kbd="">Ctrl K</span>）</a><a href="#shortcuts" data-keys="" class="kbd-only">キーボードショートカット（?）</a></div>
+</div>
+<div class="foot-b mono"><span>© <span data-year=""></span> Baseem Missaghi · フィリピン・セブ</span></div>
+</div></footer>
+<script>
+// shared behaviour: sticky header, mobile menu, reveal, copy, search palette, toast, scroll-spy
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const EMAIL = ($('[data-copy]') || {}).dataset?.copy || '';
+
+  // header background on scroll
+  const hdr = $('header');
+  const onScroll = () => hdr && hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // platform-aware shortcut label
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  $$('[data-kbd]').forEach(e => e.textContent = mac ? '⌘K' : 'Ctrl K');
+
+  // mobile menu: closes on link tap and Esc
+  const burger = $('.burger');
+  const setMenu = open => { document.body.classList.toggle('menu-open', open); burger && burger.setAttribute('aria-expanded', open); };
+  burger && burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('.mobile a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
+
+  // reveal; the stagger delay is cleared once shown so hover stays instant
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    setTimeout(() => el.style.transitionDelay = '', 900 + (+el.dataset.d || 0));
+  }), { threshold: .12 });
+  $$('.rv').forEach(el => { el.style.transitionDelay = (el.dataset.d || 0) + 'ms'; io.observe(el); });
+
+  // toast (announced to screen readers)
+  const toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite'); document.body.append(toastEl);
+  let tt; const toast = window.toast = msg => { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2600); };
+
+  // copy that reports failure honestly
+  const copy = async text => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+  const copyEmail = async () => toast(await copy(EMAIL) ? 'コピーしました ' + EMAIL : "コピーできませんでした。メールアドレスは " + EMAIL);
+  $$('.code').forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'copy';
+    b.onclick = async () => { const t = c.cloneNode(true); t.querySelector('.copy').remove(); const ok = await copy(t.textContent.trim()); b.textContent = ok ? 'copied' : 'コピーに失敗しました'; b.classList.toggle('done', ok); setTimeout(() => { b.textContent = 'copy'; b.classList.remove('done'); }, 1500); };
+    c.append(b);
+  });
+  $$('[data-copy]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); copyEmail(); }));
+
+  // search palette: modal dialog with focus trap and focus restore
+  const items = [
+    ['ホーム', 'index.html', 'page'], ['仕事', 'index.html#work', 'section'], ['職歴', 'index.html#exp', 'section'],
+    ['個人プロジェクト', 'index.html#side', 'section'], ['履歴書', 'resume.html', 'page'], ['履歴書をダウンロード（PDF）', '../Baseem_Missaghi_Resume.pdf', 'file'], ['1ページ版の履歴書をダウンロード（PDF）', '../Baseem_Missaghi_Resume_1page.pdf', 'file'], ['日本語版の履歴書をダウンロード（PDF）', '../Baseem_Missaghi_Resume_JA.pdf', 'file'], ['韓国語版の履歴書をダウンロード（PDF）', '../Baseem_Missaghi_Resume_KO.pdf', 'file'], ['繁体字中国語版の履歴書をダウンロード（PDF）', '../Baseem_Missaghi_Resume_ZH-TW.pdf', 'file'],
+    ['ケーススタディ：UKIRTの遠隔運用', 'project.html', 'project'],
+    ['私の歩み：作り続けた10年', 'index.html#journey', 'section'], ['私の作り方', 'index.html#build', 'section'], ['現場：IoT、ドローン、AR', 'index.html#field', 'section'], ['AISHUDの特許出願 ↗', 'https://patents.google.com/patent/US20230034904A1/en', 'external'], ['論文・メディア掲載', 'index.html#press', 'section'],
+    ['Cyclebyteスタジオ ↗', 'https://cyclebyte.dev', 'external'], ['GitHub ↗', 'https://github.com/ba5eem', 'external'],
+    ['LinkedIn ↗', 'https://linkedin.com/in/bmissaghi', 'external'],
+    ['メールアドレスをコピー', '#copy-email', 'action'], ['テーマ：ライト', '#theme-light', 'action'], ['テーマ：ダーク', '#theme-dark', 'action'], ['テーマ：Node.js', '#theme-node', 'action'], ['キーボードショートカット', '#shortcuts', 'action'], ['連絡先', 'index.html#contact', 'section']
+  ];
+  const fallback = items.filter(i => i[1] === '#copy-email' || i[0] === '連絡先' || i[0] === '履歴書');
+  const pal = document.createElement('div'); pal.className = 'cmdk';
+  pal.innerHTML = `<div class="cmdk-box" role="dialog" aria-modal="true" aria-label="サイト内を検索"><input placeholder="ページ、セクション、プロジェクトへ移動" aria-label="サイト内を検索" aria-controls="cmdk-list" autocomplete="off"><ul id="cmdk-list" role="listbox" aria-label="結果"></ul><div class="hint mono"><span>↑↓ 移動</span><span>↵ 開く</span><span>esc 閉じる</span></div></div>`;
+  document.body.append(pal);
+  const inp = $('input', pal), ul = $('ul', pal); let sel = 0, shown = [], last = null;
+  const li = (i, n) => `<li role="option" id="opt${n}" aria-selected="${n === sel}" class="${n === sel ? 'sel' : ''}"><a href="${i[1]}" tabindex="-1">${i[0]}<span>${i[2]}</span></a></li>`;
+  const draw = () => {
+    const q = inp.value.trim().toLowerCase(); const hits = items.filter(i => i[0].toLowerCase().includes(q));
+    shown = hits.length ? hits : fallback;
+    sel = Math.min(sel, shown.length - 1);
+    ul.innerHTML = (hits.length ? '' : `<li class="empty" role="presentation">No matches for “${inp.value.replace(/[<&]/g, '')}”. Try one of these:</li>`) + shown.map(li).join('');
+    inp.setAttribute('aria-activedescendant', 'opt' + sel);
+  };
+  const open = () => { last = document.activeElement; pal.classList.add('open'); inp.value = ''; sel = 0; draw(); inp.focus(); };
+  const close = () => { pal.classList.remove('open'); last && last.focus && last.focus(); };
+  const go = i => { if (!i) return; pal.classList.remove('open'); if (i[1] === '#copy-email') { copyEmail(); last && last.focus(); } else location.href = i[1]; };
+  inp.addEventListener('input', () => { sel = 0; draw(); });
+  ul.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(shown[$$('a', ul).indexOf(a)]); });
+  pal.addEventListener('click', e => e.target === pal && close());
+  addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('open') ? close() : open(); return; }
+    if (!pal.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') { e.preventDefault(); inp.focus(); }
+    else if (e.key === 'ArrowDown') { sel = (sel + 1) % shown.length; draw(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = (sel - 1 + shown.length) % shown.length; draw(); e.preventDefault(); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(shown[sel]); }
+  });
+  $$('[data-cmdk]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
+
+  // scroll-spy for in-page nav links
+  const navLinks = $$('.links a[href^="#"]');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('cur', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  navLinks.forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); t && spy.observe(t); });
+
+  $$('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=document.querySelector('.stage'),svg=stage.querySelector('svg'),ctl=stage.querySelector('.stage-ctl');
+
+// hero loop: two passes at 4s a step, then it rests on "Adopt". The static HTML already shows that end state.
+const L=[['c','// meals.ts'],['k','export async function'],['',' logMeal(meal) {'],['','  const row = await db'],['s','    .insert("meals", meal)'],['','  await report.queue(row.study)'],['k','  return'],['',' row\n}']];
+const ed=$('ed'),endEd=ed.innerHTML,term=$('term'),endTerm=term.innerHTML;
+const render=(n,p)=>{ed.innerHTML=L.slice(0,n).map(([c,t])=>'<span class="'+c+'">'+t+'</span>').join('\n')+(p?(n?'\n':'')+p:'')+'<span class="caret"></span>'};
+let typing;const type=()=>{clearTimeout(typing);let i=0,j=0;const s=()=>{if(i>=L.length)return;j++;render(i,'<span class="'+L[i][0]+'">'+L[i][1].slice(0,j)+'</span>');if(j>=L[i][1].length){i++;j=0}typing=setTimeout(s,30)};s()};
+const T=endTerm.split('<br>');
+let termT;const runTerm=()=>{clearTimeout(termT);let i=0;term.innerHTML='';const s=()=>{if(i>=T.length)return;term.innerHTML+=(i?'<br>':'')+T[i++];termT=setTimeout(s,420)};s()};
+const M=[['weekly','drafting','scheduled',10],['automated','published','delivered',100]];
+const meas=on=>{const m=M[on?1:0];$('m1').textContent=m[0];$('m2').textContent=m[1];$('m3').textContent=m[2];$('mm').style.width=m[3]+'%'};
+const P=['p0','p1','p2','p3'].map($);const STEP=4000,STEPS=8;let k=0,n=0,timer=null;
+const show=i=>{P.forEach((p,x)=>p.classList.toggle('on',x===i));$('liveP').setAttribute('stroke-dasharray',[25,55,85,100][i]+' 100')};
+const tick=()=>{show(k);if(k===0)meas(false);if(k===1)type();if(k===2)runTerm();if(k===3)meas(true);k=(k+1)%4;if(++n>=STEPS)stop(false)};
+const finish=()=>{clearTimeout(typing);clearTimeout(termT);ed.innerHTML=endEd;term.innerHTML=endTerm;meas(true);show(3);svg.pauseAnimations&&svg.pauseAnimations()};
+const stop=user=>{clearInterval(timer);timer=null;if(user)finish();ctl.textContent='Replay';ctl.setAttribute('aria-pressed','false')};
+const start=()=>{k=0;n=0;svg.unpauseAnimations&&svg.unpauseAnimations();try{$('dot1').beginElement()}catch(e){}tick();timer=setInterval(tick,STEP);ctl.textContent='Pause';ctl.setAttribute('aria-pressed','true')};
+ctl.addEventListener('click',()=>timer?stop(true):start());
+if(reduce||innerWidth<=700){show(3);svg.pauseAnimations&&svg.pauseAnimations()}else{ctl.hidden=false;start()}
+
+// shell types itself in once, from the same lines shown without JS
+const shell=$('shell'),SH=shell?shell.innerHTML.split('<br>').filter(Boolean):[];
+if(shell&&!reduce){shell.innerHTML='';let done=false;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||done)return;done=true;o.disconnect();let i=0;const s=()=>{if(i>=SH.length)return;shell.innerHTML+=SH[i++]+'<br>';setTimeout(s,i===1?380:140)};s()},{threshold:.3}).observe(shell)}
+
+// work filters
+const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#projects .proj'),count=$('count');
+chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;let v=0;cards.forEach(p=>{const hide=f!=='all'&&!p.dataset.cat.split(' ').includes(f);p.classList.toggle('hide',hide);if(!hide)v++});count.textContent=f==='all'?'全'+v+'件のプロジェクトを表示':c.textContent+'のプロジェクト '+v+'件'});
+}
+
+(()=>{const L=document.querySelector('.jlist');if(!L)return;const ch=[...L.children],note=document.querySelector('.jnote'),N={"physical":"Raspberry Piと映像配信の実験が、UH ARLでのLoRa、BLE、MQTTによるテレメトリ、ウェアラブル、ドローンへとつながり、その後セルラーIoTやGNSSの実験へと発展しました。それがいま形になっているのが、私のIoT研究プラットフォームConspectusです。","geo":"地理空間コンピューティングに興味を持ったのは2018年。それがAISHUDのARを支える計算になり、UH ARLでの約20件のライブ運用マップ、2020年の公衆衛生の可視化と地図サーバー、そしてConspectusのライブマップへとつながりました。","ar":"2018年のARの実験からAISHUDが生まれ、船舶のライブデータを拡張現実で表示し、公開済みの米国および国際特許出願につながりました。現在はSpectaviとして受け継がれ、Pelorusがそのアイデアを引き継いでいます。","ai":"2018年にTensorFlowとコンピュータビジョンから始めました。2023年には生成AIによる自動化を構築し、Microsoft LEAPのAI・LLMモジュールの執筆に携わりました。いまAIは私の開発の一部ですが、アーキテクチャには今も自分が責任を持っています。","infra":"ネットワークの実験から始まり、Docker Swarmで望遠鏡を遠隔運用し、HPCポータルのためにマルチテナントKubernetesを導入し、いまは自分のアプリのためにセルフホスト型のスタックを動かしています。","people":"Appleでの店舗チームの統括、コーディングブートキャンプでの指導、研究スタッフへのトレーニング。ソフトウェアは、人が使えてはじめて意味を持ちます。"};
+document.querySelectorAll('.jchips .chip').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.th;document.querySelectorAll('.jchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));L.classList.toggle('filtered',!!t);ch.forEach(c=>c.classList.toggle('on',!!t&&c.dataset.th.split(' ').includes(t)));if(t){note.textContent=N[t];note.hidden=false;const f=ch.find(c=>c.classList.contains('on'));if(f&&f.getBoundingClientRect().top>innerHeight*.8)f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}else{note.hidden=true}}));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40% 0px'});ch.forEach(c=>io.observe(c))}else ch.forEach(c=>c.classList.add('seen'))})();</script>
+<script src="../globe.js" defer=""></script>
+<script>// themes and keyboard shortcuts, shared by every page
+{
+const root = document.documentElement, $$ = s => [...document.querySelectorAll(s)];
+const NAMES = { light: 'Light', dark: 'Dark', node: 'Node.js' }, ORDER = ['light', 'dark', 'node'];
+const setTheme = (t, say) => {
+  if (!NAMES[t]) return;
+  root.dataset.theme = t;
+  try { localStorage.setItem('theme', t); } catch (e) {}
+  $$('.themes [data-t]').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  if (say && window.toast) window.toast('Theme: ' + NAMES[t]);
+};
+setTheme(root.dataset.theme || 'light');
+$$('.themes').forEach(g => {
+  const bs = [...g.querySelectorAll('[data-t]')];
+  bs.forEach((b, i) => {
+    b.addEventListener('click', () => setTheme(b.dataset.t, true));
+    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = bs[(i + d + bs.length) % bs.length]; setTheme(n.dataset.t, true); n.focus(); });
+  });
+});
+const cycle = () => setTheme(ORDER[(ORDER.indexOf(root.dataset.theme) + 1) % ORDER.length], true);
+
+// shortcuts help
+const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), K = mac ? '⌘' : 'Ctrl';
+const KEYS = [[[K, 'K'], 'サイト内を検索'], [['/'], 'サイト内を検索'], [['?'], 'このショートカット一覧を表示'], [['t'], 'テーマを切り替え：ライト、ダーク、Node.js'],
+  [['g', 'h'], 'ホームへ'], [['g', 'j'], '私の歩みへ'], [['g', 'w'], '仕事へ'], [['g', 'f'], '現場のシステムへ'], [['g', 'e'], '職歴へ'], [['g', 'a'], 'アプリへ'],
+  [['g', 'c'], '連絡先へ'], [['g', 'r'], '履歴書を開く'], [['g', 's'], 'ケーススタディを開く'], [['1', '2', '3'], 'サイドバーのタブ：私、世界、暮らし'], [['Esc'], '閉じる']];
+const help = document.createElement('div'); help.className = 'cmdk';
+help.innerHTML = `<div class="cmdk-box keys" role="dialog" aria-modal="true" aria-labelledby="keys-h"><h2 id="keys-h">キーボードショートカット <button type="button">閉じる</button></h2><dl>${KEYS.map(([ks, d]) => `<dt>${ks.map(k => `<kbd>${k}</kbd>`).join(ks[0] === 'g' ? ' の次に ' : ks.length === 3 ? ' ' : ' ')}</dt><dd>${d}</dd>`).join('')}</dl></div>`;
+document.body.append(help);
+let last = null;
+const openHelp = () => { last = document.activeElement; help.classList.add('open'); help.querySelector('button').focus(); };
+const closeHelp = () => { help.classList.remove('open'); last && last.focus && last.focus(); };
+help.addEventListener('click', e => { if (e.target === help || e.target.closest('h2 button')) closeHelp(); });
+$$('[data-keys]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openHelp(); }));
+
+// palette actions arrive as #theme-… and #shortcuts
+const onHash = () => { const h = location.hash; if (h.startsWith('#theme-')) setTheme(h.slice(7), true); else if (h === '#shortcuts') openHelp(); else return; history.replaceState(null, '', location.pathname + location.search); };
+addEventListener('hashchange', onHash); onHash();
+
+const GO = { h: 'index.html', j: 'index.html#journey', w: 'index.html#work', f: 'index.html#field', e: 'index.html#exp', a: 'index.html#side', c: 'index.html#contact', r: 'resume.html', s: 'project.html' };
+let g = false, gt;
+addEventListener('keydown', e => {
+  if (help.classList.contains('open')) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeHelp(); } else if (e.key === 'Tab') { e.preventDefault(); help.querySelector('button').focus(); } return; }
+  if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable=true]')) return;
+  if (document.querySelector('.cmdk.open')) return;
+  const k = e.key;
+  if (g) { g = false; if (GO[k]) { e.preventDefault(); const [p, h] = GO[k].split('#'); const el = h && document.getElementById(h); if (el) { location.hash = h; } else if (!h && p === 'index.html' && document.getElementById('top')) { scrollTo({ top: 0 }); } else { location.href = GO[k]; } } return; }
+  if (k === 'g') { g = true; clearTimeout(gt); gt = setTimeout(() => g = false, 1500); return; }
+  if (k === '?') { e.preventDefault(); openHelp(); }
+  else if (k === '/') { const b = document.querySelector('[data-cmdk]'); if (b) { e.preventDefault(); b.click(); } }
+  else if (k === 't') { e.preventDefault(); cycle(); }
+  else if ('123'.includes(k) && k.length === 1) { const t = document.getElementById('t' + k); if (t && t.getAttribute('role') === 'tab') { e.preventDefault(); t.click(); t.focus(); } }
+});
+}
+
+// resume dropdown: one open at a time, close on outside click or Esc
+document.addEventListener('click', e => document.querySelectorAll('details.dl[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.dl[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+document.querySelectorAll('details.dl').forEach(d => d.addEventListener('toggle', () => { if (!d.open) return; document.querySelectorAll('details.dl[open]').forEach(o => { if (o !== d) o.open = false; }); d.classList.remove('r'); const m = d.querySelector('.dlm').getBoundingClientRect(); if (m.right > innerWidth - 8) d.classList.add('r'); }));
+
+// on narrow screens the Me / World / Life tabs move from the sidebar into the page, below the work
+{const t=document.getElementById('abouttabs'),slot=document.getElementById('aboutslot'),sec=document.getElementById('me'),home=t&&t.parentNode,next=t&&t.nextSibling,mq=matchMedia('(max-width:1040px)');
+const place=()=>{if(!t)return;if(mq.matches){slot.append(t);sec.hidden=false}else{home.insertBefore(t,next);sec.hidden=true}};place();mq.addEventListener('change',place)}
+</script>
+
+</body></html>
