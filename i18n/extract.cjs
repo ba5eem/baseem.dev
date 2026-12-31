@@ -30,7 +30,7 @@ const walker = () => {
   visit(document.body);
   const attrs = [];
   for (const el of document.querySelectorAll('[alt],[aria-label],[title],[placeholder]')) {
-    if (el.closest('svg') && el.tagName !== 'svg') continue;
+    if (el.closest('[data-i18n-skip]') || (el.closest('svg') && el.tagName !== 'svg')) continue;
     for (const a of ['alt', 'aria-label', 'title', 'placeholder']) { const v = el.getAttribute(a); if (v && letters(v)) attrs.push(norm(v)); }
   }
   attrs.push(norm(document.title));

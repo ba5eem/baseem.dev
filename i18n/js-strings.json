@@ -2,7 +2,7 @@
 "AISHUD patent application ↗", "Contact", "Copy email", "Cyclebyte studio ↗", "Download 1-page resume (PDF)", "Download resume (PDF)",
 "Download resume in Japanese (PDF)", "Download resume in Korean (PDF)", "Download resume in Traditional Chinese (PDF)", "Experience", "Home", "How I build",
 "In the field: IoT, drones & AR", "Keyboard shortcuts", "My journey: a decade of building", "Publications & press", "Resume", "Side projects", "Projects",
-"Theme: Dark", "Theme: Light", "Theme: Node.js", "Work", "Case study: UKIRT remote operations",
+"Theme: Dark", "Theme: Light", "Theme: Node.js", "Work", "Case study: modernizing UKIRT operations",
 "Go home", "Go to apps", "Go to contact", "Go to experience", "Go to field systems", "Go to my journey", "Go to work", "Open the case study", "Open the resume",
 "Search the site", "Show these shortcuts", "Sidebar tabs: Me, World, Life", "Switch theme: light, dark, Node.js", "Close", "No matches", "esc close", "↑↓ move", "↵ open",
 "Results", "Search this site", "Command", "Jump to a page, section or project", "Jump to… (pages, projects, tools)",
@@ -12,6 +12,6 @@
 "Geospatial computing caught my interest in 2018. It became the AR math behind AISHUD, about 20 live operational maps at UH ARL, public health visualization and map servers in 2020, and the live maps in Conspectus.",
 "AR experiments in 2018 became AISHUD, which put live ship data in augmented reality and led to published US and international patent applications. It lives on as Spectavi, and Pelorus continues the idea.",
 "I started with TensorFlow and computer vision in 2018. In 2023 I built GenAI automation and helped write AI and LLM modules for Microsoft LEAP. Today AI is part of how I build, and I still own the architecture.",
-"Networking experiments, then Docker Swarm to run a telescope remotely, then multi-tenant Kubernetes for an HPC portal, then self-hosted stacks for my own apps.",
-"Leading a store team at Apple, teaching at coding bootcamps, training research staff: software only matters when people can use it."
+"Networking experiments, then a Docker Swarm design for a telescope's tools, then a Kubernetes proof of concept for an HPC center, then self-hosted stacks for my own apps.",
+"Helping lead a store at Apple, teaching at coding bootcamps, training research staff: software only matters when people can use it."
 ]}
