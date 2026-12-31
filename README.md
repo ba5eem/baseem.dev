@@ -52,7 +52,7 @@ I designed, built and run these under [Cyclebyte](https://cyclebyte.dev), my sof
 | [**Spectavi**](https://spectavi.cyclebyte.dev) | Decodes marine AIS radio on a Raspberry Pi and projects vessels into AR. | hardware · AR |
 | [**Borderless**](https://borderless.cyclebyte.dev) | Worldwide hiring tracker. Reads more than 700 company job boards every hour and shows which companies that hire worldwide are hiring now. Optional Claude API feature checks where each job can be done and scores fit. | web · Node.js · PostgreSQL · Claude API · open source |
 
-<a href="https://baseem.dev/#live"><img src=".github/assets/projects.jpg" alt="Live projects on baseem.dev" width="100%"></a>
+<a href="https://baseem.dev/#side"><img src=".github/assets/projects.jpg" alt="Live projects on baseem.dev" width="100%"></a>
 
 ## About this repo
 
